@@ -13,7 +13,7 @@ Il file `.claude-plugin/marketplace.json` non va scritto a mano: lo genera `_cat
 
 ## Come arriva un aggiornamento
 
-Una skill si aggiorna sui PC solo quando cambia il campo `version` del suo `sorgente/.claude-plugin/plugin.json`. Il campo coincide con l'ultima versione rilasciata registrata nella scheda. Le skill senza versione dichiarata (oggi solo `fiscalprompt`) si aggiornano a ogni commit.
+Una skill si aggiorna sui PC solo quando cambia il campo `version` del suo `sorgente/.claude-plugin/plugin.json`. Il campo coincide con l'ultima versione rilasciata registrata nella scheda. Una skill senza versione dichiarata si aggiornerebbe a ogni commit; dall'8 dicembre 2026 tutte ne hanno una.
 
 ## Limiti
 
