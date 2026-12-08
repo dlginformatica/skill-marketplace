@@ -1,0 +1,622 @@
+{
+  "name": "skill-dlg",
+  "owner": {
+    "name": "dlginformatica"
+  },
+  "metadata": {
+    "description": "Skill di dlginformatica, ordinate per materia (D:\\Claude\\Claude.Gestione.Skills). Ogni plugin punta alla cartella sorgente del repository skill-<nome>."
+  },
+  "plugins": [
+    {
+      "name": "avvocato-italia",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-avvocato-italia.git",
+        "path": "sorgente"
+      },
+      "description": "Avvocato per il diritto civile, amministrativo, tributario e d'impresa italiano",
+      "category": "01-diritto-contenzioso",
+      "tags": [
+        "01. Diritto e contenzioso"
+      ]
+    },
+    {
+      "name": "camera-di-consiglio",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-camera-di-consiglio.git",
+        "path": "sorgente"
+      },
+      "description": "Simulazione della camera di consiglio di un collegio giudicante (civile e penale)",
+      "category": "01-diritto-contenzioso",
+      "tags": [
+        "01. Diritto e contenzioso"
+      ]
+    },
+    {
+      "name": "camera-di-consiglio-amministrativa",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-camera-di-consiglio-amministrativa.git",
+        "path": "sorgente"
+      },
+      "description": "Simulazione della decisione del giudice amministrativo (TAR, Consiglio di Stato, ricorsi amministrativi)",
+      "category": "01-diritto-contenzioso",
+      "tags": [
+        "01. Diritto e contenzioso"
+      ]
+    },
+    {
+      "name": "fiscalprompt",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-fiscalprompt.git",
+        "path": "sorgente"
+      },
+      "description": "FiscalPrompt — assistente di ricerca, analisi e redazione fiscale-tributaria per commercialisti",
+      "category": "01-diritto-contenzioso",
+      "tags": [
+        "01. Diritto e contenzioso"
+      ]
+    },
+    {
+      "name": "router-legale",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-router-legale.git",
+        "path": "sorgente"
+      },
+      "description": "Router unico dell'ecosistema legale italiano",
+      "category": "01-diritto-contenzioso",
+      "tags": [
+        "01. Diritto e contenzioso"
+      ]
+    },
+    {
+      "name": "bdp-ricerca",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-bdp-ricerca.git",
+        "path": "sorgente"
+      },
+      "description": "Ricerca e download di giurisprudenza sulla Banca Dati di Merito del Ministero della Giustizia",
+      "category": "02-ricerca-giuridica-fonti",
+      "tags": [
+        "02. Ricerca giuridica e verifica delle fonti"
+      ]
+    },
+    {
+      "name": "italia-corpus-fonti",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-italia-corpus-fonti.git",
+        "path": "sorgente"
+      },
+      "description": "Verifica normativa italiana sul corpus GitHub italia-corpus",
+      "category": "02-ricerca-giuridica-fonti",
+      "tags": [
+        "02. Ricerca giuridica e verifica delle fonti"
+      ]
+    },
+    {
+      "name": "lexitalia-2",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-lexitalia-2.git",
+        "path": "sorgente"
+      },
+      "description": "LexItalia 2.0 — link Normattiva verificati e nota sulle fonti",
+      "category": "02-ricerca-giuridica-fonti",
+      "tags": [
+        "02. Ricerca giuridica e verifica delle fonti"
+      ]
+    },
+    {
+      "name": "panucci-ricerca-sentenze",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-panucci-ricerca-sentenze.git",
+        "path": "sorgente"
+      },
+      "description": "Ricerca di precedenti per un caso concreto con matrice dei fattori e prova di resistenza",
+      "category": "02-ricerca-giuridica-fonti",
+      "tags": [
+        "02. Ricerca giuridica e verifica delle fonti"
+      ]
+    },
+    {
+      "name": "ricerca-giustizia-amministrativa",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-ricerca-giustizia-amministrativa.git",
+        "path": "sorgente"
+      },
+      "description": "Rassegne parametriche di giurisprudenza amministrativa da giustizia-amministrativa.it",
+      "category": "02-ricerca-giuridica-fonti",
+      "tags": [
+        "02. Ricerca giuridica e verifica delle fonti"
+      ]
+    },
+    {
+      "name": "anac-kb",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-anac-kb.git",
+        "path": "sorgente"
+      },
+      "description": "ANAC Knowledge — basi di conoscenza interrogabili dagli atti di anticorruzione.it",
+      "category": "03-appalti-anac",
+      "tags": [
+        "03. Appalti pubblici e ANAC"
+      ]
+    },
+    {
+      "name": "autovalutazione-stazione-appaltante",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-autovalutazione-stazione-appaltante.git",
+        "path": "sorgente"
+      },
+      "description": "Autovalutazione delle procedure di gara della stazione appaltante con simulazione del controllo ANAC",
+      "category": "03-appalti-anac",
+      "tags": [
+        "03. Appalti pubblici e ANAC"
+      ]
+    },
+    {
+      "name": "consip-appalto-specifico",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-consip-appalto-specifico.git",
+        "path": "sorgente"
+      },
+      "description": "Analisi di convenzioni e accordi quadro Consip e redazione dell'appalto specifico o dell'ordinativo",
+      "category": "03-appalti-anac",
+      "tags": [
+        "03. Appalti pubblici e ANAC"
+      ]
+    },
+    {
+      "name": "personalizzazione-bando-tipo",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-personalizzazione-bando-tipo.git",
+        "path": "sorgente"
+      },
+      "description": "Wizard in 12 fasi per personalizzare un Bando Tipo ANAC in disciplinare e determina, con commissione simulata",
+      "category": "03-appalti-anac",
+      "tags": [
+        "03. Appalti pubblici e ANAC"
+      ]
+    },
+    {
+      "name": "trasparenza-anac",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-trasparenza-anac.git",
+        "path": "sorgente"
+      },
+      "description": "Vigilanza ANAC sugli obblighi di trasparenza delle amministrazioni (D.Lgs. 33/2013)",
+      "category": "03-appalti-anac",
+      "tags": [
+        "03. Appalti pubblici e ANAC"
+      ]
+    },
+    {
+      "name": "vigilanza-anac",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-vigilanza-anac.git",
+        "path": "sorgente"
+      },
+      "description": "Vigilanza ANAC sui contratti pubblici dal lato dell'Autorità",
+      "category": "03-appalti-anac",
+      "tags": [
+        "03. Appalti pubblici e ANAC"
+      ]
+    },
+    {
+      "name": "dpia-it",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-dpia-it.git",
+        "path": "sorgente"
+      },
+      "description": "Valutazione d'impatto sulla protezione dei dati (art. 35 GDPR) con metodo CNIL adattato all'Italia",
+      "category": "04-privacy",
+      "tags": [
+        "04. Protezione dei dati personali"
+      ]
+    },
+    {
+      "name": "beccaria-adattamento-italiano",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-beccaria-adattamento-italiano.git",
+        "path": "sorgente"
+      },
+      "description": "Adattamento al diritto italiano di una skill legal-tech già installata",
+      "category": "05-legaltech-beccaria",
+      "tags": [
+        "05. Ragionamento giuridico ed ecosistema legal-tech (famiglia beccaria)"
+      ]
+    },
+    {
+      "name": "beccaria-catalogo",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-beccaria-catalogo.git",
+        "path": "sorgente"
+      },
+      "description": "Catalogo curato di skill legal-tech per l'avvocato italiano (bollettino di Michele Loi)",
+      "category": "05-legaltech-beccaria",
+      "tags": [
+        "05. Ragionamento giuridico ed ecosistema legal-tech (famiglia beccaria)"
+      ]
+    },
+    {
+      "name": "beccaria-ecosystem-scout",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-beccaria-ecosystem-scout.git",
+        "path": "sorgente"
+      },
+      "description": "Panoramica degli strumenti legal-AI open source dal bollettino ecosistema",
+      "category": "05-legaltech-beccaria",
+      "tags": [
+        "05. Ragionamento giuridico ed ecosistema legal-tech (famiglia beccaria)"
+      ]
+    },
+    {
+      "name": "beccaria-prova-schema",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-beccaria-prova-schema.git",
+        "path": "sorgente"
+      },
+      "description": "Registrazione dell'esito della prova di uno schema su un fascicolo reale",
+      "category": "05-legaltech-beccaria",
+      "tags": [
+        "05. Ragionamento giuridico ed ecosistema legal-tech (famiglia beccaria)"
+      ]
+    },
+    {
+      "name": "beccaria-schemi-di-ragionamento",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-beccaria-schemi-di-ragionamento.git",
+        "path": "sorgente"
+      },
+      "description": "Applicazione di schemi di ragionamento per il diritto italiano dal bollettino editoriale",
+      "category": "05-legaltech-beccaria",
+      "tags": [
+        "05. Ragionamento giuridico ed ecosistema legal-tech (famiglia beccaria)"
+      ]
+    },
+    {
+      "name": "beccaria-skill-installer",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-beccaria-skill-installer.git",
+        "path": "sorgente"
+      },
+      "description": "Installazione controllata di skill legal-tech di terzi da bollettino o URL",
+      "category": "05-legaltech-beccaria",
+      "tags": [
+        "05. Ragionamento giuridico ed ecosistema legal-tech (famiglia beccaria)"
+      ]
+    },
+    {
+      "name": "beccaria-verifica-fonti",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-beccaria-verifica-fonti.git",
+        "path": "sorgente"
+      },
+      "description": "Audit delle citazioni normative e giurisprudenziali italiane ed europee in un testo esistente",
+      "category": "05-legaltech-beccaria",
+      "tags": [
+        "05. Ragionamento giuridico ed ecosistema legal-tech (famiglia beccaria)"
+      ]
+    },
+    {
+      "name": "automotive-buyer-atlas",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-automotive-buyer-atlas.git",
+        "path": "sorgente"
+      },
+      "description": "Atlante d'acquisto automobilistico completo e riapplicabile, con simulatori, database editoriale e cicli di qualità",
+      "category": "06-ricerca-internet",
+      "tags": [
+        "06. Ricerca su internet e gestione delle fonti"
+      ]
+    },
+    {
+      "name": "hyperresearch-cowork",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-hyperresearch-cowork.git",
+        "path": "sorgente"
+      },
+      "description": "Ricerca approfondita multi-fonte con archivio persistente e critici avversariali",
+      "category": "06-ricerca-internet",
+      "tags": [
+        "06. Ricerca su internet e gestione delle fonti"
+      ]
+    },
+    {
+      "name": "ricerca-internet",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-ricerca-internet.git",
+        "path": "sorgente"
+      },
+      "description": "Ricerca su internet strutturata, versionata e tracciabile in due modalità",
+      "category": "06-ricerca-internet",
+      "tags": [
+        "06. Ricerca su internet e gestione delle fonti"
+      ]
+    },
+    {
+      "name": "agentic-seo",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-agentic-seo.git",
+        "path": "sorgente"
+      },
+      "description": "Playbook SEO evidence-based con 17 procedure",
+      "category": "07-contenuti-seo-editoria",
+      "tags": [
+        "07. Contenuti, SEO e comunicazione"
+      ]
+    },
+    {
+      "name": "autopubblicazione-kdp",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-autopubblicazione-kdp.git",
+        "path": "sorgente"
+      },
+      "description": "Autopubblicazione su Amazon KDP (ebook, copertina flessibile, copertina rigida)",
+      "category": "07-contenuti-seo-editoria",
+      "tags": [
+        "07. Contenuti, SEO e comunicazione"
+      ]
+    },
+    {
+      "name": "content-extraction",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-content-extraction.git",
+        "path": "sorgente"
+      },
+      "description": "Estrazione e riuso editoriale di contenuti long-form",
+      "category": "07-contenuti-seo-editoria",
+      "tags": [
+        "07. Contenuti, SEO e comunicazione"
+      ]
+    },
+    {
+      "name": "pdf-epub-converter",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-pdf-epub-converter.git",
+        "path": "sorgente"
+      },
+      "description": "Conversione PDF ↔ EPUB con controllo tipografico e ciclo di QA",
+      "category": "07-contenuti-seo-editoria",
+      "tags": [
+        "07. Contenuti, SEO e comunicazione"
+      ]
+    },
+    {
+      "name": "pipeline-editoriale",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-pipeline-editoriale.git",
+        "path": "sorgente"
+      },
+      "description": "Motore editoriale a contratto e gate, da input grezzo a bozze pronte per la firma umana",
+      "category": "07-contenuti-seo-editoria",
+      "tags": [
+        "07. Contenuti, SEO e comunicazione"
+      ]
+    },
+    {
+      "name": "corso-portale-autoformazione",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-corso-portale-autoformazione.git",
+        "path": "sorgente"
+      },
+      "description": "Progettazione e produzione di corsi «in N lezioni» per il portale di autoformazione IT",
+      "category": "08-documenti-dati-formazione",
+      "tags": [
+        "08. Documenti, dati e formazione"
+      ]
+    },
+    {
+      "name": "data-analyst",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-data-analyst.git",
+        "path": "sorgente"
+      },
+      "description": "Analisi dati strutturata in sei moduli",
+      "category": "08-documenti-dati-formazione",
+      "tags": [
+        "08. Documenti, dati e formazione"
+      ]
+    },
+    {
+      "name": "cli-anything",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-cli-anything.git",
+        "path": "sorgente"
+      },
+      "description": "Costruzione e collaudo di harness CLI per far pilotare software reali a un agente",
+      "category": "09-software-analisi",
+      "tags": [
+        "09. Ingegneria del software, analisi di applicazioni e grafi di conoscenza"
+      ]
+    },
+    {
+      "name": "craft-anything",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-craft-anything.git",
+        "path": "sorgente"
+      },
+      "description": "Studio di software distribuito e ricostruzione di una versione propria con Craft Anything",
+      "category": "09-software-analisi",
+      "tags": [
+        "09. Ingegneria del software, analisi di applicazioni e grafi di conoscenza"
+      ]
+    },
+    {
+      "name": "graphify-cowork",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-graphify-cowork.git",
+        "path": "sorgente"
+      },
+      "description": "Grafo di conoscenza persistente da cartelle, file o repository GitHub",
+      "category": "09-software-analisi",
+      "tags": [
+        "09. Ingegneria del software, analisi di applicazioni e grafi di conoscenza"
+      ]
+    },
+    {
+      "name": "rea",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-rea.git",
+        "path": "sorgente"
+      },
+      "description": "Indagini di reverse engineering su artefatti distribuiti con REA",
+      "category": "09-software-analisi",
+      "tags": [
+        "09. Ingegneria del software, analisi di applicazioni e grafi di conoscenza"
+      ]
+    },
+    {
+      "name": "studio-sito-web",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-studio-sito-web.git",
+        "path": "sorgente"
+      },
+      "description": "Studio di un sito o di un'applicazione web tramite navigazione simulata, poi operatività guidata",
+      "category": "09-software-analisi",
+      "tags": [
+        "09. Ingegneria del software, analisi di applicazioni e grafi di conoscenza"
+      ]
+    },
+    {
+      "name": "find-skills",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-find-skills.git",
+        "path": "sorgente"
+      },
+      "description": "Ricerca di skill su skills.sh, verifica di convertibilità e conversione per Cowork",
+      "category": "10-metodo-governo-skill",
+      "tags": [
+        "10. Metodo, governo del lavoro e manutenzione del parco skill"
+      ]
+    },
+    {
+      "name": "grilling",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-grilling.git",
+        "path": "sorgente"
+      },
+      "description": "Interrogatorio pesato sul rischio prima di produrre un deliverable",
+      "category": "10-metodo-governo-skill",
+      "tags": [
+        "10. Metodo, governo del lavoro e manutenzione del parco skill"
+      ]
+    },
+    {
+      "name": "handoff",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-handoff.git",
+        "path": "sorgente"
+      },
+      "description": "Documento di passaggio (handoff) per riprendere il lavoro in una nuova sessione o con un altro agente",
+      "category": "10-metodo-governo-skill",
+      "tags": [
+        "10. Metodo, governo del lavoro e manutenzione del parco skill"
+      ]
+    },
+    {
+      "name": "istruzioni-operative",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/istruzioni-operative-skill.git",
+        "path": ".claude/skills/istruzioni-operative"
+      },
+      "description": "Riferimento integrale delle istruzioni operative v.8.3 a caricamento dinamico",
+      "category": "10-metodo-governo-skill",
+      "tags": [
+        "10. Metodo, governo del lavoro e manutenzione del parco skill"
+      ]
+    },
+    {
+      "name": "mhc-c",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-mhc-c.git",
+        "path": "sorgente"
+      },
+      "description": "MHC-C — metodo e cattura del lavoro intellettuale con l'AI (plugin 0.2 con ingresso Cowork in italiano)",
+      "category": "10-metodo-governo-skill",
+      "tags": [
+        "10. Metodo, governo del lavoro e manutenzione del parco skill"
+      ]
+    },
+    {
+      "name": "project-capsule",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-project-capsule.git",
+        "path": "sorgente"
+      },
+      "description": "Capsula di progetto e di ambiente Claude trasferibile e verificabile per hash",
+      "category": "10-metodo-governo-skill",
+      "tags": [
+        "10. Metodo, governo del lavoro e manutenzione del parco skill"
+      ]
+    },
+    {
+      "name": "prompt-engineer",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-prompt-engineer.git",
+        "path": "sorgente"
+      },
+      "description": "Progettazione, ottimizzazione e collaudo di prompt con il metodo CARTESIO",
+      "category": "10-metodo-governo-skill",
+      "tags": [
+        "10. Metodo, governo del lavoro e manutenzione del parco skill"
+      ]
+    },
+    {
+      "name": "sorveglianza-upstream",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-sorveglianza-upstream.git",
+        "path": "sorgente"
+      },
+      "description": "Sorveglianza degli upstream delle skill derivate e ricostruzione dei bundle",
+      "category": "10-metodo-governo-skill",
+      "tags": [
+        "10. Metodo, governo del lavoro e manutenzione del parco skill"
+      ]
+    }
+  ]
+}
