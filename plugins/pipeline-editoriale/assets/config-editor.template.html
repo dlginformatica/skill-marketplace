@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline editoriale — editor di configurazione</title>
+<style>
+  :root { --bg:#f6f4ef; --ink:#1d1d1b; --muted:#6b6a64; --line:#d9d5cb; --panel:#fffdf8; --accent:#1f4d3a; --warn:#8a2a1c; --ok:#1f4d3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:0 16px 48px; background:var(--bg); color:var(--ink); font:14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding:20px 0 12px; border-bottom:2px solid var(--ink); display:flex; flex-wrap:wrap; gap:12px; align-items:baseline; justify-content:space-between; }
+  header h1 { margin:0; font-size:20px; letter-spacing:.02em; text-transform:uppercase; }
+  header small { color:var(--muted); font-family:ui-monospace, Menlo, Consolas, monospace; }
+  .toolbar { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+  button { border:1px solid var(--ink); background:var(--panel); color:var(--ink); padding:8px 12px; font:inherit; cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  button.small { padding:2px 8px; font-size:12px; }
+  .layout { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:20px; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+  fieldset { border:1px solid var(--line); background:var(--panel); padding:10px 12px; margin:0 0 12px; min-width:0; }
+  legend { font-weight:600; padding:0 6px; }
+  fieldset fieldset { margin-top:8px; background:transparent; }
+  label { display:block; margin:6px 0; }
+  label span.k { display:block; font-family:ui-monospace, Menlo, Consolas, monospace; font-size:12px; color:var(--muted); }
+  label span.d { display:block; font-size:12px; color:var(--muted); }
+  input[type=text], input[type=number], select, textarea { width:100%; padding:6px 8px; border:1px solid var(--line); background:#fff; font:inherit; }
+  textarea { min-height:70px; font-family:ui-monospace, Menlo, Consolas, monospace; font-size:12px; }
+  .item { border:1px dashed var(--line); padding:8px; margin:6px 0; position:relative; }
+  .item .rm { position:absolute; right:6px; top:6px; }
+  .const { font-family:ui-monospace, Menlo, Consolas, monospace; background:#eee; padding:2px 6px; }
+  #yaml { width:100%; min-height:420px; font-family:ui-monospace, Menlo, Consolas, monospace; font-size:12px; white-space:pre; }
+  #status { padding:10px 12px; border:1px solid var(--line); background:var(--panel); margin:10px 0; white-space:pre-wrap; font-family:ui-monospace, Menlo, Consolas, monospace; font-size:12px; }
+  #status.ok { border-color:var(--ok); color:var(--ok); }
+  #status.err { border-color:var(--warn); color:var(--warn); }
+  .sticky { position:sticky; top:0; }
+  .note { color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Pipeline editoriale · configurazione</h1>
+  <small>schema 1.0 · il YAML esportato è la fonte di verità · nessun dato lascia il browser</small>
+</header>
+
+<div class="toolbar">
+  <button id="btn-load-template">Carica profilo d'esempio</button>
+  <button id="btn-empty">Nuovo vuoto</button>
+  <button id="btn-from-yaml">Applica YAML → form</button>
+  <button id="btn-validate">Valida</button>
+  <button id="btn-download" class="primary">Scarica pipeline.config.yaml</button>
+  <button id="btn-copy">Copia YAML</button>
+</div>
+<p class="note">Il form è generato dallo schema. Modifica a sinistra, il YAML a destra si aggiorna; oppure incolla un YAML esistente a destra e premi «Applica». La validazione è un sottoinsieme di quella di <code>scripts/validate_config.py</code> (schema e coerenza principali): fa fede lo script. Salva il file nella cartella di progetto e rilancia lo script per la conferma definitiva.</p>
+
+<div class="layout">
+  <div id="form"></div>
+  <div>
+    <div class="sticky">
+      <div id="status">Pronto.</div>
+      <textarea id="yaml" spellcheck="false"></textarea>
+    </div>
+  </div>
+</div>
+
+<script>__JSYAML__</script>
+<script>
+const SCHEMA = __SCHEMA_JSON__;
+const TEMPLATE_YAML = __TEMPLATE_YAML__;
+
+// ---------- generatore di form dallo schema ----------
+function el(tag, attrs = {}, ...children) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') n.className = v; else if (k === 'text') n.textContent = v; else n.setAttribute(k, v);
+  }
+  for (const c of children) if (c != null) n.append(c);
+  return n;
+}
+
+function fieldLabel(key, sch) {
+  const l = el('label');
+  l.append(el('span', {class: 'k', text: key}));
+  if (sch.description) l.append(el('span', {class: 'd', text: sch.description}));
+  return l;
+}
+
+// Ritorna un nodo DOM e una funzione read() che restituisce il valore corrente.
+function build(key, sch, value) {
+  if (sch.const !== undefined) {
+    const n = fieldLabel(key, sch); n.append(el('span', {class: 'const', text: String(sch.const)}));
+    return {node: n, read: () => sch.const};
+  }
+  if (sch.enum) {
+    const n = fieldLabel(key, sch); const s = el('select');
+    if (!sch.enum.includes(value) && value !== undefined) s.append(el('option', {value: '', text: '—'}));
+    for (const o of sch.enum) { const op = el('option', {value: o, text: o}); if (o === value) op.selected = true; s.append(op); }
+    if (value === undefined && sch.default !== undefined) s.value = sch.default;
+    n.append(s); s.addEventListener('change', sync);
+    return {node: n, read: () => s.value === '' ? undefined : s.value};
+  }
+  switch (sch.type) {
+    case 'object': {
+      const fs = el('fieldset'); fs.append(el('legend', {text: key}));
+      if (sch.description) fs.append(el('div', {class: 'note', text: sch.description}));
+      const readers = {};
+      const props = sch.properties || {};
+      const req = new Set(sch.required || []);
+      if (sch.additionalProperties && typeof sch.additionalProperties === 'object') {
+        // mappa libera chiave → stringa (es. pseudonym_patterns)
+        const ta = el('textarea', {placeholder: 'CHIAVE: valore, una per riga'});
+        ta.value = value ? Object.entries(value).map(([k, v]) => `${k}: ${v}`).join('\n') : '';
+        ta.addEventListener('input', sync); fs.append(ta);
+        return {node: fs, read: () => { const o = {}; for (const line of ta.value.split('\n')) { const m = line.match(/^\s*([^:]+):\s*(.*)$/); if (m) o[m[1].trim()] = m[2].trim(); } return Object.keys(o).length ? o : undefined; }};
+      }
+      for (const [k, s] of Object.entries(props)) {
+        const r = build(k, s, value ? value[k] : undefined); readers[k] = r; fs.append(r.node);
+      }
+      return {node: fs, read: () => { const o = {}; for (const [k, r] of Object.entries(readers)) { const v = r.read(); if (v !== undefined && v !== '' && !(Array.isArray(v) && v.length === 0 && !req.has(k))) o[k] = v; } return Object.keys(o).length || req.size ? o : undefined; }};
+    }
+    case 'array': {
+      const fs = el('fieldset'); fs.append(el('legend', {text: key}));
+      if (sch.description) fs.append(el('div', {class: 'note', text: sch.description}));
+      const items = sch.items || {};
+      if (items.type === 'object') {
+        const list = el('div'); const rows = [];
+        const addItem = (v) => {
+          const wrap = el('div', {class: 'item'}); const r = build(key.replace(/s$/, '') + ' ' + (rows.length + 1), items, v);
+          const rm = el('button', {class: 'small rm', type: 'button', text: '×'});
+          rm.addEventListener('click', () => { rows.splice(rows.indexOf(entry), 1); wrap.remove(); sync(); });
+          const entry = {r, wrap}; rows.push(entry); wrap.append(rm, r.node); list.append(wrap);
+        };
+        (value || []).forEach(addItem);
+        const add = el('button', {class: 'small', type: 'button', text: '+ aggiungi'}); add.addEventListener('click', () => { addItem(undefined); sync(); });
+        fs.append(list, add);
+        return {node: fs, read: () => rows.map(e => e.r.read()).filter(v => v !== undefined)};
+      }
+      // array di scalari: una voce per riga
+      const ta = el('textarea', {placeholder: 'una voce per riga'});
+      ta.value = (value || []).join('\n'); ta.addEventListener('input', sync); fs.append(ta);
+      const conv = items.type === 'integer' ? (x => parseInt(x, 10)) : items.type === 'number' ? parseFloat : (x => x);
+      return {node: fs, read: () => ta.value.split('\n').map(s => s.trim()).filter(Boolean).map(conv)};
+    }
+    case 'boolean': {
+      const n = fieldLabel(key, sch); const c = el('input', {type: 'checkbox'});
+      c.checked = value !== undefined ? !!value : !!sch.default; c.addEventListener('change', sync); n.prepend(c);
+      return {node: n, read: () => c.checked};
+    }
+    case 'integer': case 'number': {
+      const n = fieldLabel(key, sch); const i = el('input', {type: 'number'});
+      if (sch.type === 'number') i.step = 'any';
+      if (sch.minimum !== undefined) i.min = sch.minimum; if (sch.maximum !== undefined) i.max = sch.maximum;
+      i.value = value !== undefined ? value : (sch.default !== undefined ? sch.default : ''); i.addEventListener('input', sync); n.append(i);
+      return {node: n, read: () => i.value === '' ? undefined : (sch.type === 'integer' ? parseInt(i.value, 10) : parseFloat(i.value))};
+    }
+    default: {
+      const n = fieldLabel(key, sch); const i = el('input', {type: 'text'});
+      i.value = value !== undefined ? value : (sch.default !== undefined ? sch.default : ''); i.addEventListener('input', sync); n.append(i);
+      return {node: n, read: () => i.value === '' ? undefined : i.value};
+    }
+  }
+}
+
+let root = null;
+function render(config) {
+  const host = document.getElementById('form'); host.innerHTML = '';
+  root = build('pipeline.config', SCHEMA, config); host.append(root.node); sync();
+}
+function current() { return root ? root.read() : {}; }
+function sync() { document.getElementById('yaml').value = jsyaml.dump(current(), {lineWidth: 120, noRefs: true, quotingType: '"'}); }
+
+// ---------- validazione: schema (sottoinsieme) + coerenza ----------
+function validateSchema(sch, val, path, errs) {
+  const p = path || '<root>';
+  if (sch.const !== undefined && val !== sch.const) { errs.push(`[schema] ${p}: deve essere ${JSON.stringify(sch.const)}`); return; }
+  if (sch.enum && !sch.enum.includes(val)) { errs.push(`[schema] ${p}: valore '${val}' non ammesso (${sch.enum.join(', ')})`); return; }
+  const t = sch.type;
+  if (t === 'object') {
+    if (typeof val !== 'object' || val === null || Array.isArray(val)) { errs.push(`[schema] ${p}: atteso oggetto`); return; }
+    for (const r of sch.required || []) if (val[r] === undefined) errs.push(`[schema] ${p}: manca il campo obbligatorio '${r}'`);
+    for (const [k, v] of Object.entries(val)) {
+      if (sch.properties && sch.properties[k]) validateSchema(sch.properties[k], v, path ? `${path}/${k}` : k, errs);
+      else if (sch.additionalProperties === false) errs.push(`[schema] ${p}: proprietà non ammessa '${k}'`);
+      else if (typeof sch.additionalProperties === 'object') validateSchema(sch.additionalProperties, v, `${path}/${k}`, errs);
+    }
+  } else if (t === 'array') {
+    if (!Array.isArray(val)) { errs.push(`[schema] ${p}: atteso elenco`); return; }
+    if (sch.minItems && val.length < sch.minItems) errs.push(`[schema] ${p}: almeno ${sch.minItems} voci`);
+    val.forEach((v, i) => validateSchema(sch.items || {}, v, `${p}/${i}`, errs));
+  } else if (t === 'string') {
+    if (typeof val !== 'string') errs.push(`[schema] ${p}: attesa stringa`);
+    else { if (sch.minLength && val.length < sch.minLength) errs.push(`[schema] ${p}: vuoto`); if (sch.pattern && !(new RegExp(sch.pattern)).test(val)) errs.push(`[schema] ${p}: '${val}' non rispetta ${sch.pattern}`); }
+  } else if (t === 'integer' || t === 'number') {
+    if (typeof val !== 'number' || (t === 'integer' && !Number.isInteger(val))) errs.push(`[schema] ${p}: atteso ${t === 'integer' ? 'intero' : 'numero'}`);
+    else { if (sch.minimum !== undefined && val < sch.minimum) errs.push(`[schema] ${p}: < ${sch.minimum}`); if (sch.maximum !== undefined && val > sch.maximum) errs.push(`[schema] ${p}: > ${sch.maximum}`); }
+  } else if (t === 'boolean') { if (typeof val !== 'boolean') errs.push(`[schema] ${p}: atteso vero/falso`); }
+}
+
+function validateCoherence(cfg, errs) {
+  const ids = (arr, k = 'id') => new Set((arr || []).map(x => x && x[k]).filter(Boolean));
+  const voices = ids(cfg.voices), channels = ids(cfg.channels), intake = ids((cfg.intake || {}).types), criteria = ids((cfg.review || {}).criteria);
+  const defaults = (cfg.voices || []).filter(v => v.default);
+  if (defaults.length !== 1) errs.push(`[coerenza] voices: serve esattamente una voce default (trovate ${defaults.length})`);
+  for (const ch of cfg.channels || []) {
+    if (ch.voice && !voices.has(ch.voice)) errs.push(`[coerenza] channels/${ch.id}/voice: '${ch.voice}' non definita`);
+    const l = ch.limits || {};
+    for (const [lo, hi] of [['words_min', 'words_max'], ['slides_min', 'slides_max'], ['seconds_min', 'seconds_max']]) if (l[lo] !== undefined && l[hi] !== undefined && l[lo] > l[hi]) errs.push(`[coerenza] channels/${ch.id}/limits: ${lo} > ${hi}`);
+    if (ch.cta_position === 'link_is_cta' && ch.link_allowed === false) errs.push(`[coerenza] channels/${ch.id}: link_is_cta con link_allowed=false`);
+    if (ch.kind === 'document' && !ch.render) errs.push(`[coerenza] channels/${ch.id}: kind=document richiede render`);
+  }
+  const d = (cfg.routing || {}).dosage;
+  if (d && (d.pure || 0) + (d.tool_cta || 0) + (d.call_cta || 0) !== d.total) errs.push('[coerenza] routing/dosage: pure + tool_cta + call_cta ≠ total');
+  for (const c of (d && d.applies_to_channels) || []) if (!channels.has(c)) errs.push(`[coerenza] routing/dosage/applies_to_channels: '${c}' non definito`);
+  for (const s of (cfg.calendar || {}).slots || []) if (!channels.has(s.channel)) errs.push(`[coerenza] calendar/slots: canale '${s.channel}' non definito`);
+  const ls = cfg.lateral_source || {};
+  if (ls.enabled) {
+    if (!intake.has(ls.feeds_intake_type)) errs.push('[coerenza] lateral_source/feeds_intake_type: tipo di ingresso non definito');
+    const t = ((cfg.intake || {}).types || []).find(x => x.id === ls.feeds_intake_type);
+    if (t && !t.requires_anonymization) errs.push('[coerenza] lateral_source: il tipo alimentato deve avere requires_anonymization: true');
+  }
+  for (const ex of (((cfg.gate_master || {}).pantheon || {}).experts) || []) for (const c of ex.criteria || []) if (!criteria.has(c)) errs.push(`[coerenza] gate_master/pantheon/experts/${ex.id}: criterio '${c}' non definito`);
+  if (!((cfg.review || {}).criteria || []).some(c => c.core)) errs.push('[coerenza] review/criteria: almeno un criterio core');
+  const verdicts = (cfg.review || {}).verdicts || [];
+  for (const n of ['approve_ready', 'rewrite_partial']) if (!verdicts.some(v => v.id === n)) errs.push(`[coerenza] review/verdicts: manca '${n}'`);
+  const ap = verdicts.find(v => v.id === 'approve_ready'); if (ap && ap.route_to !== 'human_gate') errs.push('[coerenza] approve_ready deve instradare a human_gate');
+  const shares = ((cfg.memory || {}).pillars || []).map(p => p.target_share).filter(x => x !== undefined);
+  if (shares.length) { const s = shares.reduce((a, b) => a + b, 0); if (Math.abs(s - 1) > 0.02) errs.push(`[coerenza] memory/pillars: target_share sommano a ${s.toFixed(2)}`); }
+  const th = (((cfg.memory || {}).performance || {}).thresholds) || {}; if (th.high !== undefined && th.high <= th.medium) errs.push('[coerenza] performance.thresholds: high ≤ medium');
+  if ((cfg.calendar || {}).auto_publish !== false) errs.push('[coerenza] calendar/auto_publish deve essere false');
+  const ty = cfg.typography || {}; if (ty.enabled && (ty.targets || []).includes('pdf') && !(ty.ocr || {}).enabled) errs.push('[coerenza] typography: target pdf richiede ocr.enabled');
+}
+
+function validate(cfg) {
+  const errs = []; validateSchema(SCHEMA, cfg, '', errs);
+  if (!errs.some(e => e.startsWith('[schema]'))) validateCoherence(cfg, errs);
+  return errs;
+}
+function showStatus(errs) {
+  const s = document.getElementById('status');
+  if (!errs.length) { s.className = 'ok'; s.textContent = 'VALIDO — nessun errore di schema o coerenza.'; }
+  else { s.className = 'err'; s.textContent = `NON VALIDO — ${errs.length} problemi:\n` + errs.map(e => ' - ' + e).join('\n'); }
+}
+
+// ---------- azioni ----------
+document.getElementById('btn-load-template').addEventListener('click', () => render(jsyaml.load(TEMPLATE_YAML)));
+document.getElementById('btn-empty').addEventListener('click', () => render(undefined));
+document.getElementById('btn-from-yaml').addEventListener('click', () => {
+  try { render(jsyaml.load(document.getElementById('yaml').value) || {}); showStatus(validate(current())); }
+  catch (e) { showStatus(['[yaml] ' + e.message]); }
+});
+document.getElementById('btn-validate').addEventListener('click', () => showStatus(validate(current())));
+document.getElementById('btn-download').addEventListener('click', () => {
+  const errs = validate(current()); showStatus(errs);
+  const text = document.getElementById('yaml').value.replace(/\r?\n/g, '\n');
+  const blob = new Blob([text], {type: 'text/yaml;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'pipeline.config.yaml'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+document.getElementById('btn-copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(document.getElementById('yaml').value); showStatus([]); document.getElementById('status').textContent = 'YAML copiato negli appunti.'; }
+  catch (e) { showStatus(['[clipboard] ' + e.message]); }
+});
+render(jsyaml.load(TEMPLATE_YAML));
+showStatus(validate(current()));
+</script>
+</body>
+</html>

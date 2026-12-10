@@ -1,0 +1,668 @@
+# pipeline.config.example-document.yaml — secondo profilo d'esempio: studio professionale (dominio mixed),
+# newsletter mensile + post LinkedIn aziendali + pareri bilingui in PDF e DOCX dallo stesso .md.
+# Nomi di fantasia (Studio Beta, dott. Gamma). Prodotto dall'onboarding della scheda 11 con utente assente:
+# ogni scelta è in project.ledger. Validare con scripts/validate_config.py.
+schema_version: '1.0'
+project:
+  name: Studio Beta — comunicazione e pareri
+  owner: dott. Gamma
+  description: Studio di consulenza fiscale; newsletter mensile, pagina LinkedIn aziendale, pareri ai clienti consegnati in PDF e DOCX, spesso
+    bilingui italiano/inglese
+  language: it
+  timezone: Europe/Rome
+  classification: USO INTERNO
+  domain: mixed
+  project_folder: Progetti/studio-beta-editoriale
+  ledger:
+  - node: 1. project.domain
+    assumption: mixed
+    why: 'newsletter e LinkedIn sono uscite ricorrenti (content) e i pareri PDF/DOCX ai clienti sono anch''essi ricorrenti (document): la scheda
+      11 consiglia mixed solo quando entrambi ricorrono, ed è il caso dichiarato dall''utente'
+    undo: portare a content o document e rimuovere i canali dell'altro dominio
+  - node: 1. project.owner
+    assumption: dott. Gamma, unica firma per tutti i canali e i pareri
+    why: dichiarato dall'utente; nome e cognome completi non forniti
+    undo: sostituire con nome e cognome completi
+  - node: 1. project.language
+    assumption: 'language: it (principale); languages: [it, en]'
+    why: l'italiano è la lingua della voce e dei canali pubblici; l'inglese entra nei pareri bilingui (sezione speculare) e va dichiarato in project.languages
+      perché validate_config esige che typography.ocr.languages copra tutte le lingue di consegna
+    undo: rimuovere en da languages (e eng da ocr.languages) se i pareri diventano solo italiani; invertire language se prevale l'inglese
+  - node: 1. project.classification
+    assumption: USO INTERNO come default di progetto
+    why: consigliata dalla scheda 11; i pareri ai clienti sono documenti riservati e la loro classificazione va alzata a RISERVATO nell'header
+      di ogni rendering (rules del canale)
+    undo: impostare RISERVATO a livello di progetto se la maggior parte delle uscite sono pareri
+  - node: 1. project.project_folder
+    assumption: Progetti/studio-beta-editoriale
+    why: cartella non indicata dall'utente
+    undo: sostituire con il percorso reale (Windows o POSIX)
+  - node: 2. channels
+    assumption: 'tre canali: linkedin_company (post), newsletter_monthly (newsletter, md canonico) e parere (document, md canonico reso in PDF
+      e DOCX)'
+    why: sono i soli citati dall'utente; PDF e DOCX sono due formati di consegna dello stesso parere e stanno in render.formats del canale, non
+      in due canali; nessun altro canale attivo negli ultimi 60 giorni è noto
+    undo: togliere docx da render.formats se il DOCX non viene mai consegnato; aggiungere altri canali con il delta della scheda 11 §Aggiornare
+  - node: 2. channels[].limits
+    assumption: LinkedIn 150–400 parole, emoji 1; newsletter 800–1600 parole; pareri 1200–5000 parole
+    why: limiti di LinkedIn e newsletter presi dal template della tavola; limiti dei pareri stimati per un parere di media complessità con la
+      sezione inglese speculare; l'utente non ha fornito valori
+    undo: sostituire con i limiti misurati sugli ultimi post, numeri della newsletter e pareri consegnati
+  - node: 2. channels[].depth (master)
+    assumption: parere a profondità 5 è il master di default; newsletter 4; LinkedIn 3
+    why: la scheda 11 fa del canale più profondo il master; il parere è l'uscita più profonda dello Studio. Per un contenuto che non produce un
+      parere il master è la newsletter
+    undo: abbassare parere a 4 e alzare newsletter_monthly a 5 se i contenuti pubblici non nascono mai da un parere
+  - node: 2. bilinguismo dei pareri
+    assumption: il parere bilingue è un unico documento con sezione inglese speculare dopo quella italiana, in ogni formato; language del canale
+      resta it
+    why: il campo channels[].language ammette una sola lingua per canale e indica quella principale; l'OCR verifica entrambe le lingue insieme
+      (scheda 14) perché ocr.languages copre project.languages
+    undo: separare parere_it e parere_en (con la propria language) se il cliente riceve i due testi come file distinti
+  - node: 3. voices
+    assumption: 'due voci: studio_istituzionale (default, LinkedIn e newsletter) e parere_tecnico (pareri)'
+    why: l'utente ha chiesto tono istituzionale in italiano; nessun testo campione fornito, quindi tratti e frasi vietate sono generici del registro
+      istituzionale-professionale e vanno confermati
+    undo: fornire 2–3 testi riconosciuti come propri e uno rifiutato; aggiornare signature_traits, banned_phrases e sample_refs
+  - node: 3. voices[].sample_refs
+    assumption: percorsi a campioni ancora da raccogliere in voice/samples/
+    why: nessun campione disponibile nell'onboarding delegato
+    undo: depositare i campioni approvati nei percorsi indicati o rimuovere i riferimenti
+  - node: 4. memory.pillars
+    assumption: sette pillar della tassonomia fiscale con quote stimate
+    why: consigliati 5–7 pillar; tassonomia standard di uno studio di consulenza fiscale, quote non misurate
+    undo: riallineare etichette e target_share all'attività effettiva dello Studio dopo la prima gap analysis
+  - node: 5. intake.types
+    assumption: 'sette tipi: novità normativa, prassi/giurisprudenza, scadenza, quesito del cliente (parere, non anonimizzato), caso cliente (anonimizzato),
+      insight da call (anonimizzato), suggerimento dalla memoria'
+    why: ingressi tipici di uno studio fiscale; il quesito che origina un parere conserva il nome del cliente perché il documento è interno al
+      rapporto, mentre il caso riusato per contenuti pubblici è sempre anonimizzato
+    undo: rimuovere i tipi non usati; aggiungere requires_anonymization a quesito_cliente se i pareri sono destinati a terzi
+  - node: 5. intake.sources
+    assumption: fonti istituzionali (Agenzia delle Entrate, Normattiva/GU, MEF, Cassazione tributaria, EUR-Lex) e stampa specializzata (Sole 24
+      Ore, Eutekne) con pesi iniziali
+    why: fonti standard della materia; pesi non misurati
+    undo: il meta-loop ritara i pesi; eliminare le fonti non consultate
+  - node: 5. intake.freshness_days
+    assumption: news 14, reactivation 30
+    why: valori del template (la tavola indica 7–14 per le notizie)
+    undo: ridurre news a 7 se lo Studio commenta la prassi a stretto giro
+  - node: 6. contract
+    assumption: campi obbligatori e principi di hook della tavola, estesi con i due tipi di apertura del parere; consequence_types esteso con
+      esposizione, sanzione, termine, opportunità
+    why: la scheda 02 §dominio documentale ridefinisce hook_type e consequence per i documenti; nel dominio mixed i valori del content e del document
+      devono convivere nello stesso elenco
+    undo: riportare consequence_types e hook_principles ai valori della tavola se i pareri escono dalla pipeline
+  - node: 7. routing.destinations
+    assumption: iscrizione newsletter (subscribe), pagina del servizio (page), richiesta di appuntamento (call)
+    why: nessuno strumento né diagnostico proprietario noto; sono le destinazioni minime di uno studio professionale; nei pareri la CTA è sempre
+      none (cta_position del canale)
+    undo: aggiungere strumenti (checklist, simulatori) con la loro condizione di pertinenza quando esistono
+  - node: 7. routing.dosage
+    assumption: finestra 30 giorni, totale 5, 3 puri, 1 pagina, 1 appuntamento, sul solo linkedin_company
+    why: quote consigliate dalla scheda 11 per il dominio content; la finestra è mensile e non settimanale perché una pagina aziendale con due
+      post a settimana non riempirebbe un tetto di 5 in 7 giorni e il tetto non sarebbe un vincolo
+    undo: riportare window_days a 7 se la frequenza supera i 3 post a settimana
+  - node: 8. review.criteria
+    assumption: i nove criteri della tavola più il criterio core 'sources' (fonti verificate)
+    why: la scheda 00 prescrive nel dominio documentale gli stessi criteri più il fact-check delle fonti; in uno studio fiscale vale anche per
+      i post pubblici
+    undo: 'portare sources a core: false se rallenta troppo i post brevi'
+  - node: 8. gate_master.pantheon.experts
+    assumption: stratega (veto), editor di voce, lettore-tipo (imprenditore o CFO di PMI cliente), fiscalista revisore (veto, criterio sources),
+      compliance e segreto professionale (veto)
+    why: default della scheda 11 più un revisore di merito fiscale, perché il criterio sources non può restare senza esperto; il lettore-tipo
+      è stimato, l'utente non lo ha descritto
+    undo: rimuovere tax_reviewer e assegnare sources a compliance; ridefinire il lettore-tipo
+  - node: 8. gate_master.pantheon.max_round e soglie
+    assumption: max_round 3, pass_rule all_criteria, soglie della tavola
+    why: consigliato
+    undo: alzare max_round a 4 per i pareri lunghi
+  - node: 9. memory.performance
+    assumption: 'metrica di progetto engagement_rate (linkedin_company e newsletter), medium 0.03 e high 0.06, rilevazione a 7 giorni; per parere
+      la deroga performance_metric: esito_parere con soglie proprie'
+    why: 'nessuno storico fornito: mediana e terzo quartile stimati dai valori del template; l''esito del parere (accolto, modificato, respinto)
+      è una metrica diversa dall''engagement e vive nella deroga per canale'
+    undo: sostituire con mediana e terzo quartile misurati dopo 10 post; ridefinire le soglie di esito_parere dopo 10 pareri
+  - node: 9. memory.republish_after_days e cornici
+    assumption: 60 giorni; gap analysis ogni 14 su finestra 90; cornici in registro istituzionale
+    why: valori del template; le cornici della tavola sono in prima persona e non compatibili con il tono richiesto
+    undo: portare republish_after_days a 90 se la newsletter mensile rende le riproposte troppo ravvicinate
+  - node: 10. lateral_source
+    assumption: attiva su fascicoli/, trascrizioni/ e note-call/; alimenta caso_cliente (anonimizzato); denylist in lateral/denylist.txt, da compilare
+    why: i casi cliente sono la fonte naturale dei contenuti di uno studio fiscale ed entrano solo dopo check_anonymization in PASS; la denylist
+      con i nomi dei clienti la compila il titolare
+    undo: 'enabled: false se lo Studio non vuole mai derivare contenuti dai casi reali'
+  - node: 11. calendar.slots
+    assumption: LinkedIn martedì e giovedì 09:00; newsletter il giorno 5 di ogni mese alle 08:00; i pareri non hanno slot
+    why: slot ragionevoli per un pubblico professionale; lo slot mensile (day_of_month) esprime direttamente la cadenza della newsletter; i pareri
+      sono su richiesta e usano solo lo SLA di firma
+    undo: sostituire con gli orari reali; aggiungere slot se la frequenza aumenta
+  - node: 11. calendar.human_signature_sla_hours
+    assumption: 48 di progetto; 72 per il canale parere (channels[].signature_sla_hours)
+    why: consigliato 48 per i post; un parere richiede una rilettura più lunga del titolare
+    undo: ridurre a 24 per i post di attualità normativa; alzare la deroga del parere se il titolare rivede a settimane
+  - node: 12. parameters_loop
+    assumption: ogni 10 contenuti, variazione massima 0.2, campione minimo 5, esperti della tavola
+    why: consigliato
+    undo: alzare every_n_contents a 20 data la bassa frequenza della newsletter mensile
+  - node: 13. typography
+    assumption: attiva su md, pdf e docx; caporali, en dash; OCR tesseract ita+eng, 200 dpi, similarità 0.97, 3 round
+    why: consigliato; docx è un target perché parere lo richiede; le consegne bilingui richiedono entrambe le lingue OCR usate insieme; lo stile
+      delle virgolette è globale e non per lingua, quindi anche le sezioni inglesi useranno i caporali
+    undo: 'quote_style: curly se le sezioni inglesi devono seguire la tipografia anglosassone'
+  - node: 14. traceability
+    assumption: versioning, hash sha256, ledger e header obbligatorio attivi; MANIFEST.md
+    why: consigliato tutto attivo
+    undo: 'nessuno: le regole dure richiedono comunque ledger e hash'
+  - node: 2. formati del parere
+    assumption: un solo canale parere con render.formats [pdf, docx] dallo stesso .md; classificazione RISERVATO, SLA firma 72 h, metrica esito_parere;
+      newsletter con slot mensile (giorno 5)
+    why: lo schema di configurazione (release 2.0 della skill) permette più formati per canale, deroghe per canale e slot mensili; run_gate verifica
+      ogni formato elencato con il proprio script (verify_pdf_ocr, verify_docx)
+    undo: separare i canali se i due formati hanno destinatari o SLA diversi
+  languages:
+  - it
+  - en
+intake:
+  why_now_required: true
+  freshness_days:
+    news: 14
+    reactivation: 30
+  types:
+  - id: novita_normativa
+    label: Novità normativa (legge, decreto, circolare, provvedimento)
+    treatment: 'Si isola la disposizione che cambia un comportamento concreto del cliente: chi è toccato, da quando, con quale esposizione; il
+      resto della norma non entra'
+  - id: prassi_giurisprudenza
+    label: Prassi dell'Agenzia o sentenza tributaria
+    treatment: Si parte dall'effetto pratico sul contribuente e si dichiara se l'orientamento è consolidato o isolato; gli estremi del documento
+      sono verificati prima del contratto
+  - id: scadenza
+    label: Scadenza o adempimento in arrivo
+    treatment: 'Vale solo se c''è una tesi oltre il promemoria: l''errore ricorrente, il caso in cui conviene non fare, il costo di arrivare tardi'
+  - id: quesito_cliente
+    label: Quesito del cliente che richiede un parere
+    treatment: 'Ingresso del dominio documentale: quesito, fatti rilevanti, documenti ricevuti, lingua o lingue di consegna richieste; il nome
+      del cliente resta perché il parere è interno al rapporto e la classificazione del rendering sale a RISERVATO'
+  - id: caso_cliente
+    label: Caso cliente riusato per un contenuto pubblico
+    treatment: Sempre anonimizzato prima di entrare; il controllo è dello script, non dell'autore; nessun dettaglio che renda riconoscibile il
+      cliente
+    requires_anonymization: true
+  - id: call_insight
+    label: Insight da call o riunione (note grezze)
+    treatment: Estrarre un solo insight, quello con la conseguenza più tangibile; il resto va in memoria
+    requires_anonymization: true
+  - id: memory_suggestion
+    label: Suggerimento dalla memoria editoriale
+    treatment: Riproposta solo con una cornice ammessa e uno sviluppo normativo o di prassi verificato
+  sources:
+  - id: agenzia_entrate
+    label: Agenzia delle Entrate — circolari, risoluzioni, interpelli, provvedimenti
+    url: https://www.agenziaentrate.gov.it
+    weight: 0.8
+  - id: normattiva
+    label: Normattiva e Gazzetta Ufficiale
+    url: https://www.normattiva.it
+    weight: 0.7
+  - id: mef_finanze
+    label: MEF — Dipartimento delle Finanze
+    url: https://www.finanze.gov.it
+    weight: 0.5
+  - id: cassazione_tributaria
+    label: Corte di Cassazione — sezione tributaria
+    weight: 0.5
+  - id: eur_lex
+    label: EUR-Lex (IVA, direttive fiscali, DAC)
+    url: https://eur-lex.europa.eu
+    weight: 0.4
+  - id: sole24ore
+    label: Il Sole 24 Ore — Norme e tributi
+    url: https://www.ilsole24ore.com
+    weight: 0.6
+  - id: eutekne
+    label: Eutekne.info
+    url: https://www.eutekne.info
+    weight: 0.5
+contract:
+  required_fields:
+  - trigger
+  - thesis
+  - contrast
+  - friction
+  - consequence
+  - hook_type
+  - format_channel
+  - closing
+  consequence_types:
+  - costo
+  - rischio
+  - spreco
+  - leva
+  - vantaggio
+  - esposizione
+  - sanzione
+  - termine
+  - opportunità
+  hook_principles:
+  - dolore
+  - curiosità interrotta
+  - dissonanza
+  - identità
+  - quesito e risposta breve
+  - fatto e implicazione
+  contestability_test: Chi, con competenza e buona fede (un altro fiscalista, l'Agenzia, il cliente stesso), potrebbe dissentire da questa tesi?
+    Se nessuno, è un'ovvietà.
+voices:
+- id: studio_istituzionale
+  label: Studio Beta — voce istituzionale
+  language: it
+  register: terza persona («lo Studio»), istituzionale, sobria e precisa; parla a imprenditori, CFO e amministratori di PMI clienti; nessuna ironia,
+    nessuna enfasi, nessuna promozione
+  signature_traits:
+  - la norma citata con estremi esatti, mai «una recente circolare»
+  - una conseguenza pratica con cifra o termine in ogni pezzo
+  - una frase di chiusura che dice che cosa fare, senza esortazioni
+  banned_phrases:
+  - in un mondo in continua evoluzione
+  - è fondamentale
+  - non è un segreto che
+  - in conclusione
+  - a 360 gradi
+  - soluzioni innovative
+  - leader di mercato
+  - partner di fiducia
+  - siamo a vostra disposizione
+  - come noto
+  - in questo articolo
+  sample_refs:
+  - voice/samples/studio-linkedin-01.md
+  - voice/samples/studio-newsletter-01.md
+  default: true
+- id: parere_tecnico
+  label: Studio Beta — parere professionale (italiano, con sezione inglese speculare quando richiesta)
+  language: it
+  register: impersonale e tecnico-giuridico; quesito e risposta breve in apertura; citazioni normative, di prassi e giurisprudenziali con estremi
+    completi; la sezione inglese è speculare a quella italiana, con terminologia fiscale ufficiale e i termini italiani fra parentesi alla prima
+    occorrenza
+  signature_traits:
+  - risposta al quesito nelle prime dieci righe
+  - orientamento contrario esposto e confutato, non taciuto
+  - decisione richiesta al cliente esplicitata in chiusura
+  banned_phrases:
+  - si ritiene opportuno segnalare
+  - come noto
+  - salvo diversa interpretazione
+  - in conclusione
+  - a nostro modesto avviso
+  - it goes without saying
+  - please note that
+  sample_refs:
+  - voice/samples/parere-01.md
+channels:
+- id: linkedin_company
+  label: LinkedIn — pagina aziendale Studio Beta
+  kind: post
+  depth: 3
+  voice: studio_istituzionale
+  limits:
+    words_min: 150
+    words_max: 400
+    emoji_max: 1
+  structure: fatto o norma → equivoco diffuso → tesi → conseguenza pratica per il cliente → chiusura
+  cta_position: first_comment
+  rules:
+  - mai il link nel corpo
+  - nessuna lista con voci simmetriche
+  - estremi della norma o della prassi sempre riportati
+  - nessun nome di cliente, nemmeno anonimizzato in modo riconoscibile
+- id: newsletter_monthly
+  label: Newsletter mensile dello Studio
+  kind: newsletter
+  depth: 4
+  voice: studio_istituzionale
+  limits:
+    words_min: 800
+    words_max: 1600
+  structure: apertura sul tema del mese → analisi di una novità o di un caso anonimizzato → conseguenza e cosa fare → scadenze del mese in coda
+    → una sola CTA in fondo
+  cta_position: body_end
+  rules:
+  - un tema principale per numero, non una rassegna
+  - 'le scadenze in coda sono servizio, non contenuto: senza tesi'
+  - 'una sola uscita al mese: la coda non accoda un secondo numero nello stesso mese'
+  render:
+    format: md
+    canonical_md: true
+- id: parere
+  label: Parere al cliente (PDF e DOCX dallo stesso .md)
+  kind: document
+  depth: 5
+  voice: parere_tecnico
+  limits:
+    words_min: 1200
+    words_max: 5000
+  structure: header (titolo, versione, data, autori, hash, classificazione) → quesito e risposta breve → fatti e documenti esaminati → quadro
+    normativo e di prassi → analisi → orientamento contrario e sua confutazione → conclusione → decisione richiesta; se bilingue, sezione inglese
+    speculare dopo quella italiana
+  cta_position: none
+  link_allowed: false
+  rules:
+  - classificazione RISERVATO nell'header
+  - ogni citazione con estremi completi; nessun [FONTE DA VERIFICARE] residuo alla revisione finale
+  - nessun tono promozionale
+  - la sezione inglese non aggiunge né omette nulla rispetto a quella italiana
+  render:
+    formats:
+    - pdf
+    - docx
+    canonical_md: true
+  classification: RISERVATO
+  signature_sla_hours: 72
+  performance_metric: esito_parere
+  language: it
+routing:
+  no_cta_allowed: true
+  cta_justification_rule: 'Se devi spiegare perché la CTA è rilevante, non lo è: contenuto puro. Nei pareri la CTA non esiste: la chiusura è la
+    decisione richiesta al cliente.'
+  destinations:
+  - id: newsletter_signup
+    label: Iscrizione alla newsletter mensile
+    kind: subscribe
+    when: sempre ammessa sui post LinkedIn; mai nei pareri
+  - id: service_page
+    label: Pagina del servizio sul sito dello Studio
+    kind: page
+    when: il pezzo tratta un adempimento o un'area che lo Studio presidia con un servizio specifico; mai la home
+  - id: appointment_call
+    label: Richiesta di appuntamento con lo Studio
+    kind: call
+    when: il tema richiede l'esame della posizione specifica del lettore e non si risolve con un'indicazione generale
+  dosage:
+    window_days: 30
+    total: 5
+    pure: 3
+    tool_cta: 1
+    call_cta: 1
+    applies_to_channels:
+    - linkedin_company
+review:
+  criteria:
+  - id: hook
+    label: Hook / apertura
+    test: 'Ferma la lettura ed è specifico di questo pezzo (per un parere: quesito e risposta breve sono in testa)?'
+    core: true
+  - id: thesis
+    label: Tesi / conclusione
+    test: Un altro fiscalista competente potrebbe contestarla?
+    core: true
+  - id: contrast
+    label: Contrasto
+    test: C'è un equivoco smontato o un orientamento contrario esposto e confutato?
+    core: true
+  - id: friction
+    label: Frizione
+    test: Il lettore-tipo (imprenditore, CFO) riconosce il proprio rischio in un punto preciso?
+    core: true
+  - id: consequence
+    label: Conseguenza
+    test: È nominata una conseguenza tangibile (costo, esposizione, sanzione, termine, opportunità)?
+    core: true
+  - id: voice
+    label: Voce
+    test: 'Il registro è quello dello Studio: istituzionale, preciso, senza enfasi né promozione?'
+    core: true
+  - id: sources
+    label: Fonti verificate
+    test: Ogni norma, prassi o sentenza citata ha estremi completi e verificati; nessun segnaposto [FONTE DA VERIFICARE] residuo?
+    core: true
+  - id: no_ai_signals
+    label: Zero segnali AI
+    test: Nessuna formula standard, nessuna lista simmetrica, ritmo non piatto?
+    core: false
+    deterministic_check: check_symmetry
+  - id: closing
+    label: Chiusura
+    test: Chiude in un colpo con che cosa fare o quale decisione prendere, senza riassunto?
+    core: false
+  - id: cta
+    label: CTA
+    test: Se c'è, è proseguimento naturale e non appendice; se non c'è, era la scelta giusta?
+    core: false
+    deterministic_check: check_rendering
+  diagnoses:
+  - id: ai_signals
+    label: Segnali AI
+    symptoms:
+    - formule standard
+    - liste perfette
+    - tono da assistente
+    - titoli con i due punti a raffica
+  - id: voice_drift
+    label: Drift di voce
+    symptoms:
+    - promozionale
+    - enfatico
+    - generico
+    - prima persona singolare nei canali istituzionali
+  - id: strategic_weakness
+    label: Debolezza di merito
+    symptoms:
+    - tesi mancante
+    - nessun orientamento contrario
+    - nessuna conseguenza
+    - norma citata senza estremi
+  - id: rhythm
+    label: Ritmo e chiarezza
+    symptoms:
+    - testo piatto
+    - chiusura debole
+    - CTA incoerente
+    - sezione inglese non speculare
+  verdicts:
+  - id: approve_ready
+    label: Pronta per approvazione
+    route_to: human_gate
+  - id: polish
+    label: Lima
+    route_to: render
+  - id: rewrite_partial
+    label: Riscrivi parzialmente
+    route_to: generate
+  - id: rewrite_full
+    label: Riscrivi da capo
+    route_to: contract
+  thresholds:
+    missing_core_min_verdict: rewrite_partial
+    ai_signals_rewrite_at: 3
+    polish_max_ai_signals: 1
+  ai_signals:
+    banned_phrases:
+    - in un mondo in continua evoluzione
+    - è fondamentale
+    - non è un segreto che
+    - in conclusione
+    - in questo articolo
+    - scopriamo insieme
+    - sfide e opportunità
+    - in definitiva
+    - vale la pena notare
+    - come noto
+    - si ritiene opportuno segnalare
+    symmetric_list_min_items: 3
+    symmetric_list_tolerance: 0.15
+    max_sentence_length_variance_floor: 0.25
+    headings_with_colon_max: 2
+gate_master:
+  enabled: true
+  pantheon:
+    max_round: 3
+    pass_rule: all_criteria
+    stop_on_no_progress: true
+    experts:
+    - id: strategist
+      role: Stratega
+      focus: tesi, contrasto, conseguenza; ignora lo stile
+      criteria:
+      - thesis
+      - contrast
+      - consequence
+      veto: true
+    - id: voice_editor
+      role: Editor di voce
+      focus: voce istituzionale, ritmo, apertura, chiusura; ignora il merito fiscale
+      criteria:
+      - hook
+      - voice
+      - closing
+      - no_ai_signals
+    - id: reader
+      role: Lettore-tipo (imprenditore o CFO di una PMI cliente dello Studio)
+      focus: 'frizione: riconosco il mio rischio? Ignora la dottrina'
+      criteria:
+      - friction
+    - id: tax_reviewer
+      role: Fiscalista revisore
+      focus: correttezza di norme, prassi e giurisprudenza citate, estremi completi, orientamenti aggiornati; ignora lo stile
+      criteria:
+      - sources
+      veto: true
+    - id: compliance
+      role: Compliance, segreto professionale e riservatezza
+      focus: dati personali, nomi di clienti, cifre non verificate, classificazione del documento; ignora lo stile
+      criteria: []
+      veto: true
+memory:
+  store: memory/content-memory.jsonl
+  performance:
+    check_after_days: 7
+    metric: engagement_rate
+    thresholds:
+      high: 0.06
+      medium: 0.03
+    feeds_discovery_weights: true
+  republish_after_days: 60
+  gap_analysis_every_days: 14
+  gap_analysis_window_days: 90
+  pillars:
+  - id: imposte_dirette
+    label: Imposte dirette (IRES, IRPEF, IRAP) e reddito d'impresa
+    target_share: 0.2
+  - id: iva
+    label: IVA e imposte indirette
+    target_share: 0.15
+  - id: adempimenti_scadenze
+    label: Adempimenti e scadenze
+    target_share: 0.15
+  - id: fiscalita_internazionale
+    label: Fiscalità internazionale e transfer pricing
+    target_share: 0.15
+  - id: agevolazioni
+    label: Agevolazioni e crediti d'imposta
+    target_share: 0.1
+  - id: accertamento_contenzioso
+    label: Accertamento e contenzioso tributario
+    target_share: 0.1
+  - id: novita_prassi
+    label: Novità normative e prassi
+    target_share: 0.15
+  frames:
+  - aggiornamento normativo
+  - come anticipato nella newsletter di
+  - cosa è cambiato da allora
+  - a un anno di distanza
+lateral_source:
+  enabled: true
+  inputs:
+  - fascicoli/
+  - trascrizioni/
+  - note-call/
+  feeds_intake_type: caso_cliente
+  anonymization:
+    entities:
+    - PERSON
+    - ORG
+    - EMAIL
+    - PHONE
+    - VAT
+    - TAXCODE
+    - IBAN
+    - URL
+    - ADDRESS
+    - AMOUNT
+    pseudonym_patterns:
+      ORG: Società {letter}
+      PERSON: Referente {letter}
+    denylist_file: lateral/denylist.txt
+    verified_by_script: true
+calendar:
+  queue_file: calendar/queue.jsonl
+  human_signature_sla_hours: 48
+  auto_publish: false
+  slots:
+  - channel: linkedin_company
+    weekday: tue
+    time: "09:00"
+  - channel: linkedin_company
+    weekday: thu
+    time: "09:00"
+  - channel: newsletter_monthly
+    day_of_month: 5
+    time: "08:00"
+parameters_loop:
+  every_n_contents: 10
+  proposals_require_approval: true
+  max_change_per_round: 0.2
+  min_sample: 5
+  tunable:
+  - intake.freshness_days.news
+  - intake.sources[].weight
+  - routing.dosage
+  - channels[].limits
+  - memory.pillars[].target_share
+  - review.ai_signals.banned_phrases
+  experts:
+  - id: analyst
+    role: Analista di performance
+    focus: correla verdetti, pillar e metriche; propone pesi e dosaggio
+  - id: editor_in_chief
+    role: Caporedattore
+    focus: coerenza della linea editoriale dello Studio; frena le oscillazioni
+  - id: skeptic
+    role: Scettico statistico
+    focus: campione piccolo, stagionalità fiscale, cause alternative
+typography:
+  enabled: true
+  targets:
+  - md
+  - pdf
+  - docx
+  max_round: 3
+  rules:
+    smart_quotes: true
+    quote_style: guillemets
+    dash_style: en
+    no_double_spaces: true
+    no_trailing_spaces: true
+    space_before_punctuation_forbidden: true
+    max_consecutive_blank_lines: 2
+    orphan_heading_forbidden: true
+    ellipsis_char: true
+    apostrophe_typographic: true
+    require_final_punctuation: true
+  ocr:
+    enabled: true
+    engine: tesseract
+    languages:
+    - ita
+    - eng
+    dpi: 200
+    min_similarity: 0.97
+    compare_with_pdftotext_first: true
+traceability:
+  versioning: true
+  hash: sha256
+  ledger: true
+  header_required: true
+  manifest_file: MANIFEST.md

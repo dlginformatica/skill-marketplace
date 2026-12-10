@@ -1,0 +1,9 @@
+{
+  "name": "vignette-corsi",
+  "version": "1.0.0",
+  "description": "Vignette e brevi strisce didattiche in SVG per il contorno dei corsi del portale",
+  "author": {
+    "name": "Gaetano Giarrusso e Ufficio USIS"
+  },
+  "repository": "https://github.com/dlginformatica/skill-vignette-corsi"
+}

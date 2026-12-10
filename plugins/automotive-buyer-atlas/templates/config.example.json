@@ -1,0 +1,225 @@
+{
+  "project": {
+    "mode": "create",
+    "slug": "marca-modello-buyer-atlas-italia",
+    "title": "Marca Modello Buyer Atlas Italia",
+    "author": "Manus AI",
+    "language": "it",
+    "as_of": "2026-08-26",
+    "markets": ["IT", "EU"],
+    "vehicle_scope": "new_and_used"
+  },
+  "vehicles": [
+    {
+      "brand": "Marca",
+      "model": "Modello",
+      "generations": ["generazione corrente"],
+      "powertrains": ["bev"],
+      "model_years": [2025, 2026]
+    }
+  ],
+  "depth": {
+    "level": 5,
+    "target_content_pages": 273,
+    "minimum_words_per_content_page": 448,
+    "minimum_total_words": 122511,
+    "allow_page_override": true,
+    "count_cover_and_colophon": false
+  },
+  "publication": {
+    "output_mode": "single-volume",
+    "also_emit_separate_volumes": true,
+    "single_volume_config": "volume/single_volume_config.json",
+    "single_volume_gate_report": "quality/SINGLE_VOLUME_GATE_REPORT.json"
+  },
+  "research": {
+    "include_public_social": true,
+    "include_private_or_login_bypass": false,
+    "minimum_source_classes": ["official", "instrumented_test", "editorial", "owner_public"],
+    "require_market_and_model_year": true,
+    "missing_value": null
+  },
+  "deliverables": {
+    "monograph_markdown": true,
+    "editorial_pdf": true,
+    "datasets": true,
+    "vehicle_catalog": true,
+    "image_gallery": true,
+    "photo_manifest": true,
+    "publication_review_report": true,
+    "video_manual_catalog": true,
+    "authorized_media_archive": true,
+    "aftermarket_appendix": true,
+    "ten_pros_ten_cons": true,
+    "buyer_profile_comparison": true,
+    "vehicle_slide_deck": true,
+    "publication_compliance_score": true,
+    "single_volume": true,
+    "financial_simulator_print_pdf": true,
+    "usage_simulator_print_pdf": true,
+    "anti_thin_content_report": true,
+    "targeted_research_gap_registry": true,
+    "editorial_design_report": true,
+    "editorial_database": true,
+    "dynamic_general_index": true,
+    "dynamic_analytical_index": true,
+    "model_year_matrix": true,
+    "defect_software_recall_matrix": true,
+    "real_world_consumption_charging": true,
+    "offers_and_incentives": true,
+    "commercial_data_feed": true,
+    "dealer_appendix": true,
+    "workshop_appendix": true,
+    "web_app": true,
+    "financial_simulator": true,
+    "ownership_tco_comparison": true,
+    "saved_scenarios": true,
+    "quote_comparison": true,
+    "local_pdf_ocr": true,
+    "usage_cost_simulator": true,
+    "handoffs": true,
+    "drive_archive": true
+  },
+  "usage_scenario": {
+    "template": "templates/standard_usage_scenario.json",
+    "enabled_powertrains": ["bev", "full_hybrid", "phev", "diesel"],
+    "price_refresh_on_mount": true,
+    "price_cache_fallback": true,
+    "show_price_source_and_freshness": true,
+    "preserve_manual_overrides": true
+    ,"all_publication_vehicles_required": true
+  },
+  "commercial_data": {
+    "vehicle_catalog": "vehicle_catalog.json",
+    "feed_config": "commercial_feed_config.json",
+    "coverage_report": "SIMULATOR_GATE_REPORT.json",
+    "refresh_button_required": true,
+    "show_source_date_and_freshness": true,
+    "cache_fallback_explicit": true,
+    "preserve_manual_overrides": true,
+    "all_publication_vehicles_required": true,
+    "null_when_unavailable": true
+  },
+  "ownership_comparison": {
+    "annual_km_required": true,
+    "ownership_years_required": true,
+    "total_km_calculated": true,
+    "compare_full_hybrid_phev_diesel": true,
+    "show_absolute_monthly_per_km_delta": true,
+    "separate_tco_and_cash_requirement": true,
+    "avoid_principal_depreciation_double_count": true,
+    "save_load_duplicate_delete_export": true,
+    "local_privacy_first_storage": true,
+    "minimum_saved_scenarios": 6
+  },
+  "photography": {
+    "manifest": "photo_manifest.json",
+    "gate_config": "photo_gate_config.json",
+    "minimum_photos_at_level_5_per_vehicle": 18,
+    "require_front_sides_rear_interior_trunk_underhood_details": true,
+    "require_visual_review": true,
+    "require_provenance_and_usage_basis": true,
+    "require_duplicate_detection": true
+  },
+  "media_archive": {
+    "manifest": "media_manifest.json",
+    "download_authorized_only": true,
+    "keep_link_only_records": true,
+    "require_sha256_for_local_files": true,
+    "require_manual_article_video_search": true
+  },
+  "aftermarket": {
+    "catalog": "aftermarket_catalog.json",
+    "appendix_required": true,
+    "require_exact_compatibility": true,
+    "require_legal_warranty_adas_hv_checks": true
+  },
+  "buyer_decision": {
+    "profile_required": true,
+    "exact_pros_per_vehicle": 10,
+    "exact_cons_per_vehicle": 10,
+    "required_planes": ["product", "usage", "economics_tco", "risk_reliability", "service_network", "practicality", "technology_software", "residual_value", "subjective_fit"],
+    "required_levels": ["screening", "matrix", "scenarios", "decision"],
+    "minimum_weight_coverage": 0.8
+  },
+  "slides": {
+    "required": true,
+    "photos_per_vehicle": 5,
+    "require_description_average_price_pros_cons": true,
+    "require_green_photo_price_content_design_gates_before_generation": true
+  },
+  "editorial_design": {
+    "contract": "quality/editorial_design_contract.json",
+    "gate_config": "quality/editorial_design_gate_config.json",
+    "assessment": "quality/editorial_design_assessment.json",
+    "gate_report": "quality/EDITORIAL_DESIGN_GATE_REPORT.json",
+    "required_score_each": 10,
+    "require_visual_review": true,
+    "require_before_after": true,
+    "require_pdf_web_slide_consistency": true
+  },
+  "catalog_lifecycle": {
+    "registry": "catalog_dependency_registry.json",
+    "allow_seamless_add": true,
+    "remove_as_reversible_archive": true,
+    "snapshot_before_transaction": true,
+    "rollback_on_integrity_failure": true,
+    "preserve_historical_records": true
+  },
+  "editorial_database": {
+    "database": "editorial/editorial.db",
+    "schema": "editorial/editorial_schema.sql",
+    "config": "editorial/editorial_database_config.json",
+    "source": "editorial/source.md",
+    "analytical_terms": "editorial/analytical_index_terms.json",
+    "stable_ids_required": true,
+    "forbid_hard_coded_references": true,
+    "dynamic_numbering_required": true,
+    "dynamic_general_index_required": true,
+    "dynamic_analytical_index_required": true,
+    "two_pass_pdf_mapping_required": true,
+    "invalidate_page_map_on_revision": true,
+    "snapshot_before_mutation": true,
+    "rollback_required": true
+  },
+  "review_existing": {
+    "enabled": true,
+    "request_template": "templates/publication_review_request.example.json",
+    "preserve_originals": true,
+    "require_inventory_sha256": true,
+    "require_before_after_diff": true,
+    "require_requirement_by_requirement_score_1_to_10": true,
+    "require_compliance_before_after_delta": true,
+    "require_dynamic_reference_migration": true,
+    "require_design_before_after": true,
+    "rerun_all_mandatory_gates": true
+  },
+  "quality": {
+    "content_gate_required": true,
+    "photo_gate_required": true,
+    "typography_gate_required": true,
+    "review_existing_gate_required": true,
+    "simulator_gate_required": true,
+    "extension_modules_gate_required": true,
+    "catalog_integrity_gate_required": true,
+    "compliance_assessment_required": true,
+    "single_volume_gate_required": true,
+    "simulator_report_export_gate_required": true,
+    "anti_thin_content_gate_required": true,
+    "content_research_cycle_gate_required": true,
+    "editorial_design_gate_required": true,
+    "editorial_database_gate_required": true,
+    "hard_gate_exit_only_when_green": true,
+    "minimum_page_occupancy": 0.60,
+    "median_page_occupancy": 0.72,
+    "maximum_consecutive_sparse_pages": 0,
+    "critical_claims_require_primary_source": true,
+    "software_tests_required": true
+  },
+  "archive": {
+    "root": "archive",
+    "create_sha256": true,
+    "keep_history": true,
+    "verify_remote_size_and_checksum": true
+  }
+}

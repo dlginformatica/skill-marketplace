@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "vehicle_index": ["marca-modello-my26"],
+  "items": [
+    {
+      "id": "marca-modello-accessorio-001",
+      "vehicle_id": "marca-modello-my26",
+      "category": "protezione",
+      "title": "Accessorio da verificare",
+      "manufacturer": "Produttore",
+      "seller": "Venditore",
+      "source_url": "https://example.com/accessory",
+      "price": null,
+      "currency": "EUR",
+      "as_of": "2026-08-26",
+      "compatible_variants": ["Long Range"],
+      "model_years": ["MY26"],
+      "markets": ["IT"],
+      "installation": "professional_recommended",
+      "homologation": null,
+      "road_legal_status": "unknown",
+      "warranty_impact": "unknown",
+      "adas_impact": "none_known",
+      "high_voltage_impact": "none_known",
+      "risk_notes": "Verificare compatibilità e condizioni del costruttore.",
+      "evidence_grade": "D",
+      "recommendation_status": "not_verified"
+    }
+  ]
+}

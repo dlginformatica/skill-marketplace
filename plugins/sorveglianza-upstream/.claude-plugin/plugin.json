@@ -1,0 +1,9 @@
+{
+  "name": "sorveglianza-upstream",
+  "version": "1.1.0",
+  "description": "Sorveglianza degli upstream delle skill derivate e ricostruzione dei bundle",
+  "author": {
+    "name": "Gaetano Giarrusso con Claude in Cowork"
+  },
+  "repository": "https://github.com/dlginformatica/skill-sorveglianza-upstream"
+}

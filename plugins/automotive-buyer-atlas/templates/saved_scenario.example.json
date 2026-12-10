@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "id": "uuid",
+  "name": "Marca Modello · 5 anni · 36000 km/a",
+  "saved_at": "2026-08-26T12:00:00Z",
+  "vehicle_id": "marca-modello-bev-my26",
+  "finance_inputs": {
+    "price_eur": 50000,
+    "discount_eur": 0,
+    "public_incentive_eur": 0,
+    "local_incentive_eur": 0,
+    "trade_in_eur": 0,
+    "down_payment_eur": 10000,
+    "tan_percent": 6.99,
+    "months": 60,
+    "balloon_eur": 0,
+    "fees_eur": 450
+  },
+  "usage_inputs": {
+    "annual_km": 36000,
+    "ownership_years": 5,
+    "total_km": 180000,
+    "scenario_id": "standard-usage-scenario",
+    "energy_snapshot_as_of": "2026-08-26T12:00:00Z"
+  },
+  "benchmark_purchase_prices_eur": {
+    "full_hybrid": 44000,
+    "phev": 48000,
+    "diesel": 42000
+  },
+  "results": {
+    "selected_tco_eur": null,
+    "selected_cash_required_eur": null,
+    "selected_cost_per_km_eur": null,
+    "delta_vs_full_hybrid_eur": null,
+    "delta_vs_phev_eur": null,
+    "delta_vs_diesel_eur": null
+  },
+  "privacy": {
+    "storage": "local-only",
+    "contains_personal_data": false
+  }
+}

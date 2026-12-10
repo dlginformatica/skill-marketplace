@@ -1,0 +1,10 @@
+{
+  "name": "cli-anything",
+  "version": "2.1.1",
+  "description": "Costruzione e collaudo di harness CLI per far pilotare software reali a un agente",
+  "author": {
+    "name": "HKUDS"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/dlginformatica/skill-cli-anything"
+}

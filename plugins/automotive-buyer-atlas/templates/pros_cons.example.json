@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "vehicle_index": ["marca-modello-my26"],
+  "vehicles": [
+    {
+      "vehicle_id": "marca-modello-my26",
+      "template_only": true,
+      "pros": [],
+      "cons": []
+    }
+  ]
+}

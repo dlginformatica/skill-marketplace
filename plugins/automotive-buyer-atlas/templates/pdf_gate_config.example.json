@@ -1,0 +1,23 @@
+{
+  "min_pages": 240,
+  "max_pages": 340,
+  "min_images": 11,
+  "min_effective_dpi": 180,
+  "require_running_matter": true,
+  "min_page_coverage": 0.6,
+  "median_page_coverage": 0.72,
+  "consecutive_low_threshold": 0.55,
+  "background_threshold": 18,
+  "coverage_crop": {
+    "left": 0.04,
+    "right": 0.96,
+    "top": 0.03,
+    "bottom": 0.92
+  },
+  "deliberate_low_coverage_pages": {
+    "1": "copertina editoriale autonoma",
+    "65": "chiusura sezione con checklist sostanziale prima di un blocco immagine non spezzabile",
+    "92": "chiusura del capitolo importazione X9 prima di un blocco immagine non spezzabile",
+    "249": "apertura appendice offerte e conclusione datata"
+  }
+}

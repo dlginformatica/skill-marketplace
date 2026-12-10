@@ -1,0 +1,58 @@
+{
+  "_doc": "Contesto di sessione per project-capsule v2.0: lo compila Claude leggendo la sessione corrente, lo script non puo' vederla. Compilare solo cio' che e' reale; lasciare vuoti gli elenchi che non si applicano. Le chiavi '_doc*' sono documentazione.",
+  "client": "Claude Cowork desktop (Windows)",
+  "model": "claude-fable-5",
+  "rules_version": "v.1.1",
+  "classification": "USO INTERNO",
+  "session_mcp_connectors": [
+    "esempio: filesystem",
+    "esempio: gamma",
+    "esempio: supabase"
+  ],
+  "session_skills_loaded": [
+    "esempio: docx",
+    "esempio: xlsx",
+    "esempio: legal-italiano"
+  ],
+  "session_plugins": [
+    "esempio: superpowers-cowork",
+    "esempio: pdf-viewer"
+  ],
+  "derogations": [
+    "esempio: R3.7 sospesa su richiesta utente il 2026-06-03 per i soli file di codice"
+  ],
+  "conversation_synthesis": {
+    "_doc": "Il valore aggiunto umano: decisioni con razionale, blocker risolti, milestone, prossimi passi, domande aperte. Specifici e concisi.",
+    "decisions": [
+      "esempio: scelto bundle .zip con manifest invece di singolo .md"
+    ],
+    "blockers_resolved": [
+      "esempio: diritti di scrittura sulla cartella D:\\progetti concessi il 2026-06-03"
+    ],
+    "milestones": [
+      "esempio: v.1.0 consegnata"
+    ],
+    "next_steps": [
+      "esempio: test end-to-end della skill su progetto reale"
+    ],
+    "open_questions": [
+      "esempio: includere o no i binari pesanti nel payload"
+    ]
+  },
+  "required_components": {
+    "_doc": "Cosa servira' nel nuovo ambiente perche' il progetto funzioni.",
+    "skills": [
+      "esempio: docx — necessaria per rigenerare i deliverable Word"
+    ],
+    "plugins": [
+      "esempio: pdf-viewer — apertura interattiva dei PDF"
+    ],
+    "mcp_connectors": [
+      "esempio: supabase — accesso al database del progetto"
+    ],
+    "folders": [
+      "esempio: D:\\progetti\\alfa — diritti R/W richiesti"
+    ]
+  },
+  "notes": "Campo libero: qualunque contesto utile non strutturato altrove."
+}

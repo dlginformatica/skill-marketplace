@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "issues": [
+    {
+      "id": "REV-001",
+      "severity": "critical",
+      "artifact": "MONOGRAFIA.md",
+      "category": "photography",
+      "finding": "Manca la vista posteriore del veicolo.",
+      "evidence": "PHOTO_GATE_REPORT.json: required_view rear",
+      "planned_correction": "Aggiungere foto verificata e rigenerare Markdown/PDF.",
+      "status": "open"
+    }
+  ]
+}

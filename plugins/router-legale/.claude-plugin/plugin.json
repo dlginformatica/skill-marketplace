@@ -1,0 +1,10 @@
+{
+  "name": "router-legale",
+  "version": "1.2.0",
+  "description": "Router unico dell'ecosistema legale italiano",
+  "author": {
+    "name": "Gaetano Giarrusso"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/dlginformatica/skill-router-legale"
+}

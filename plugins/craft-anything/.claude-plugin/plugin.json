@@ -1,0 +1,9 @@
+{
+  "name": "craft-anything",
+  "version": "2.2.1",
+  "description": "Studio di software distribuito e ricostruzione di una versione propria con Craft Anything",
+  "author": {
+    "name": "ArtCraft Team e contributori di Craft Anything"
+  },
+  "repository": "https://github.com/dlginformatica/skill-craft-anything"
+}

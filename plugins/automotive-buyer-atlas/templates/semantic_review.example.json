@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "unit_id": "chapter-001-p001",
+      "role": "substantive",
+      "scores": {"substance":8,"specificity":8,"evidence":8,"buyer_utility":8,"novelty":8},
+      "exhaustive_for_scope": true,
+      "gaps": [],
+      "research_queries": [],
+      "required_source_classes": [],
+      "reviewer_note": "Valutazione basata sul testo e sulle citazioni visibili."
+    }
+  ]
+}

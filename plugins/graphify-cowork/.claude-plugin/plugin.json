@@ -1,0 +1,10 @@
+{
+  "name": "graphify-cowork",
+  "version": "2.0.0",
+  "description": "Grafo di conoscenza persistente da cartelle, file o repository GitHub",
+  "author": {
+    "name": "Safi Shamsi e contributori di graphify"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/dlginformatica/skill-graphify-cowork"
+}

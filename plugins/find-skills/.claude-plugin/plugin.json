@@ -1,0 +1,10 @@
+{
+  "name": "find-skills",
+  "version": "1.1.0",
+  "description": "Ricerca di skill su skills.sh, verifica di convertibilità e conversione per Cowork",
+  "author": {
+    "name": "Vercel"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/dlginformatica/skill-find-skills"
+}

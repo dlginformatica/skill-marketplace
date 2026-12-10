@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "publication_id": "publication-id",
+  "revision_id": "R01",
+  "reviewed_at": "2026-08-26T12:00:00Z",
+  "reviewer": "revisore-indipendente",
+  "visual_review_completed": true,
+  "contract_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "samples": [
+    {"id":"sample-cover","role":"cover","path":"review/page-0001.png","page":1,"reviewed":true,"findings":[]}
+  ],
+  "external_reports": [
+    {"id":"content-gate","path":"quality/CONTENT_GATE_REPORT.json"},
+    {"id":"pdf-gate","path":"quality/PDF_GATE_REPORT.json"},
+    {"id":"photo-gate","path":"quality/PHOTO_GATE_REPORT.json"},
+    {"id":"running-matter-gate","path":"quality/RUNNING_MATTER_REPORT.json"}
+  ],
+  "deterministic_metrics": {"embedded_fonts":true,"minimum_image_dpi":300,"minimum_contrast_ratio":7.1,"palette_colors":["#F3EFE3","#141414","#E43D30"],"cover_present":true,"running_matter_verified":true},
+  "dimensions": [
+    {"id":"typography","score":10,"evidence_ids":["sample-cover"],"rationale":"Gerarchia e leggibilità verificate.","findings":[],"correction":null},
+    {"id":"running_matter","score":10,"evidence_ids":["sample-cover"],"rationale":"Titolo, tipo, revisione e pagine sono dinamici e verificati.","findings":[],"correction":null}
+  ]
+}

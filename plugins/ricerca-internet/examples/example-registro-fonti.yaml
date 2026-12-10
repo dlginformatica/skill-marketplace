@@ -1,0 +1,120 @@
+# Esempio di registro fonti popolato
+# Skill: ricerca-internet (modalità fonti), versione 1.0.0
+#
+# Questo esempio mostra cinque voci di registro con tutti i 15 campi obbligatori
+# popolati correttamente, raggruppate per la varietà di piattaforma. Da usare
+# come riferimento durante la compilazione del registro reale del progetto
+# chiamante.
+
+meta:
+  progetto: "Esempio dimostrativo skill universale"
+  dominio: "Editoria tecnica - manualistica generica"
+  responsabile_redazione: "Redazione Alfa"
+  classificazione: "USO INTERNO"
+  formato_codici_fonte: "tipo-NNN"
+  scala_affidabilita: "1-5 (vedi docs/fonti/protocollo-ricerca.md)"
+  data_inizio_registro: "2026-05-21"
+  ultima_modifica: "2026-05-21"
+  encoding: "UTF-8 senza BOM"
+  versione_corrente_bibliografia: "r.1.0"
+
+fonti:
+
+  - id: "normativa-001"
+    url: "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32016R0679"
+    piattaforma: "normativa"
+    dominio: "eur-lex.europa.eu"
+    titolo: "Regolamento (UE) 2016/679 (GDPR)"
+    autore: "Parlamento europeo e Consiglio"
+    data_pubblicazione: "2016-04-27"
+    data_accesso: "2026-05-21"
+    lingua: "it"
+    sistema_correlato: "GDPR-PRIVACY"
+    affidabilita: 5
+    tipo_contenuto: "paragrafo normativo"
+    contenuto_chiave: |
+      Articolo 6 definisce le basi giuridiche del trattamento dei dati personali.
+      Articolo 13 disciplina l'informativa al soggetto interessato. Riferimento
+      cogente per il capitolo del manuale che tratta archiviazione contenuti.
+    archiviato_in: "01_FONTI/normativa/2026-05-21_eurlex_gdpr.pdf"
+    citazione_per: ["CAP-PRIVACY-01"]
+
+  - id: "manuale-uff-001"
+    url: "https://www.audison.com/files/manuals/AV-K3-Manual-Italian-rev2025-03.pdf"
+    piattaforma: "manuale_ufficiale"
+    dominio: "audison.com"
+    titolo: "Audison Voce AV K3 — Manuale tecnico, edizione 2025-03"
+    autore: "Audison srl, divisione tecnica"
+    data_pubblicazione: "2025-03-01"
+    data_accesso: "2026-05-21"
+    lingua: "it"
+    sistema_correlato: "AUDIO-AMP"
+    affidabilita: 5
+    tipo_contenuto: "manuale tecnico"
+    contenuto_chiave: |
+      Manuale tecnico ufficiale Audison Voce AV K3 con specifiche misurate,
+      diagrammi di cablaggio, procedura di calibratura DSP. Edizione 2025-03
+      con numero di pagine 84 e codice articolo AVK3-MAN-IT-202503.
+    archiviato_in: "01_FONTI/manuali/2025-03_audison_voce-avk3.pdf"
+    citazione_per: ["CAP-AUDIO-01", "CAP-AUDIO-02"]
+
+  - id: "sito-001"
+    url: "https://www.quattroruote.it/news/aftermarket/2025/04/15/installazione-audio-aftermarket-veicoli-ibridi.html"
+    piattaforma: "sito_specializzato"
+    dominio: "quattroruote.it"
+    titolo: "Installazione audio aftermarket su veicoli ibridi: avvertenze CAN-bus"
+    autore: "Mario Rossi, redazione Quattroruote"
+    data_pubblicazione: "2025-04-15"
+    data_accesso: "2026-05-21"
+    lingua: "it"
+    sistema_correlato: "AUDIO-AMP"
+    affidabilita: 4
+    tipo_contenuto: "articolo"
+    contenuto_chiave: |
+      Articolo redazionale di Quattroruote che discute le precauzioni per
+      l'installazione di amplificatori aftermarket su veicoli ibridi. Riporta
+      interviste a installatori certificati e dati di garanzia post-vendita.
+    archiviato_in: "01_FONTI/articoli/2025-04-15_quattroruote_audio-aftermarket-ibridi.pdf"
+    citazione_per: ["CAP-INTRO-01"]
+
+  - id: "forum-001"
+    url: "https://forum.audison.com/topic/12345/installazione-DSP-veicoli-ibridi"
+    piattaforma: "forum"
+    dominio: "forum.audison.com"
+    titolo: "Installazione DSP su veicoli ibridi: configurazione bypass"
+    autore: "MarcoTecnicoCertificato (admin), tre risposte di utenti certificati"
+    data_pubblicazione: "2025-11-08"
+    data_accesso: "2026-05-21"
+    lingua: "it"
+    sistema_correlato: "AUDIO-AMP"
+    affidabilita: 3
+    tipo_contenuto: "thread"
+    contenuto_chiave: |
+      Thread del forum ufficiale Audison con discussione tecnica su retrofit
+      di DSP su veicoli ibridi. L'admin certificato riporta una procedura di
+      calibratura testata su tre veicoli. Tre utenti certificati confermano.
+    archiviato_in: "02_MEDIA/snapshots/2026-05-21_forum-audison_thread-12345.md"
+    archivio_pubblico_url: "https://web.archive.org/web/20260521/https://forum.audison.com/thread/12345"
+    citazione_per: ["CAP-AUDIO-03"]
+
+  - id: "youtube-001"
+    url: "https://www.youtube.com/watch?v=ABC123XYZ"
+    piattaforma: "youtube"
+    dominio: "youtube.com"
+    titolo: "MG3 Hybrid+ teardown della head unit stock"
+    autore: "Canale Tecnico Specializzato (28k iscritti)"
+    data_pubblicazione: "2025-09-22"
+    data_accesso: "2026-05-21"
+    lingua: "en"
+    sistema_correlato: "HEAD-UNIT"
+    affidabilita: 3
+    tipo_contenuto: "video"
+    contenuto_chiave: |
+      Video di teardown della head unit stock del MG3 Hybrid+. Identifica i pin
+      del connettore X38 e dichiara la corrispondenza dei segnali. Trascrizione
+      completa in 02_MEDIA/transcripts/. Community attiva nei commenti corregge
+      tre dettagli del pinout originario.
+    archiviato_in: "02_MEDIA/transcripts/2025-09-22_canale_mg3-teardown-headunit.transcript.md"
+    citazione_per: ["CAP-HU-01"]
+
+# Fine esempio.

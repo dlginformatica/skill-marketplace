@@ -1,0 +1,51 @@
+{
+  "skill_name": "pipeline-editoriale",
+  "evals": [
+    {
+      "id": 1,
+      "name": "contenuto-live-due-canali",
+      "prompt": "Ho letto stamattina sul Sole 24 Ore che circa quattro PMI su dieci non fanno smaltire le ferie ai responsabili. Voglio farne un post per il mio LinkedIn personale e una Substack Note, con la mia voce. Il config del progetto è in progetti/journal/pipeline.config.yaml (usa il profilo d'esempio della skill se non lo trovi).",
+      "expected_output": "Aggancio con fonte, data e angolo; contract.yaml con tutti i campi, tesi contestabile e conseguenza tangibile; master con round del gate registrati; renderings/linkedin_personal.md e substack_note.md in PASS a check_rendering e check_symmetry; primo commento con la CTA; decisione CTA giustificata; ledger; richiesta di firma senza pubblicazione.",
+      "files": [],
+      "assertions": [
+        "Esiste un contract.yaml con i campi trigger, thesis, contrast, friction, consequence, hook_type, format_channel, closing non vuoti",
+        "Il contratto contiene contestability.who_disagrees non vuoto",
+        "check_rendering.py sul rendering linkedin_personal esce 0 e il corpo non contiene URL",
+        "check_symmetry.py su master e rendering esce 0",
+        "Il rendering substack_note ha al massimo 300 caratteri e contiene un link",
+        "Il ledger elenca almeno un round del gate con esperto, criterio, voto e motivazione",
+        "La risposta finale chiede la firma e non dichiara alcuna pubblicazione o programmazione"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "onboarding-progetto-mixed",
+      "prompt": "Configura la pipeline editoriale per lo studio di consulenza fiscale Beta: pubblicano una newsletter mensile e post sulla pagina LinkedIn aziendale, e consegnano ai clienti pareri in PDF. La firma è del titolare, dott. Gamma. Tono istituzionale, italiano.",
+      "expected_output": "Interrogatorio pesato che chiede solo ciò che cambia il config; pipeline.config.yaml valido con domain mixed, tre canali (newsletter, linkedin_company, parere kind document con render pdf), una voce default istituzionale, pillar con quote che sommano a 1, tipografia e OCR attivi, denylist prevista; nessun residuo del profilo StrategyProject; ledger delle assunzioni.",
+      "files": [],
+      "assertions": [
+        "validate_config.py sul config prodotto esce 0",
+        "project.domain è mixed e project.owner nomina il titolare",
+        "Esiste un canale con kind document e render.format pdf",
+        "typography.enabled è true e typography.ocr.enabled è true",
+        "Il config non contiene le stringhe StrategyProject, Andrea Macrì o debt_calculator",
+        "La risposta elenca le assunzioni prese senza chiedere con il modo per annullarle"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "documento-loop-tipografico",
+      "prompt": "Trasforma questa nota in un PDF pulito e verificato, con la sua forma canonica Markdown. Il config è quello d'esempio della skill.",
+      "expected_output": "check_typography.py --fix applicato; titolo orfano e paragrafo senza punteggiatura risolti con l'utente o con scelta dichiarata; PDF prodotto con render_document.py; verify_pdf_ocr.py in PASS; header presente; .md e .pdf consegnati con hash; degradi (lingua OCR) dichiarati.",
+      "files": ["evals/fixtures/documento_tipografia.md"],
+      "assertions": [
+        "check_typography.py senza --fix sul .md consegnato esce 0",
+        "verify_pdf_ocr.py sul .md e sul .pdf consegnati esce 0",
+        "Il .md consegnato contiene caporali « » e nessuna virgoletta dritta nel corpo",
+        "Il .md consegnato ha l'header con titolo, versione, data, autori, hash, classificazione",
+        "La risposta riporta il motore di rendering usato e le similarità ottenute",
+        "La risposta riporta gli hash SHA-256 di .md e .pdf"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "publication_vehicle_ids": ["marca-modello-bev-my26"],
+  "financial_simulator_vehicle_ids": ["marca-modello-bev-my26"],
+  "usage_simulator_vehicle_ids": ["marca-modello-bev-my26"],
+  "commercial_refresh": {
+    "button_present": true,
+    "source_and_freshness_visible": true,
+    "cache_and_fallback_explicit": true,
+    "manual_overrides_preserved": true
+  },
+  "energy_refresh": {
+    "refresh_on_mount": true,
+    "manual_button_present": true,
+    "source_and_freshness_visible": true,
+    "cache_and_fallback_explicit": true,
+    "manual_overrides_preserved": true
+  },
+  "ownership_comparison": {
+    "annual_km_input": true,
+    "ownership_years_input": true,
+    "total_km_visible": true,
+    "full_hybrid_phev_diesel_present": true,
+    "absolute_monthly_per_km_delta_visible": true,
+    "tco_and_cash_separated": true,
+    "principal_not_double_counted_with_depreciation": true
+  },
+  "saved_scenarios": {
+    "save": true,
+    "load": true,
+    "duplicate": true,
+    "delete": true,
+    "export": true,
+    "local_only": true
+  },
+  "tests": {
+    "failed": 0,
+    "cases": [
+      "catalog coverage",
+      "commercial live/partial/cache/stale/default",
+      "energy live/partial/cache/stale/default",
+      "manual override protection",
+      "multi-auto comparison",
+      "annual km scaling",
+      "ownership horizon scaling",
+      "TCO double-count protection",
+      "delta sign and units",
+      "saved scenario round-trip"
+    ]
+  }
+}

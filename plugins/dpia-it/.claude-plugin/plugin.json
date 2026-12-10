@@ -1,0 +1,9 @@
+{
+  "name": "dpia-it",
+  "version": "7.1.0",
+  "description": "Valutazione d'impatto sulla protezione dei dati (art. 35 GDPR) con metodo CNIL adattato all'Italia",
+  "author": {
+    "name": "dlginformatica"
+  },
+  "repository": "https://github.com/dlginformatica/skill-dpia-it"
+}

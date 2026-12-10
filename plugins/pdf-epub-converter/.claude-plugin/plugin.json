@@ -1,0 +1,10 @@
+{
+  "name": "pdf-epub-converter",
+  "version": "6.4.1",
+  "description": "Conversione PDF ↔ EPUB con controllo tipografico e ciclo di QA",
+  "author": {
+    "name": "Gaetano Giarrusso"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/dlginformatica/skill-pdf-epub-converter"
+}

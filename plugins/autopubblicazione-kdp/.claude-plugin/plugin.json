@@ -1,0 +1,9 @@
+{
+  "name": "autopubblicazione-kdp",
+  "version": "1.1.0",
+  "description": "Autopubblicazione su Amazon KDP (ebook, copertina flessibile, copertina rigida)",
+  "author": {
+    "name": "dlginformatica"
+  },
+  "repository": "https://github.com/dlginformatica/skill-autopubblicazione-kdp"
+}

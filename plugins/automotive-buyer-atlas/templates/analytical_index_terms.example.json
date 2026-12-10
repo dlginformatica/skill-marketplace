@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "publication_id": "automotive-buyer-atlas-main",
+  "terms": [
+    {
+      "id": "term-battery-preconditioning",
+      "canonical_term": "Precondizionamento batteria",
+      "sort_key": "precondizionamento batteria",
+      "aliases": ["preheating batteria", "preconditioning"],
+      "see": null,
+      "see_also": ["term-fast-charging"]
+    },
+    {
+      "id": "term-fast-charging",
+      "canonical_term": "Ricarica rapida",
+      "sort_key": "ricarica rapida",
+      "aliases": ["HPC", "DC fast charging"],
+      "see": null,
+      "see_also": ["term-battery-preconditioning"]
+    }
+  ]
+}

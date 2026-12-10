@@ -1,0 +1,17 @@
+{
+  "name": "istruzioni-operative",
+  "version": "8.5.2",
+  "description": "Istruzioni operative: regole R0–R52, pacchetti P1–P8 e manuale, in moduli a caricamento dinamico.",
+  "keywords": [
+    "istruzioni-operative",
+    "skills",
+    "italian",
+    "governance"
+  ],
+  "author": {
+    "name": "DLG Informatica"
+  },
+  "license": "CC-BY-4.0",
+  "homepage": "https://github.com/dlginformatica/istruzioni-operative-skill",
+  "repository": "https://github.com/dlginformatica/istruzioni-operative-skill"
+}

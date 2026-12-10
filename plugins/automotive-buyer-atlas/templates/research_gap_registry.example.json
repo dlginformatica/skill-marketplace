@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "gaps": [
+    {
+      "gap_id": "gap-001",
+      "unit_id": "chapter-001-p001",
+      "chapter": "Titolo capitolo",
+      "severity": "critical",
+      "missing": ["dato", "metodo", "confronto"],
+      "queries": ["marca modello model year dato mercato"],
+      "preferred_source_classes": ["official", "instrumented_test", "regulator"],
+      "status": "open",
+      "new_sources": [
+        {"id":"source-new-001","url":"https://example.org/source","source_class":"official","accessed_at":"2026-08-26T12:00:00Z","claim_ids":["claim-001"]}
+      ],
+      "negative_searches": [
+        {"id":"search-negative-001","query":"marca modello dato mancante","source_classes":["official","regulator"],"searched_at":"2026-08-26T12:00:00Z","outcome":"Nessun dato pubblico trovato; limite dichiarato nel testo."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "studio-sito-web",
+  "version": "1.2.0",
+  "description": "Studio di un sito o di un'applicazione web tramite navigazione simulata, poi operatività guidata",
+  "author": {
+    "name": "Gaetano Giarrusso"
+  },
+  "repository": "https://github.com/dlginformatica/skill-studio-sito-web"
+}

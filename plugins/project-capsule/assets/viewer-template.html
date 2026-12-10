@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capsula di progetto — Viewer</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --fg: #1a1a1a; --muted: #6b6b6b; --card: #ffffff;
+    --border: #e0ddd6; --accent: #b4541e; --accent-soft: #f4e3d7;
+    --ok: #1e7a3c; --warn: #b07a00; --bad: #b3261e; --code-bg: #efede8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161513; --fg: #e8e6e1; --muted: #9a978f; --card: #201f1c;
+      --border: #36342f; --accent: #e08b54; --accent-soft: #3a2c22;
+      --ok: #5dbb7f; --warn: #d9a93f; --bad: #e5746c; --code-bg: #2a2925;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 15px/1.55 -apple-system, "Segoe UI", system-ui, sans-serif;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+  header h1 { font-size: 1.55rem; margin: 0 0 2px; }
+  header .sub { color: var(--muted); margin-bottom: 18px; }
+  .meta-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 10px; margin-bottom: 22px;
+  }
+  .meta {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 14px;
+  }
+  .meta .k { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .meta .v { font-weight: 600; word-break: break-word; }
+  .badge {
+    display: inline-block; padding: 1px 10px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: .85rem;
+  }
+  nav.tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 2px solid var(--border); margin-bottom: 18px; }
+  nav.tabs button {
+    appearance: none; border: none; background: none; color: var(--muted);
+    font: inherit; font-weight: 600; padding: 8px 14px; cursor: pointer;
+    border-bottom: 3px solid transparent; margin-bottom: -2px;
+  }
+  nav.tabs button.active { color: var(--accent); border-bottom-color: var(--accent); }
+  section.tab { display: none; }
+  section.tab.active { display: block; }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .controls input[type=search], .controls select {
+    background: var(--card); color: var(--fg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 7px 10px; font: inherit;
+  }
+  .controls input[type=search] { flex: 1 1 220px; }
+  .totals { color: var(--muted); font-size: .88rem; margin-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card);
+          border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em;
+       color: var(--muted); cursor: pointer; user-select: none; white-space: nowrap; }
+  th .arrow { opacity: .6; }
+  tr:last-child td { border-bottom: none; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  code, .mono { font: .85em/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace;
+                background: var(--code-bg); border-radius: 5px; padding: 1px 5px; }
+  .role { font-size: .78rem; font-weight: 600; padding: 1px 8px; border-radius: 999px;
+          border: 1px solid var(--border); }
+  .yes { color: var(--ok); font-weight: 700; }
+  .no { color: var(--muted); }
+  h2 { font-size: 1.15rem; margin: 22px 0 10px; }
+  h3 { font-size: 1rem; margin: 18px 0 8px; }
+  ul.clean { padding-left: 20px; margin: 6px 0; }
+  ul.clean li { margin: 3px 0; }
+  .empty { color: var(--muted); font-style: italic; }
+  .check { display: flex; gap: 9px; align-items: flex-start; padding: 6px 0; }
+  .check input { margin-top: 4px; }
+  .note { color: var(--muted); font-size: .85rem; margin-top: 6px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+          padding: 14px 16px; margin-bottom: 14px; }
+  footer { margin-top: 36px; color: var(--muted); font-size: .82rem;
+           border-top: 1px solid var(--border); padding-top: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="h-title">Capsula di progetto</h1>
+    <div class="sub" id="h-sub"></div>
+  </header>
+  <div class="meta-grid" id="meta-grid"></div>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="inventario" class="active">Inventario</button>
+    <button data-tab="governo">Governo</button>
+    <button data-tab="ambiente">Ambiente</button>
+    <button data-tab="sintesi">Sintesi</button>
+    <button data-tab="componenti">Componenti</button>
+    <button data-tab="ripristino">Ripristino</button>
+  </nav>
+
+  <section class="tab active" id="tab-inventario">
+    <div class="controls">
+      <input type="search" id="f-text" placeholder="Filtra per percorso o nome…">
+      <select id="f-role">
+        <option value="">Tutti i ruoli</option>
+        <option value="governance">governance</option>
+        <option value="code">code</option>
+        <option value="document">document</option>
+        <option value="data">data</option>
+        <option value="binary">binary</option>
+        <option value="other">other</option>
+      </select>
+      <select id="f-emb">
+        <option value="">Incorporati e no</option>
+        <option value="1">Solo incorporati</option>
+        <option value="0">Solo non incorporati</option>
+      </select>
+    </div>
+    <div class="totals" id="inv-totals"></div>
+    <table id="inv-table">
+      <thead><tr>
+        <th data-sort="path">Percorso <span class="arrow"></span></th>
+        <th data-sort="role">Ruolo <span class="arrow"></span></th>
+        <th data-sort="bytes">Byte <span class="arrow"></span></th>
+        <th data-sort="encoding">Encoding <span class="arrow"></span></th>
+        <th data-sort="line_ending">EOL <span class="arrow"></span></th>
+        <th data-sort="embedded">Payload <span class="arrow"></span></th>
+        <th>SHA-256 (12)</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="tab" id="tab-governo">
+    <div id="gov-body"></div>
+  </section>
+
+  <section class="tab" id="tab-ambiente">
+    <div id="env-body"></div>
+  </section>
+
+  <section class="tab" id="tab-sintesi">
+    <div id="syn-body"></div>
+  </section>
+
+  <section class="tab" id="tab-componenti">
+    <div id="comp-body"></div>
+  </section>
+
+  <section class="tab" id="tab-ripristino">
+    <div id="res-body"></div>
+  </section>
+
+  <footer>
+    Viewer autocontenuto della skill <strong>project-capsule</strong> v2.16 —
+    funziona offline, nessuna dipendenza esterna. Le caselle della checklist
+    non vengono salvate: servono solo come supporto durante la verifica.
+  </footer>
+</div>
+
+<script>
+"use strict";
+const MANIFEST = /*__MANIFEST_JSON__*/null;
+
+(function () {
+  if (!MANIFEST) {
+    document.getElementById("h-sub").textContent =
+      "Manifest non iniettato: questo file e' il template della skill, non una capsula.";
+    return;
+  }
+  const m = MANIFEST;
+  const src = m.source || {};
+  const gov = m.governance || {};
+  const env = m.environment || {};
+  const kn = m.knowledge || {};
+  const files = kn.files || [];
+  const cfg = m.config_used || null;   // assente nelle capsule schema 1.0
+
+  const esc = s => String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const fmtBytes = n => {
+    if (n == null) return "";
+    if (n < 1024) return n + " B";
+    if (n < 1048576) return (n / 1024).toFixed(1) + " KiB";
+    return (n / 1048576).toFixed(2) + " MiB";
+  };
+
+  // ---- testata -------------------------------------------------------------
+  document.title = "Capsula — " + (src.project_name || "senza nome");
+  document.getElementById("h-title").textContent =
+    "Capsula di progetto — " + (src.project_name || "senza nome");
+  document.getElementById("h-sub").innerHTML =
+    "Schema <code>" + esc(m.schema) + "</code> · creata " + esc(m.created_utc) +
+    (cfg && cfg.profile ? " · profilo <span class='badge'>" + esc(cfg.profile) + "</span>" : "");
+
+  const metas = [
+    ["Classificazione", gov.classification || "n/d"],
+    ["Client d'origine", src.client || "n/d"],
+    ["Modello d'origine", src.model || "n/d"],
+    ["Host", src.host || "n/d"],
+    ["Versione regole", gov.rules_version || "n/d"],
+    ["File inventariati", String(kn.file_count != null ? kn.file_count : files.length)],
+    ["Byte totali", fmtBytes(kn.total_bytes)],
+    ["File nel payload", String(files.filter(f => f.embedded).length)],
+    ["Componenti incorporati", String((m.components || []).filter(c => !c.missing_at_capture).length)],
+  ];
+  document.getElementById("meta-grid").innerHTML = metas.map(([k, v]) =>
+    "<div class='meta'><div class='k'>" + esc(k) + "</div><div class='v'>" +
+    esc(v) + "</div></div>").join("");
+
+  // ---- tab switching -------------------------------------------------------
+  document.getElementById("tabs").addEventListener("click", e => {
+    const btn = e.target.closest("button[data-tab]");
+    if (!btn) return;
+    document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("active", b === btn));
+    document.querySelectorAll("section.tab").forEach(s =>
+      s.classList.toggle("active", s.id === "tab-" + btn.dataset.tab));
+  });
+
+  // ---- inventario: filtro + ordinamento ------------------------------------
+  let sortKey = "path", sortAsc = true;
+  const tbody = document.querySelector("#inv-table tbody");
+
+  function currentRows() {
+    const text = document.getElementById("f-text").value.trim().toLowerCase();
+    const role = document.getElementById("f-role").value;
+    const emb = document.getElementById("f-emb").value;
+    let rows = files.filter(f =>
+      (!text || f.path.toLowerCase().includes(text) ||
+       (f.name || "").toLowerCase().includes(text)) &&
+      (!role || f.role === role) &&
+      (emb === "" || String(f.embedded ? 1 : 0) === emb));
+    rows = rows.slice().sort((a, b) => {
+      let va = a[sortKey], vb = b[sortKey];
+      if (typeof va === "boolean") { va = va ? 1 : 0; vb = vb ? 1 : 0; }
+      if (typeof va === "number" && typeof vb === "number") return sortAsc ? va - vb : vb - va;
+      va = String(va == null ? "" : va).toLowerCase();
+      vb = String(vb == null ? "" : vb).toLowerCase();
+      return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+    });
+    return rows;
+  }
+
+  function renderInventory() {
+    const rows = currentRows();
+    const totalBytes = rows.reduce((s, f) => s + (f.bytes || 0), 0);
+    document.getElementById("inv-totals").textContent =
+      rows.length + " file visualizzati su " + files.length +
+      " · " + fmtBytes(totalBytes) + " · incorporati: " +
+      rows.filter(f => f.embedded).length;
+    tbody.innerHTML = rows.map(f =>
+      "<tr><td class='mono'>" + esc(f.path) + "</td>" +
+      "<td><span class='role'>" + esc(f.role) + "</span></td>" +
+      "<td class='num'>" + esc(f.bytes) + "</td>" +
+      "<td>" + esc(f.encoding) + "</td>" +
+      "<td>" + esc(f.line_ending) + "</td>" +
+      "<td class='" + (f.embedded ? "yes" : "no") + "'>" + (f.embedded ? "si" : "no") + "</td>" +
+      "<td><code>" + esc((f.sha256 || "").slice(0, 12)) + "</code></td></tr>").join("") ||
+      "<tr><td colspan='7' class='empty'>Nessun file corrisponde ai filtri.</td></tr>";
+    document.querySelectorAll("#inv-table th[data-sort]").forEach(th => {
+      th.querySelector(".arrow").textContent =
+        th.dataset.sort === sortKey ? (sortAsc ? "▲" : "▼") : "";
+    });
+  }
+  ["f-text", "f-role", "f-emb"].forEach(id =>
+    document.getElementById(id).addEventListener("input", renderInventory));
+  document.querySelectorAll("#inv-table th[data-sort]").forEach(th =>
+    th.addEventListener("click", () => {
+      if (sortKey === th.dataset.sort) sortAsc = !sortAsc;
+      else { sortKey = th.dataset.sort; sortAsc = true; }
+      renderInventory();
+    }));
+  renderInventory();
+
+  // ---- governo --------------------------------------------------------------
+  (function () {
+    const out = [];
+    const gf = gov.files || [];
+    out.push("<h2>File di governo</h2>");
+    if (gf.length) {
+      out.push("<table><thead><tr><th>File</th><th>Byte</th><th>Encoding</th>" +
+               "<th>EOL</th><th>SHA-256 (12)</th></tr></thead><tbody>");
+      gf.forEach(f => out.push(
+        "<tr><td class='mono'>" + esc(f.path) + "</td><td class='num'>" + esc(f.bytes) +
+        "</td><td>" + esc(f.encoding) + "</td><td>" + esc(f.line_ending) +
+        "</td><td><code>" + esc((f.sha256 || "").slice(0, 12)) + "</code></td></tr>"));
+      out.push("</tbody></table>");
+    } else {
+      out.push("<p class='empty'>Nessun file di governo riconosciuto.</p>");
+    }
+    const der = gov.derogations || [];
+    out.push("<h2>Deroghe registrate</h2>");
+    out.push(der.length
+      ? "<ul class='clean'>" + der.map(d => "<li>" + esc(d) + "</li>").join("") + "</ul>"
+      : "<p class='empty'>Nessuna deroga registrata.</p>");
+    if (cfg) {
+      out.push("<h2>Configurazione di cattura</h2><div class='card'>");
+      out.push("<p>Profilo: <span class='badge'>" + esc(cfg.profile || "n/d") + "</span>" +
+               " · viewer incluso: " + (cfg.viewer ? "si" : "no") +
+               " · template naming: <code>" + esc(cfg.naming_template || "") + "</code></p>");
+      const pats = (k, lbl) => {
+        const v = cfg[k] || [];
+        out.push("<p>" + lbl + ": " + (v.length
+          ? v.map(p => "<code>" + esc(p) + "</code>").join(" ")
+          : "<span class='empty'>nessuno</span>") + "</p>");
+      };
+      pats("include", "Glob di inclusione");
+      pats("exclude", "Glob di esclusione");
+      pats("exclude_dirs", "Cartelle escluse aggiuntive");
+      const emb = cfg.embed || {};
+      out.push("<table><thead><tr><th>Ruolo</th><th>Incorpora</th><th>Soglia (MB)</th>" +
+               "</tr></thead><tbody>");
+      Object.keys(emb).forEach(r => out.push(
+        "<tr><td><span class='role'>" + esc(r) + "</span></td>" +
+        "<td class='" + (emb[r].embed ? "yes" : "no") + "'>" + (emb[r].embed ? "si" : "no") +
+        "</td><td class='num'>" + esc(emb[r].max_mb) + "</td></tr>"));
+      out.push("</tbody></table></div>");
+    }
+    document.getElementById("gov-body").innerHTML = out.join("");
+  })();
+
+  // ---- ambiente --------------------------------------------------------------
+  (function () {
+    const out = [];
+    const os = env.os || {};
+    out.push("<h2>Sistema operativo d'origine</h2>");
+    out.push("<p>" + esc(os.system || "n/d") + " " + esc(os.release || "") +
+             " (" + esc(os.machine || "?") + ") · host <code>" + esc(os.node || "n/d") +
+             "</code> · locale <code>" + esc(os.locale_pref || "n/d") + "</code></p>");
+
+    const rts = env.runtimes || {};
+    out.push("<h2>Runtime</h2>");
+    const rtKeys = Object.keys(rts);
+    out.push(rtKeys.length
+      ? "<table><thead><tr><th>Runtime</th><th>Versione</th></tr></thead><tbody>" +
+        rtKeys.map(k => {
+          const v = rts[k];
+          const ver = (v && typeof v === "object") ? v.version : v;
+          return "<tr><td>" + esc(k) + "</td><td class='mono'>" + esc(ver) + "</td></tr>";
+        }).join("") + "</tbody></table>"
+      : "<p class='empty'>Nessun runtime registrato.</p>");
+
+    const comp = env.compilers || [];
+    out.push("<h2>Compilatori e toolchain</h2>");
+    out.push(comp.length
+      ? "<table><thead><tr><th>Nome</th><th>Versione</th></tr></thead><tbody>" +
+        comp.map(c => "<tr><td>" + esc(c.name) + "</td><td class='mono'>" +
+                 esc(c.version) + "</td></tr>").join("") + "</tbody></table>"
+      : "<p class='empty'>Nessun compilatore registrato.</p>");
+
+    const sess = [
+      ["MCP / connettori di sessione", env.session_mcp_connectors],
+      ["Skill caricate", env.session_skills_loaded],
+      ["Plugin", env.session_plugins],
+    ];
+    out.push("<h2>Stato della sessione d'origine</h2>");
+    sess.forEach(([lbl, arr]) => {
+      out.push("<h3>" + lbl + "</h3>");
+      out.push((arr && arr.length)
+        ? "<ul class='clean'>" + arr.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>"
+        : "<p class='empty'>Non registrato.</p>");
+    });
+
+    const libs = env.libraries || [];
+    out.push("<h2>Librerie inventariate (" + libs.length + ")</h2>");
+    if (libs.length) {
+      out.push("<div class='controls'><input type='search' id='lib-search' " +
+               "placeholder='Cerca libreria…'></div>");
+      out.push("<table id='lib-table'><thead><tr><th>Nome</th><th>Versione</th>" +
+               "<th>Gestore</th></tr></thead><tbody></tbody></table>");
+    } else {
+      out.push("<p class='empty'>Nessuna libreria registrata.</p>");
+    }
+    document.getElementById("env-body").innerHTML = out.join("");
+
+    if (libs.length) {
+      const ltb = document.querySelector("#lib-table tbody");
+      const renderLibs = () => {
+        const q = document.getElementById("lib-search").value.trim().toLowerCase();
+        const rows = libs.filter(l => !q || l.name.toLowerCase().includes(q));
+        ltb.innerHTML = rows.slice(0, 500).map(l =>
+          "<tr><td>" + esc(l.name) + "</td><td class='mono'>" + esc(l.version) +
+          "</td><td>" + esc(l.manager) + "</td></tr>").join("") ||
+          "<tr><td colspan='3' class='empty'>Nessuna corrispondenza.</td></tr>";
+      };
+      document.getElementById("lib-search").addEventListener("input", renderLibs);
+      renderLibs();
+    }
+  })();
+
+  // ---- sintesi ----------------------------------------------------------------
+  (function () {
+    const syn = kn.conversation_synthesis || {};
+    const blocks = [
+      ["Decisioni", "decisions"],
+      ["Blocker risolti", "blockers_resolved"],
+      ["Milestone", "milestones"],
+      ["Prossimi passi", "next_steps"],
+      ["Domande aperte", "open_questions"],
+    ];
+    const out = [];
+    let any = false;
+    blocks.forEach(([lbl, key]) => {
+      const items = syn[key] || [];
+      if (!items.length) return;
+      any = true;
+      out.push("<h2>" + lbl + "</h2><ul class='clean'>" +
+               items.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>");
+    });
+    if (m.notes) {
+      any = true;
+      out.push("<h2>Note</h2><div class='card'>" + esc(m.notes) + "</div>");
+    }
+    document.getElementById("syn-body").innerHTML = any ? out.join("")
+      : "<p class='empty'>Nessuna sintesi di conversazione registrata in questa capsula.</p>";
+  })();
+
+  // ---- componenti ----------------------------------------------------------------
+  (function () {
+    const comps = m.components || [];
+    const out = [];
+    if (!comps.length) {
+      out.push("<p class='empty'>La capsula non incorpora componenti (skill, " +
+               "allegati, documenti, strumenti). Le dipendenze dichiarate restano " +
+               "nella scheda Ripristino.</p>");
+    } else {
+      out.push("<table><thead><tr><th>Tipo</th><th>Nome</th><th>File</th>" +
+               "<th>Byte</th><th>Origine</th><th>Stato</th></tr></thead><tbody>");
+      comps.forEach(c => out.push(
+        "<tr><td><span class='role'>" + esc(c.type) + "</span></td>" +
+        "<td><strong>" + esc(c.name) + "</strong>" +
+        (c.note ? "<div class='note'>" + esc(c.note) + "</div>" : "") + "</td>" +
+        "<td class='num'>" + esc(c.file_count) + "</td>" +
+        "<td class='num'>" + esc(fmtBytes(c.total_bytes)) + "</td>" +
+        "<td class='mono'>" + esc(c.origin_path) + "</td>" +
+        "<td class='" + (c.missing_at_capture ? "no" : "yes") + "'>" +
+        (c.missing_at_capture ? "mancante alla cattura" : "incorporato") +
+        "</td></tr>"));
+      out.push("</tbody></table>");
+      comps.filter(c => !c.missing_at_capture && (c.files || []).length).forEach(c => {
+        out.push("<h3>" + esc(c.type) + " / " + esc(c.name) + "</h3>");
+        out.push("<table><thead><tr><th>File</th><th>Byte</th>" +
+                 "<th>SHA-256 (12)</th></tr></thead><tbody>");
+        (c.files || []).slice(0, 200).forEach(f => out.push(
+          "<tr><td class='mono'>" + esc(f.path) + "</td>" +
+          "<td class='num'>" + esc(f.bytes) + "</td>" +
+          "<td><code>" + esc((f.sha256 || "").slice(0, 12)) + "</code></td></tr>"));
+        out.push("</tbody></table>");
+        if ((c.files || []).length > 200)
+          out.push("<p class='note'>Mostrati i primi 200 file di " +
+                   c.files.length + ".</p>");
+      });
+      out.push("<p class='note'>Al ripristino i componenti vengono estratti in " +
+               "<code>components/&lt;tipo&gt;/&lt;nome&gt;/</code>; le skill possono " +
+               "essere installate o aggiornate con <code>--install-skills " +
+               "&lt;DIR&gt;</code> (backup automatico delle versioni sostituite).</p>");
+    }
+    document.getElementById("comp-body").innerHTML = out.join("");
+  })();
+
+  // ---- ripristino ----------------------------------------------------------------
+  (function () {
+    const req = m.required_components || {};
+    const groups = [
+      ["Skill", "skills"],
+      ["Plugin", "plugins"],
+      ["MCP / connettori", "mcp_connectors"],
+      ["Cartelle e diritti", "folders"],
+    ];
+    const out = [];
+    out.push("<div class='card'><h3 style='margin-top:0'>Come si ripristina</h3>" +
+      "<p>1. Dry-run (nessuna scrittura): <code>python restore.py --capsule &lt;ZIP&gt; " +
+      "--target &lt;DIR&gt;</code></p>" +
+      "<p>2. Applicazione: aggiungi <code>--apply</code>; per sostituire file diversi " +
+      "gia' presenti aggiungi <code>--overwrite</code> (le versioni precedenti vengono " +
+      "salvate in <code>.capsule-backup/&lt;timestamp&gt;/</code>).</p>" +
+      "<p>3. Ripristino selettivo: <code>--select \"GLOB\"</code> sui percorsi oppure " +
+      "<code>--role governance code …</code> sui ruoli.</p>" +
+      "<p>4. Componenti: estratti in <code>components/</code> con <code>--apply</code>; " +
+      "skill installabili/aggiornabili con <code>--install-skills &lt;DIR&gt;</code>; " +
+      "<code>--no-components</code> per saltare l'estrazione.</p>" +
+      "<p class='note'>In Cowork basta chiedere a Claude di usare la skill " +
+      "<strong>project-capsule</strong> in modo ripristino.</p></div>");
+    let any = false;
+    groups.forEach(([lbl, key]) => {
+      const items = req[key] || [];
+      if (!items.length) return;
+      any = true;
+      out.push("<h2>" + lbl + "</h2>");
+      items.forEach((x, i) => out.push(
+        "<label class='check'><input type='checkbox' id='ck-" + key + "-" + i +
+        "'><span>" + esc(x) + "</span></label>"));
+    });
+    if (!any) out.push("<p class='empty'>La capsula non dichiara componenti richiesti.</p>");
+    document.getElementById("res-body").innerHTML = out.join("");
+  })();
+})();
+</script>
+</body>
+</html>

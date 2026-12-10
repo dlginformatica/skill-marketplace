@@ -1,0 +1,9 @@
+{
+  "name": "hyperresearch-cowork",
+  "version": "1.1.0",
+  "description": "Ricerca approfondita multi-fonte con archivio persistente e critici avversariali",
+  "author": {
+    "name": "Jordan Gibbs"
+  },
+  "repository": "https://github.com/dlginformatica/skill-hyperresearch-cowork"
+}

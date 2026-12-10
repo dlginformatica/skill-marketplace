@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "profile_id": "buyer-001",
+  "minimum_weight_coverage": 0.8,
+  "vehicle_ids": ["marca-modello-my26"],
+  "screening": [],
+  "metrics": [],
+  "scenarios": [],
+  "decision": {"ranking": [], "trade_offs": [], "missing_data": [], "reversal_conditions": []}
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "refresh_trigger": "button",
+  "fetch_on_mount": false,
+  "preserve_manual_overrides": true,
+  "require_explicit_apply_overrides": true,
+  "cache_key": "buyer-atlas:commercial-snapshot:v1",
+  "freshness_ttl_hours": 168,
+  "statuses": ["live", "partial", "cached", "stale", "default", "failed"],
+  "canonical_snapshot_url": "https://example.com/publication/commercial-snapshot.json",
+  "providers": [
+    {
+      "id": "manufacturer",
+      "source_name": "Costruttore · mercato target",
+      "source_url": "https://example.com/official-offers",
+      "transport_url": null,
+      "fields": ["list_price_eur", "offer_price_eur", "valid_until"],
+      "market": "IT"
+    },
+    {
+      "id": "official-incentives",
+      "source_name": "Ente pubblico",
+      "source_url": "https://example.gov/incentives",
+      "transport_url": null,
+      "fields": ["amount_eur", "eligibility", "fund_status", "valid_until"],
+      "market": "IT"
+    }
+  ]
+}

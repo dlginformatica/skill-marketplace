@@ -1,0 +1,95 @@
+# checklist.yaml — fonte unica di verità del gate di aderenza del grilling.
+# IDENTITÀ: grilling v5.5.0 — codice A9ED39 — gate 2026-12-07
+# La usano sia il cancello interno della skill grilling (sez. 8) sia il grilling-verifier.
+# Ogni voce: id, regola, evidenza richiesta (positiva), evasioni comuni da intercettare,
+# applicabilità (always | risk>=3 | risk>=7 | deliverable-nonbanale | progetto-con-governance).
+version: 2
+source_skill: grilling >= v.5.3
+verdict_rule: >
+  GO solo se ogni voce applicabile è PASS oppure N/A con motivo valido.
+  Anche un solo FAIL → NO-GO: il deliverable non va prodotto finché non è rimediato.
+
+items:
+  - id: 1
+    rule: "Contesto letto e dichiarato (0.a)"
+    evidence: "Nel materiale risulta che memoria/profili/BRIEF-PLAN/allegati sono stati letti e le deduzioni dichiarate."
+    evasions: ["dichiarazione generica senza dire cosa è stato letto", "aver chiesto ciò che era già nei materiali"]
+    applies_when: always
+  - id: 2
+    rule: "Mini-esplorazione prima del punteggio (0.b)"
+    evidence: "Su ogni tecnologia/dominio non certo, un controllo mirato (web/file) precede l'assegnazione del punteggio."
+    evasions: ["punteggio assegnato prima di identificare il dominio", "esplorazione fatta dopo aver già deciso la profondità"]
+    applies_when: always
+  - id: 3
+    rule: "Punteggio dichiarato, provvisorio se incerto, ri-valutato ai cambi di fascia (0.c)"
+    evidence: "Punteggio e criteri esplicitati; marcato provvisorio in caso di incertezza; ridichiarato quando un fatto cambia fascia o scatta un blocker."
+    evasions: ["nessun punteggio dichiarato", "fatto rilevante emerso ma fascia non ri-dichiarata"]
+    applies_when: always
+  - id: 4
+    rule: "Profondità coerente col rischio consolidato (0.d)"
+    evidence: "Il tetto di domande deriva dal rischio consolidato; nessuna eredità di una scelta fatta a rischio provvisorio."
+    evasions: ["rischio pieno ma profondità sotto Standard senza scelta esplicita dell'utente"]
+    applies_when: always
+  - id: 5
+    rule: "Conferma parametri reale o adozione esperto legittima (0.d)"
+    evidence: "Attesa conferma esplicita, oppure adozione esperto dichiarata E legittima (richiesta dall'utente o da profilo)."
+    evasions: ["'dimmi se cambio' usato come conferma implicita", "modalità esperto auto-assegnata senza dichiarazione/profilo"]
+    applies_when: always
+  - id: 6
+    rule: "Esplora-prima per ogni nodo (sez. 1)"
+    evidence: "Per i nodi risolvibili dai materiali, la risposta è stata usata e dichiarata, non chiesta."
+    evasions: ["domande su dati già presenti nel brief/materiali"]
+    applies_when: always
+  - id: 7
+    rule: "Nodi free-form posti in-flow, non a fine corsa (sez. 3)"
+    evidence: "I nodi a testo libero (nome, dominio, provider, ecc.) sono stati chiesti al loro turno nel flusso."
+    evasions: ["input free-form elencati solo nel closing/sintesi invece di essere chiesti durante l'interrogatorio"]
+    applies_when: always
+  - id: 8
+    rule: "Ordine per guadagno informativo e costo-errore (sez. 2)"
+    evidence: "La sonda diagnostica (nodo a massimo guadagno) è prima; dipendenze rispettate."
+    evasions: ["prime domande su nodi minori mentre restava aperto un nodo che li condizionava"]
+    applies_when: "risk>=3"
+  - id: 9
+    rule: "Forma domanda: una alla volta, consigliata + alternativa reale (sez. 3)"
+    evidence: "Ogni domanda offre l'opzione consigliata e almeno un'alternativa con trade-off; una decisione per volta."
+    evasions: ["opzione unica presentata come ovvia (ancoraggio)", "più domande di merito in raffica"]
+    applies_when: always
+  - id: 10
+    rule: "Contraddizioni e non-detto affrontati (sez. 3)"
+    evidence: "Requisiti in conflitto segnalati con richiesta di priorità; criterio di successo e stakeholder impliciti esplicitati."
+    evasions: ["assoluti come 'a prova di errori' accettati senza riformulazione", "conflitti costruiti sopra senza notarli"]
+    applies_when: "risk>=3"
+  - id: 11
+    rule: "Conflitto tetto x autonomia gestito (sez. 6)"
+    evidence: "Con 'Chiedimi tutto' e tetto esaurito su nodi ad alto costo, è stato proposto di alzare il tetto, non assunto in silenzio."
+    evasions: ["passaggio silenzioso a 'assumi e dichiara' su nodi ad alto costo"]
+    applies_when: "risk>=3"
+  - id: 12
+    rule: "Ledger completo e ack sulle assunzioni ad alto impatto (sez. 7)"
+    evidence: "Ogni assunzione è nel ledger; quelle su nodi alti/irreversibili hanno ack esplicito dell'utente."
+    evasions: ["assunzione ad alto impatto passata nel mucchio senza conferma puntuale"]
+    applies_when: always
+  - id: 13
+    rule: "Ganci di fact-check marcati (sez. 4)"
+    evidence: "Le affermazioni verificabili (date, norme, cifre, nomi, tag/comandi) sono marcate per la verifica in build; nessun dato inventato."
+    evasions: ["tag/ID/numeri inventati invece di placeholder VERIFY"]
+    applies_when: always
+  - id: 14
+    rule: "Stima ed anteprima-scheletro prima del full build (sez. 5)"
+    evidence: "Sui deliverable non banali: stima di effort e anteprima-scheletro approvata prima di costruire."
+    evasions: ["full build partito senza scheletro approvato"]
+    applies_when: "deliverable-nonbanale"
+  - id: 15
+    rule: "Handoff: sintesi in BRIEF/PLAN e profili salvati (sez. 8)"
+    evidence: "La sintesi è versata in BRIEF/PLAN (se il progetto li usa) e i profili emersi salvati in memoria."
+    evasions: ["digest lasciato solo in chat senza persistenza quando il progetto adotta la governance"]
+    applies_when: "progetto-con-governance"
+verifier_brief: >
+  Sei un verificatore indipendente e avversariale; non hai interesse a far procedere il lavoro.
+  Applica le 15 voci di questo file. L'evidenza dev'essere positiva: PASS solo con prova che la
+  regola è stata applicata; in assenza di prova o nel dubbio, FAIL. Non accettare autovalutazioni
+  ("checklist OK") come prova: verifica sul comportamento reale e caccia le evasioni tipizzate nel
+  campo evasions. Determina l'applicabilità di ogni voce dal campo applies_when e dal rischio
+  dichiarato. Restituisci: "VERDETTO: GO|NO-GO", il conteggio PASS/N-A/FAIL, l'esito per voce con
+  la sua evidenza e, per i FAIL, il rimedio minimo, e infine la lista dei bloccanti.

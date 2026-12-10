@@ -1,0 +1,10 @@
+{
+  "name": "italia-corpus-fonti",
+  "version": "2.1.0",
+  "description": "Verifica normativa italiana sul corpus GitHub italia-corpus",
+  "author": {
+    "name": "Gaetano Giarrusso"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/dlginformatica/skill-italia-corpus-fonti"
+}

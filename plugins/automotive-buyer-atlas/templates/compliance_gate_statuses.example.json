@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "gates": [
+    {"id":"content","status":"unknown","report_path":null,"sha256":null},
+    {"id":"photo","status":"unknown","report_path":null,"sha256":null},
+    {"id":"simulator","status":"unknown","report_path":null,"sha256":null},
+    {"id":"catalog","status":"unknown","report_path":null,"sha256":null},
+    {"id":"extension","status":"unknown","report_path":null,"sha256":null},
+    {"id":"pdf","status":"unknown","report_path":null,"sha256":null},
+    {"id":"software","status":"unknown","report_path":null,"sha256":null}
+    ,{"id":"single_volume","status":"unknown","report_path":null,"sha256":null}
+    ,{"id":"content_depth","status":"unknown","report_path":null,"sha256":null}
+    ,{"id":"content_research_cycle","status":"unknown","report_path":null,"sha256":null}
+    ,{"id":"editorial_design","status":"unknown","report_path":null,"sha256":null}
+    ,{"id":"editorial_database","status":"unknown","report_path":null,"sha256":null}
+  ]
+}

@@ -1,0 +1,116 @@
+# libro.yaml — scheda unica del progetto editoriale (fonte di verità per tutti i passaggi).
+# Compilata da `kdp.py init` e poi completata con l'autore. Ogni campo vuoto obbligatorio
+# compare come "DA COMPLETARE" nella scheda di caricamento e blocca la verifica finale.
+# Codifica: UTF-8 senza BOM. I valori fra virgolette possono contenere accenti e apostrofi.
+
+libro:
+  titolo: ""                      # obbligatorio; deve coincidere con la copertina
+  sottotitolo: ""                 # facoltativo; titolo + sottotitolo entro il limite KDP
+  serie:
+    nome: ""                      # facoltativo
+    numero: null                  # intero, se la serie è valorizzata
+  edizione: 1                     # numero di edizione (KDP: campo facoltativo)
+  lingua: it                      # codice ISO 639-1 della lingua del testo
+  regione: IT                     # per sillabazione e convenzioni tipografiche
+  autore:
+    nome: ""
+    cognome: ""
+    nome_in_copertina: ""         # se vuoto: "nome cognome"
+  collaboratori: []               # es.: [{ruolo: "Illustratore", nome: "...", cognome: "..."}]
+  marchio_editoriale: ""          # facoltativo; con ISBN gratuito KDP compare "Independently published"
+  anno: null                      # anno della prima pubblicazione di questa edizione
+  genere: narrativa               # narrativa | saggistica | manualistica | poesia | ragazzi
+  finzione: true                  # se true il colophon include la clausola di finzione
+  dedica: ""
+  epigrafe:
+    testo: ""
+    fonte: ""
+  quarta_di_copertina: ""         # testo del retro di copertina (cartaceo), 120–180 parole consigliate
+  biografia_autore: ""            # 40–80 parole per la quarta; versione estesa per Author Central
+  descrizione: ""                 # descrizione per la pagina prodotto (testo semplice o HTML ammesso da KDP)
+  ringraziamenti: ""              # facoltativo; finisce in coda al volume
+  altri_titoli: []                # facoltativo; elenco "Dello stesso autore"
+
+diritti:
+  titolare: ""                    # titolare dei diritti; se vuoto si usa l'autore
+  dominio_pubblico: false         # true solo per opere in pubblico dominio (regole KDP specifiche)
+  note_colophon: []               # righe aggiuntive libere per il colophon
+
+contenuti_ai:                     # dichiarazione richiesta da KDP: la decide l'autore, la skill la registra
+  testo: nessuno                  # nessuno | assistito | generato
+  immagini: nessuno               # nessuno | assistito | generato
+  traduzione: nessuno             # nessuno | assistito | generato
+  strumenti: ""                   # descrizione libera (es. "Copertina: immagine generata con ...")
+
+pubblico:
+  eta_min: null                   # solo per libri per ragazzi; altrimenti null
+  eta_max: null
+  contenuti_per_adulti: false
+
+kdp:
+  marketplace_principale: amazon.it
+  parole_chiave: []               # fino a 7 voci; vedi references/metadati.md
+  categorie: []                   # fino a 3 percorsi, es. "Narrativa > Gialli > Generale"
+  isbn:
+    flessibile: ""                # vuoto = ISBN gratuito KDP da richiedere in fase di caricamento
+    rigida: ""                    # flessibile e rigida richiedono ISBN distinti
+    ebook: ""                     # facoltativo; in Italia incide sull'IVA dell'ebook (4% con ISBN se ne ricorrono i requisiti, 22% senza)
+  ebook:
+    attivo: true
+    prezzo_eur_iva_inclusa: null  # come si inserisce in KDP per amazon.it (IVA inclusa)
+    piano_royalty: 70             # 35 | 70 (soggetto alle fasce di prezzo)
+    kdp_select: null              # true/false: decisione dell'autore (esclusiva digitale)
+    drm: false
+  flessibile:
+    attivo: true
+    formato: "5.5x8.5"            # larghezza x altezza in pollici, fra i formati KDP supportati
+    carta: crema                  # bianca | crema | groundwood (bianco e nero); bianca per il colore
+    inchiostro: bn                # bn | colore_standard | colore_premium
+    finitura: opaca               # opaca | lucida
+    bleed: false                  # true solo se immagini al vivo nell'interno
+    prezzo_eur_iva_esclusa: null  # come si inserisce in KDP: Amazon aggiunge l'IVA (4% in Italia)
+    distribuzione_espansa: false
+  rigida:
+    attivo: true
+    formato: "6x9"                # 5.5x8.5 | 6x9 | 6.14x9.21 | 7x10 | 8.25x11
+    carta: crema                  # bianca | crema; colore solo premium
+    inchiostro: bn                # bn | colore_premium
+    finitura: opaca
+    prezzo_eur_iva_esclusa: null
+    calcolatore:                  # dal calcolatore KDP (https://kdp.amazon.com/en_US/cover-calculator)
+      larghezza_totale: null      # pollici, copertina completa
+      altezza_totale: null
+      dorso: null
+  territori: mondiali             # mondiali | elenco
+  data_uscita: ""                 # facoltativa, formato "AAAA-MM-GG" fra virgolette; preordine solo per l'ebook
+
+stile:
+  font_testo: "EB Garamond"       # EB Garamond (incluso) | Libertinus Serif (incluso in Typst) | altro font installato
+  corpo_pt: 11
+  interlinea_em: 0.62             # spazio fra righe in em (Typst: par.leading)
+  rientro_em: 1.2
+  rientro_primo_paragrafo: true   # convenzione italiana diffusa: rientro anche dopo il titolo
+  virgolette: caporali            # caporali «» | alte “” | originali
+  testatine: true
+  testatina_dispari: titolo       # titolo | capitolo
+  numerazione_capitoli: arabi     # arabi | romani | parole | nessuna
+  etichetta_capitolo: "Capitolo"
+  capitoli_a_destra: true
+  indice: fine                    # inizio | fine | nessuno (convenzione italiana: in fine volume)
+  dorso_direzione: dal_basso      # dal_basso (uso continentale) | dall_alto (uso anglosassone)
+
+copertina:
+  via: tipografica                # tipografica | immagine
+  modello: classica               # classica | moderna | minimale | geometrica | immagine
+  immagine_fronte: ""             # percorso dell'immagine (AI o dell'autore) per la via "immagine"
+  credito_immagine: ""            # es. "Immagine di copertina: ..." (colophon e scheda)
+  palette: auto                   # auto | {sfondo: "#..", testo: "#..", accento: "#.."}
+  seme: 7                         # seme dei motivi generativi (modello geometrica)
+  font_titolo: ""                 # vuoto = scelto dal modello
+
+promozione:
+  slogan: ""                      # frase breve per le immagini promozionali
+  estratto: ""                    # citazione breve dal libro per i materiali promozionali
+
+ocr:                              # verifica OCR degli interni
+  falsi_positivi: []              # dopo ispezione: [{letto: "grazze", atteso: "grazie"}] (categoria F)

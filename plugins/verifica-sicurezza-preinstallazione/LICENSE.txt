@@ -1,0 +1,52 @@
+LICENZA D'USO
+
+Skill: verifica-sicurezza-preinstallazione
+Versione: 1.0.0
+Data: 2026-12-10
+Titolare: Gaetano Giarrusso
+
+CLAUSOLE DI LICENZA
+
+1. Titolarità. Tutti i diritti di proprietà intellettuale sui contenuti di questa
+skill (codice sorgente Python, documenti Markdown, template YAML, esempi)
+appartengono al titolare.
+
+2. Uso interno. La skill è concessa per uso interno del titolare e dei suoi
+clienti diretti. Non costituisce trasferimento di titolarità.
+
+3. Distribuzione. La skill può essere copiata nelle installazioni del titolare,
+dei suoi collaboratori e dei clienti diretti. La distribuzione verso terzi
+richiede autorizzazione scritta del titolare.
+
+4. Modifiche. Modifiche locali alla skill da parte dell'operatore sono ammesse
+purché non si propaghino al di fuori del contesto operativo del cliente.
+Modifiche significative dovrebbero essere segnalate al titolare per eventuale
+incorporazione nella release ufficiale successiva.
+
+5. Garanzie. La skill è fornita "as is", senza garanzie di funzionamento
+ininterrotto, idoneità a uno scopo specifico, o assenza di errori. Il titolare
+si impegna alla manutenzione evolutiva entro la disponibilità delle proprie
+risorse e secondo le tempistiche dichiarate negli accordi di servizio
+applicabili.
+
+6. Responsabilità. Il titolare non risponde di danni indiretti derivanti
+dall'uso o dal mancato uso della skill. La sua responsabilità si limita al
+valore del contratto di servizio in essere con il cliente alla data
+dell'evento.
+
+7. Riservatezza. I dati elaborati attraverso la skill (registro fonti,
+bibliografia, contenuti delle ricerche) restano di proprietà del committente
+del progetto chiamante. Il titolare non accede né conserva tali dati senza
+esplicito mandato del committente.
+
+8. Conformità normativa. La skill è stata progettata in conformità al GDPR,
+al Codice del Consumo italiano e alle norme italiane su fattura elettronica.
+Aggiornamenti normativi sono incorporati nelle versioni minor successive
+della skill.
+
+9. Foro competente. Per ogni controversia che dovesse insorgere è competente
+il Foro di residenza del titolare.
+
+Per richieste di estensione di licenza, rivolgersi al titolare.
+
+Fine LICENSE.txt skill verifica-sicurezza-preinstallazione versione 1.0.0.

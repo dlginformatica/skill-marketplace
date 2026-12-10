@@ -1,0 +1,10 @@
+{
+  "name": "handoff",
+  "version": "2.1.0",
+  "description": "Documento di passaggio (handoff) per riprendere il lavoro in una nuova sessione o con un altro agente",
+  "author": {
+    "name": "Matt Pocock"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/dlginformatica/skill-handoff"
+}

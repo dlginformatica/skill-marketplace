@@ -1,0 +1,10 @@
+{
+  "name": "bdp-ricerca",
+  "version": "1.0.0-dlg.1",
+  "description": "Ricerca e download di giurisprudenza sulla Banca Dati di Merito del Ministero della Giustizia",
+  "author": {
+    "name": "Avv. Giovanna Panucci"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/dlginformatica/skill-bdp-ricerca"
+}

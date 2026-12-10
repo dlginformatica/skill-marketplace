@@ -1,0 +1,185 @@
+# Esempio dimostrativo di lista materiali popolata
+# Skill: ricerca-internet (modalità materiale), versione 1.0.0
+#
+# Sei voci che mostrano i tre tier (italia, europa, mondo), la presenza di
+# alternative, una voce monopolista, una voce con flag dazi.
+
+meta:
+  progetto: "Esempio dimostrativo skill universale"
+  dominio_merceologico: "Componenti audio aftermarket per veicoli ibridi"
+  responsabile_buyer: "Redazione Alfa"
+  classificazione: "USO INTERNO"
+  formato_codici_voce: "mat-NNN"
+  destinazione_default: "Italia, Roma"
+  valuta_default: "EUR"
+  iva_inclusa_default: true
+  data_inizio_lista: "2026-05-21"
+  ultima_modifica: "2026-05-21"
+  encoding: "UTF-8 senza BOM"
+  versione_corrente_lista: "l.1.0"
+
+voci:
+
+  - id: "mat-001"
+    descrizione: "Amplificatore DSP 4 canali Audison Voce AV K3"
+    marca: "Audison"
+    modello: "Voce AV K3"
+    codice_produttore: "AVK3"
+    categoria_merceologica: "audio_car"
+    sottocategoria_progetto: "amplificatore_dsp"
+    sistema_correlato: "AUDIO-AMP"
+    quantita: 1
+    unita_misura: "pz"
+    link_acquisto: "https://www.elettromedia.it/it/audison/voce/av-k3"
+    tier_piattaforma: "italia"
+    piattaforma_nome: "Elettromedia (sito ufficiale)"
+    prezzo_corrente: 1799.00
+    valuta: "EUR"
+    iva_inclusa: true
+    data_verifica_link: "2026-05-21"
+    fattura_disponibile: "elettronica_it"
+    garanzia_mesi: 24
+    note_acquistabilita: "Voce primaria tier 1. Verificata 2026-05-21. Punteggio 4/4."
+    punteggio_acquistabilita: 4
+    alternativa_di: null
+    monopolista: false
+    flag_verifica_manuale: false
+    flag_verifica_iva_manuale: false
+    nota_dazi: false
+
+  - id: "mat-001b"
+    descrizione: "Alternativa europea per amplificatore mat-001"
+    marca: "Audison"
+    modello: "Voce AV K3"
+    codice_produttore: "AVK3"
+    categoria_merceologica: "audio_car"
+    sottocategoria_progetto: "amplificatore_dsp"
+    sistema_correlato: "AUDIO-AMP"
+    quantita: 1
+    unita_misura: "pz"
+    link_acquisto: "https://www.thomann.de/it/audison_voce_av_k3.htm"
+    tier_piattaforma: "europa"
+    piattaforma_nome: "Thomann (Germania)"
+    prezzo_corrente: 1740.00
+    valuta: "EUR"
+    iva_inclusa: true
+    data_verifica_link: "2026-05-21"
+    fattura_disponibile: "altra_fattura"
+    garanzia_mesi: 36
+    note_acquistabilita: "Alternativa europea. Garanzia commerciale Thomann 36 mesi. Punteggio 4/4."
+    punteggio_acquistabilita: 4
+    alternativa_di: "mat-001"
+    monopolista: false
+    flag_verifica_manuale: false
+    flag_verifica_iva_manuale: false
+    nota_dazi: false
+
+  - id: "mat-002"
+    descrizione: "Altoparlanti coassiali 2 vie 165 mm, kit anteriore"
+    marca: "Hertz"
+    modello: "DSK 165.3"
+    codice_produttore: "DSK165.3"
+    categoria_merceologica: "audio_car"
+    sottocategoria_progetto: "altoparlante_kit"
+    sistema_correlato: "AUDIO-DIFF"
+    quantita: 1
+    unita_misura: "kit"
+    link_acquisto: "https://www.phonocar.it/p/hertz-dsk165-3"
+    tier_piattaforma: "italia"
+    piattaforma_nome: "Phonocar.it"
+    prezzo_corrente: 199.00
+    valuta: "EUR"
+    iva_inclusa: true
+    data_verifica_link: "2026-05-21"
+    fattura_disponibile: "elettronica_it"
+    garanzia_mesi: 24
+    note_acquistabilita: "Kit altoparlanti anteriori. Punteggio 4/4."
+    punteggio_acquistabilita: 4
+    alternativa_di: null
+    monopolista: false
+    flag_verifica_manuale: false
+    flag_verifica_iva_manuale: false
+    nota_dazi: false
+
+  - id: "mat-003"
+    descrizione: "Cavo alimentazione AWG 4 rosso OFC, 5 metri"
+    marca: "Connection by Audison"
+    modello: "FT 414.2"
+    codice_produttore: "FT414.2"
+    categoria_merceologica: "cablaggio"
+    sottocategoria_progetto: "cavo_potenza"
+    sistema_correlato: "AUDIO-AMP"
+    quantita: 5
+    unita_misura: "m"
+    link_acquisto: "https://www.norauto.it/p/connection-audison-ft414-2"
+    tier_piattaforma: "italia"
+    piattaforma_nome: "Norauto.it"
+    prezzo_corrente: 9.90
+    valuta: "EUR"
+    iva_inclusa: true
+    data_verifica_link: "2026-05-21"
+    fattura_disponibile: "elettronica_it"
+    garanzia_mesi: 24
+    note_acquistabilita: "Cavo al metro. Punteggio 4/4."
+    punteggio_acquistabilita: 4
+    alternativa_di: null
+    monopolista: false
+    flag_verifica_manuale: false
+    flag_verifica_iva_manuale: false
+    nota_dazi: false
+
+  - id: "mat-004"
+    descrizione: "Cavo Y-splitter RCA stereo 1M2F gold-plated 30cm"
+    marca: "Mediabridge"
+    modello: "MPC-RCAYG-1M2F"
+    codice_produttore: "MPC-RCAYG-1M2F"
+    categoria_merceologica: "cablaggio"
+    sottocategoria_progetto: "cavo_segnale_rca"
+    sistema_correlato: "AUDIO-AMP"
+    quantita: 2
+    unita_misura: "pz"
+    link_acquisto: "https://www.amazon.com/dp/B00HSJ4VEW"
+    tier_piattaforma: "mondo"
+    piattaforma_nome: "Amazon.com (USA)"
+    prezzo_corrente: 5.50
+    valuta: "EUR"
+    iva_inclusa: false
+    data_verifica_link: "2026-05-21"
+    fattura_disponibile: "altra_fattura"
+    garanzia_mesi: 12
+    note_acquistabilita: "Tier 3 motivato: prodotto non disponibile su tier 1/2 al momento della verifica. Spedizione Amazon Global IT 10-12 giorni. IOSS sotto soglia, commercial invoice. Garanzia 12 mesi produttore non azionabile presso foro italiano."
+    punteggio_acquistabilita: 3
+    alternativa_di: null
+    monopolista: true
+    flag_verifica_manuale: false
+    flag_verifica_iva_manuale: false
+    nota_dazi: true
+
+  - id: "mat-005"
+    descrizione: "Componenti elettronici di prototipazione - resistori 1/4W kit"
+    marca: "Vishay"
+    modello: "MFR series E12"
+    codice_produttore: "MFR-25-E12-KIT"
+    categoria_merceologica: "elettronica"
+    sottocategoria_progetto: "componente_passivo"
+    sistema_correlato: "PROTOTIPAZIONE"
+    quantita: 1
+    unita_misura: "kit"
+    link_acquisto: "https://www.conrad.de/de/p/mfr-25-resistor-kit-vishay-1234567.html"
+    tier_piattaforma: "europa"
+    piattaforma_nome: "Conrad.de"
+    prezzo_corrente: 29.95
+    valuta: "EUR"
+    iva_inclusa: true
+    data_verifica_link: "2026-05-21"
+    fattura_disponibile: "altra_fattura"
+    garanzia_mesi: 24
+    note_acquistabilita: "Voce singola, no alternativa registrata (cap voci stretto). Punteggio 4/4. Reverse charge attivo con partita IVA UE."
+    punteggio_acquistabilita: 4
+    alternativa_di: null
+    monopolista: false
+    flag_verifica_manuale: false
+    flag_verifica_iva_manuale: false
+    nota_dazi: false
+
+# Fine esempio.

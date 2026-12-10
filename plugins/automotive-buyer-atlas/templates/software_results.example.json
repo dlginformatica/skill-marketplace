@@ -1,0 +1,7 @@
+{
+  "command": "pnpm exec vitest run && pnpm check && pnpm build",
+  "passed": 56,
+  "failed": 0,
+  "failures": [],
+  "run_at": "2026-08-26T20:15:52+02:00"
+}

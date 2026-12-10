@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "publication_as_of": "2026-08-26",
+  "vehicles": [
+    {
+      "id": "marca-modello-bev-my26",
+      "brand": "Marca",
+      "model": "Modello",
+      "variant": "Long Range",
+      "model_year": "MY26",
+      "market": "IT",
+      "publication_status": "published",
+      "source": {
+        "url": "https://example.com/official-model-page",
+        "as_of": "2026-08-26",
+        "grade": "A"
+      },
+      "finance": {
+        "available": true,
+        "presets": [
+          {
+            "id": "marca-modello-listino",
+            "label": "Marca Modello · listino Italia",
+            "list_price_eur": 50000,
+            "offer_price_eur": null,
+            "down_payment_eur": 10000,
+            "months": 60,
+            "tan_percent": null,
+            "taeg_percent": null,
+            "balloon_eur": 0,
+            "valid_from": null,
+            "valid_until": null,
+            "source_url": "https://example.com/official-model-page",
+            "as_of": "2026-08-26",
+            "status": "verified_snapshot"
+          }
+        ]
+      },
+      "usage": {
+        "available": true,
+        "profile": {
+          "id": "marca-modello-bev-my26",
+          "powertrain": "bev",
+          "electric_kwh_per_100km": {
+            "urban": 15.0,
+            "extra_urban": 17.0,
+            "motorway": 22.0
+          },
+          "fuel_l_per_100km": null,
+          "phev_electric_range_km": null,
+          "home_charge_efficiency": 0.92,
+          "public_charge_efficiency": 0.94,
+          "maintenance_eur_per_km": 0.025,
+          "tyres_eur_per_km": 0.02,
+          "insurance_eur_year": 900,
+          "road_tax_eur_year": 0,
+          "depreciation_eur_year": 6000,
+          "method": "Valori per segmento documentati; non media combinata opaca.",
+          "source_url": "https://example.com/instrumented-test",
+          "as_of": "2026-08-26"
+        }
+      }
+    }
+  ],
+  "comparison_archetypes": [
+    {
+      "id": "diesel-archetipo",
+      "label": "Diesel comparabile",
+      "powertrain": "diesel",
+      "publication_vehicle": false,
+      "method": "Benchmark modificabile; non è una vettura oggetto della pubblicazione."
+    }
+  ]
+}

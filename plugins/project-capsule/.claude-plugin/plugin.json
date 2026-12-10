@@ -1,0 +1,9 @@
+{
+  "name": "project-capsule",
+  "version": "2.19.0",
+  "description": "Capsula di progetto e di ambiente Claude trasferibile e verificabile per hash",
+  "author": {
+    "name": "Gaetano Giarrusso"
+  },
+  "repository": "https://github.com/dlginformatica/skill-project-capsule"
+}

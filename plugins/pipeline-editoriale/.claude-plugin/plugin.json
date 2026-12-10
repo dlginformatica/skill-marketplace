@@ -1,0 +1,9 @@
+{
+  "name": "pipeline-editoriale",
+  "version": "2.1.0",
+  "description": "Motore editoriale a contratto e gate, da input grezzo a bozze pronte per la firma umana",
+  "author": {
+    "name": "dlginformatica"
+  },
+  "repository": "https://github.com/dlginformatica/skill-pipeline-editoriale"
+}

@@ -1,0 +1,32 @@
+{
+  "_doc": "Mappa dell'ambiente Claude per OS, usata da claude_env.py. Estendibile: passare una copia modificata con --map. Le variabili ~, %APPDATA%, $XDG_CONFIG_HOME vengono espanse. Per ogni namespace il primo percorso esistente vince.",
+  "schema": "claude-env-map/1.0",
+  "namespaces": {
+    "claude_code": {
+      "_doc": "Configurazione utente di Claude Code: istruzioni globali, skill, agenti, comandi, impostazioni.",
+      "windows": ["~/.claude", "~/.claude.json"],
+      "darwin": ["~/.claude", "~/.claude.json"],
+      "linux": ["~/.claude", "~/.claude.json"]
+    },
+    "claude_desktop": {
+      "_doc": "Dati applicativi di Claude Desktop / Cowork (configurazione, impostazioni, skill utente). Le cache sono escluse.",
+      "windows": ["%APPDATA%/Claude"],
+      "darwin": ["~/Library/Application Support/Claude"],
+      "linux": ["$XDG_CONFIG_HOME/Claude", "~/.config/Claude"]
+    }
+  },
+  "exclude_dirs": [
+    "Cache", "Code Cache", "GPUCache", "DawnGraphiteCache", "DawnWebGPUCache",
+    "ShaderCache", "Crashpad", "logs", "blob_storage", "Service Worker",
+    "Session Storage", "Dictionaries", "component_crx_cache",
+    "__pycache__", "node_modules", ".git", ".capsule-backup", ".claude-envsync"
+  ],
+  "exclude_files": ["SingletonLock", "SingletonCookie", "SingletonSocket",
+                    "lockfile", "LOCK", "*.log", "*.tmp"],
+  "secret_name_patterns": [
+    "*config*.json", "settings*.json", ".env", "*.env", "*token*", "*secret*",
+    "*credential*", "*.pem", "*.key", "id_rsa*", "*apikey*"
+  ],
+  "secret_content_regex": "(?i)(api[_-]?key|secret|token|password|bearer|authorization)\\s*[\"']?\\s*[:=]",
+  "_doc_secret": "I file che combaciano coi pattern o con la regex (scansione dei primi 64 KiB dei soli file di testo) sono CENSITI come sospetti nel manifest, non esclusi: decisione del committente 2026-06-10. La capsula d'ambiente e' classificata RISERVATO."
+}

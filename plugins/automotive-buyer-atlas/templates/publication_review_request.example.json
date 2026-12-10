@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "mode": "revise",
+  "publication_root": "/absolute/path/to/delivered-publication",
+  "revision_id": "R02-2026-08-26",
+  "revision_output_dir": "/absolute/path/to/revisions/R02-2026-08-26",
+  "preserve_originals": true,
+  "baseline_inventory": null,
+  "required_artifacts": [
+    {"id": "monograph", "glob": "**/*MONOGRAFIA*.md", "minimum": 1},
+    {"id": "pdf", "glob": "**/*.pdf", "minimum": 1},
+    {"id": "handoff", "glob": "**/*HANDOFF*.md", "minimum": 1},
+    {"id": "vehicle_catalog", "glob": "**/*VEHICLE_CATALOG*.json", "minimum": 1},
+    {"id": "simulator_coverage", "glob": "**/*SIMULATOR_COVERAGE*.json", "minimum": 1},
+    {"id": "media_manifest", "glob": "**/*media_manifest*.json", "minimum": 1},
+    {"id": "aftermarket_catalog", "glob": "**/*aftermarket_catalog*.json", "minimum": 1},
+    {"id": "pros_cons", "glob": "**/*pros_cons*.json", "minimum": 1},
+    {"id": "buyer_profile", "glob": "**/*buyer_profile*.json", "minimum": 1},
+    {"id": "buyer_comparison", "glob": "**/*COMPARISON_RESULT*.json", "minimum": 1},
+    {"id": "vehicle_slide_content", "glob": "**/*vehicle_slide_content*.json", "minimum": 1},
+    {"id": "catalog_registry", "glob": "**/*catalog_dependency_registry*.json", "minimum": 1}
+    ,{"id": "content_depth_report", "glob": "**/*DEPTH_GATE_REPORT*.json", "minimum": 1}
+    ,{"id": "depth_research_queue", "glob": "**/*DEPTH_RESEARCH_QUEUE*.json", "minimum": 1}
+    ,{"id": "content_revision_ledger", "glob": "**/*content_revision_ledger*.json", "minimum": 1}
+    ,{"id": "editorial_database", "glob": "**/editorial.db", "minimum": 1}
+    ,{"id": "editorial_source", "glob": "**/editorial/source.md", "minimum": 1}
+    ,{"id": "editorial_page_map", "glob": "**/*page-map*.json", "minimum": 1}
+    ,{"id": "general_index", "glob": "**/*INDICE_GENERALE*.md", "minimum": 1}
+    ,{"id": "analytical_index", "glob": "**/*INDICE_ANALITICO*.md", "minimum": 1}
+    ,{"id": "editorial_design_contract", "glob": "**/*editorial_design_contract*.json", "minimum": 1}
+    ,{"id": "editorial_design_assessment", "glob": "**/*editorial_design_assessment*.json", "minimum": 1}
+    ,{"id": "running_matter_report", "glob": "**/*RUNNING_MATTER_REPORT*.json", "minimum": 1}
+  ],
+  "gate_reports": [
+    "/absolute/path/to/CONTENT_GATE_REPORT.json",
+    "/absolute/path/to/PHOTO_GATE_REPORT.json",
+    "/absolute/path/to/SIMULATOR_GATE_REPORT.json",
+    "/absolute/path/to/CATALOG_GATE_REPORT.json",
+    "/absolute/path/to/EXTENSION_GATE_REPORT.json",
+    "/absolute/path/to/PDF_GATE_REPORT.json"
+    ,"/absolute/path/to/DEPTH_GATE_REPORT.json"
+    ,"/absolute/path/to/EDITORIAL_DESIGN_GATE_REPORT.json"
+    ,"/absolute/path/to/RUNNING_MATTER_REPORT.json"
+    ,"/absolute/path/to/EDITORIAL_DATABASE_GATE_REPORT.json"
+  ],
+  "compliance": {
+    "requirements": "/absolute/path/to/compliance_requirements.json",
+    "assessment": "/absolute/path/to/compliance_assessment.json",
+    "gate_statuses": "/absolute/path/to/compliance_gate_statuses.json",
+    "report_json": "/absolute/path/to/COMPLIANCE_REPORT.json",
+    "report_markdown": "/absolute/path/to/COMPLIANCE_REPORT.md",
+    "compare_with": null,
+    "delta_report_json": "/absolute/path/to/COMPLIANCE_DELTA.json",
+    "delta_report_markdown": "/absolute/path/to/COMPLIANCE_DELTA.md",
+    "design_before_assessment": null,
+    "design_after_assessment": "/absolute/path/to/editorial_design_assessment.json",
+    "design_delta_report_json": "/absolute/path/to/EDITORIAL_DESIGN_DELTA.json",
+    "design_delta_report_markdown": "/absolute/path/to/EDITORIAL_DESIGN_DELTA.md",
+    "minimum_level": 9.0
+  },
+  "issues_file": "/absolute/path/to/revision_issues.json"
+}

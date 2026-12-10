@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "mode": "single-volume",
+  "also_emit_separate_volumes": true,
+  "title": "Automotive Buyer Atlas — volume unico",
+  "language": "it",
+  "market": "IT",
+  "vehicle_order": ["vehicle-sample-my26"],
+  "common_sections": [
+    {"id":"metodo","title":"Metodo e lettura dell’Atlante","path":"volume/common/metodo.md","required":true}
+  ],
+  "vehicle_sections": [
+    {"id":"vehicle-sample-my26-monografia","title":"Veicolo campione","path":"volume/vehicles/vehicle-sample-my26.md","vehicle_id":"vehicle-sample-my26","required":true}
+  ],
+  "appendices": [
+    {"id":"dealer-officine","title":"Concessionari e officine","path":"volume/appendices/dealer-officine.md","vehicle_ids":["vehicle-sample-my26"],"required":true},
+    {"id":"aftermarket","title":"Accessori aftermarket","path":"volume/appendices/aftermarket.md","vehicle_ids":["vehicle-sample-my26"],"required":true},
+    {"id":"media","title":"Manuali, articoli e video","path":"volume/appendices/media.md","vehicle_ids":["vehicle-sample-my26"],"required":true}
+  ],
+  "comparisons": [
+    {"id":"buyer-comparison","title":"Confronto buyer multipiano","path":"volume/comparisons/buyer.md","vehicle_ids":["vehicle-sample-my26"],"required":true},
+    {"id":"tco-comparison","title":"Confronto TCO e scenari","path":"volume/comparisons/tco.md","vehicle_ids":["vehicle-sample-my26"],"required":true}
+  ],
+  "output_markdown": "deliverables/AUTOMOTIVE_BUYER_ATLAS_VOLUME_UNICO.md",
+  "assembly_manifest": "quality/SINGLE_VOLUME_ASSEMBLY_MANIFEST.json"
+}

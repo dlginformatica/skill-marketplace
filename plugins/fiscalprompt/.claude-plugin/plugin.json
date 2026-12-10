@@ -1,0 +1,9 @@
+{
+  "name": "fiscalprompt",
+  "version": "1.0.0",
+  "description": "FiscalPrompt — assistente di ricerca, analisi e redazione fiscale-tributaria per commercialisti",
+  "author": {
+    "name": "dlginformatica"
+  },
+  "repository": "https://github.com/dlginformatica/skill-fiscalprompt"
+}

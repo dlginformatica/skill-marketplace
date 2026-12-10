@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "vehicle_index": ["marca-modello-my26"],
+  "items": [
+    {
+      "id": "marca-modello-manuale-utente-it",
+      "vehicle_id": "marca-modello-my26",
+      "kind": "manual",
+      "title": "Manuale utente italiano",
+      "language": "it",
+      "model_years": ["MY26"],
+      "markets": ["IT"],
+      "source_url": "https://example.com/manual-page",
+      "download_url": "https://example.com/manual.pdf",
+      "download_policy": "authorized",
+      "license": "Download pubblico del costruttore; verificare termini",
+      "archive_status": "pending",
+      "local_path": null,
+      "bytes": null,
+      "mime": null,
+      "sha256": null,
+      "published_at": null,
+      "checked_at": "2026-08-26T12:00:00Z",
+      "downloaded_at": null,
+      "failure_reason": null
+    },
+    {
+      "id": "marca-modello-video-prova-001",
+      "vehicle_id": "marca-modello-my26",
+      "kind": "video",
+      "title": "Prova video editoriale",
+      "language": "it",
+      "model_years": ["MY26"],
+      "markets": ["IT"],
+      "source_url": "https://example.com/video-page",
+      "download_url": null,
+      "download_policy": "link_only",
+      "license": "Nessun download autorizzato rilevato",
+      "archive_status": "link_only",
+      "local_path": null,
+      "bytes": null,
+      "mime": null,
+      "sha256": null,
+      "published_at": null,
+      "checked_at": "2026-08-26T12:00:00Z",
+      "downloaded_at": null,
+      "failure_reason": "Conservati link e metadati; file non scaricato"
+    }
+  ]
+}

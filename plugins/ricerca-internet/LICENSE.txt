@@ -1,0 +1,67 @@
+LICENZA D'USO
+
+Skill: ricerca-internet (modalità fonti e modalità materiale)
+Versione: 1.1.1
+Data: 2026-12-07
+Titolare: Gaetano Giarrusso
+
+Questa licenza sostituisce e unifica quelle delle skill di provenienza
+ricerca-informazioni-internet 1.0.1 e ricerca-materiale-acquistabile 1.0.1.
+
+CLAUSOLE DI LICENZA
+
+1. Titolarità. Tutti i diritti di proprietà intellettuale sui contenuti di questa
+skill (codice sorgente Python, documenti Markdown, template YAML, esempi,
+whitelist verificata delle piattaforme tier IT/EU/Mondo) appartengono al
+titolare.
+
+2. Uso interno. La skill è concessa per uso interno del titolare e dei suoi
+clienti diretti. Non costituisce trasferimento di titolarità.
+
+3. Distribuzione. La skill può essere copiata nelle installazioni individuali dei
+collaboratori del titolare e dei clienti diretti. La distribuzione verso terzi
+non clienti diretti richiede autorizzazione scritta del titolare.
+
+4. Modifiche. Modifiche locali alla skill da parte dell'operatore sono ammesse
+purché non si propaghino al di fuori del contesto operativo del cliente.
+Modifiche significative, e in particolare l'aggiornamento delle whitelist tier
+IT/EU/Mondo, dovrebbero essere segnalate al titolare per la release ufficiale
+successiva.
+
+5. Garanzie. La skill è fornita "as is", senza garanzie di funzionamento
+ininterrotto, idoneità a uno scopo specifico o assenza di errori. Il titolare si
+impegna alla manutenzione evolutiva entro la disponibilità delle proprie risorse
+e secondo le tempistiche degli accordi di servizio applicabili.
+
+6. Garanzie sulla whitelist. La whitelist delle piattaforme è verificata alla
+data indicata in ciascun file, ma il titolare non garantisce la disponibilità
+continuativa delle piattaforme elencate, la stabilità delle loro condizioni
+commerciali, la permanente emissione di fattura nelle modalità dichiarate.
+L'operatore è tenuto a verificare puntualmente al momento di ogni acquisto.
+
+7. Esclusione di responsabilità sugli acquisti. La skill non esegue acquisti:
+cerca, verifica, registra. La decisione finale di acquisto resta all'operatore o
+al committente. Il titolare non risponde di problematiche derivanti
+dall'esecuzione dell'acquisto (mancata consegna, prodotto non conforme,
+disservizi del venditore, contestazioni di fattura) né di danni indiretti
+derivanti dall'uso o dal mancato uso della skill. La responsabilità del
+titolare si limita al valore del contratto di servizio in essere con il cliente
+alla data dell'evento.
+
+8. Riservatezza. I dati elaborati attraverso la skill (registro fonti,
+bibliografia, contenuti delle ricerche, liste materiali, prezzi, link, dati di
+fornitori) restano di proprietà del committente del progetto chiamante. Il
+titolare non accede né conserva tali dati senza esplicito mandato.
+
+9. Conformità normativa. La skill è progettata in conformità al GDPR, al Codice
+del consumo italiano (D.Lgs. 206/2005 come modificato dal D.Lgs. 170/2021), alla
+disciplina della fattura elettronica italiana (D.Lgs. 127/2015 e successivi) e
+alla Direttiva 2006/112/CE sull'IVA. Gli aggiornamenti normativi sono
+incorporati nelle versioni minor successive.
+
+10. Foro competente. Per ogni controversia che dovesse insorgere è competente
+il Foro di residenza del titolare.
+
+Per richieste di estensione di licenza, rivolgersi al titolare.
+
+Fine LICENSE.txt skill ricerca-internet versione 1.1.1.

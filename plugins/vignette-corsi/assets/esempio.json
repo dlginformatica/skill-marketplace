@@ -1,0 +1,33 @@
+{
+  "lezione": "l01",
+  "minima": 6,
+  "titolo": "Vignetta: la cartella che parla",
+  "descrizione": "Una studentessa stilizzata chiede a una cartella sorridente con l'etichetta SKILL.md se per scrivere una skill deve saper programmare. La cartella risponde che bastano istruzioni chiare in Markdown e che il codice serve solo per le funzioni avanzate.",
+  "riquadri": [
+    {
+      "personaggi": [
+        {
+          "tipo": "studente",
+          "x": 150,
+          "espressione": "dubbio"
+        },
+        {
+          "tipo": "cartella",
+          "x": 560,
+          "espressione": "felice",
+          "etichetta": "SKILL.md"
+        }
+      ],
+      "fumetti": [
+        {
+          "di": 0,
+          "testo": "Per scrivere una skill devo saper programmare?"
+        },
+        {
+          "di": 1,
+          "testo": "No: bastano istruzioni chiare in Markdown. Il codice serve solo per le funzioni avanzate."
+        }
+      ]
+    }
+  ]
+}

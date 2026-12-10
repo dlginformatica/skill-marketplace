@@ -1,0 +1,9 @@
+{
+  "name": "consip-appalto-specifico",
+  "version": "1.5.0",
+  "description": "Analisi di convenzioni e accordi quadro Consip e redazione dell'appalto specifico o dell'ordinativo",
+  "author": {
+    "name": "Gaetano Giarrusso"
+  },
+  "repository": "https://github.com/dlginformatica/skill-consip-appalto-specifico"
+}

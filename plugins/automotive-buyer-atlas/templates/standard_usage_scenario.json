@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "name": "Scenario di impiego standard",
+  "home": {
+    "label": "Rocca Priora (RM)",
+    "latitude": 41.7910922,
+    "longitude": 12.7619973,
+    "pv_kwp": 7.8,
+    "storage_nominal_kwh": 20,
+    "storage_usable_share": 0.9,
+    "storage_round_trip_efficiency": 0.86,
+    "storage_cycles_per_day": 0.75,
+    "household_load_kwh_monthly": 350,
+    "household_daylight_share": 0.42,
+    "car_daylight_charging_share": 0.35
+  },
+  "routes": [
+    {
+      "id": "rocca-priora-roma",
+      "label": "Rocca Priora–Piazza Venezia A/R",
+      "round_trip_km": 61.7,
+      "routine_round_trips_monthly": 22,
+      "extra_round_trips_monthly": 10,
+      "road_shares": { "urban": 0.29, "extra_urban": 0.52, "motorway": 0.19 },
+      "bev_public_charge_share": 0.0,
+      "phev_destination_recharge_share": 0.0
+    },
+    {
+      "id": "rocca-priora-basciano",
+      "label": "Rocca Priora–Basciano A/R",
+      "round_trip_km": 329.2,
+      "round_trips_monthly": 2,
+      "road_shares": { "urban": 0.02, "extra_urban": 0.072, "motorway": 0.908 },
+      "bev_public_charge_share": 0.35,
+      "phev_destination_recharge_share": 0.0
+    },
+    {
+      "id": "leisure",
+      "label": "Gite autostrada + extraurbano",
+      "kilometres_monthly": 400,
+      "trips_monthly": 2,
+      "road_shares": { "urban": 0.05, "extra_urban": 0.4, "motorway": 0.55 },
+      "bev_public_charge_share": 0.25,
+      "phev_destination_recharge_share": 0.0
+    }
+  ],
+  "expected_distance": {
+    "monthly_km": 3032.8,
+    "annual_km": 36393.6
+  },
+  "energy": {
+    "home_charge_efficiency": 0.92,
+    "public_dc_charge_efficiency": 0.94,
+    "pv_opportunity_cost_eur_kwh": 0.08,
+    "storage_throughput_cost_eur_kwh": 0.05,
+    "public_mix": { "ac_share": 0.05, "dc_share": 0.15, "hpc_share": 0.8 },
+    "fuel_bought_on_motorway_share": 0.1
+  },
+  "price_feed": {
+    "refresh_on_every_mount": true,
+    "transport": "https://r.jina.ai/http://",
+    "canonical_sources": {
+      "fuel_road": "https://www.mimit.gov.it/images/stories/carburanti/MediaRegionaleStradale.csv",
+      "fuel_motorway": "https://www.mimit.gov.it/it/prezzo-medio-carburanti/autostrade",
+      "home_electricity_index": "https://www.arera.it/comunicati-stampa",
+      "public_charging_index": "https://adiconsum.it/iniziative/osservatorio-prezzi-delle-tariffe-di-ricarica-della-mobilita-elettrica/"
+    },
+    "ttl_hours": {
+      "fuel": 36,
+      "home_electricity": 2400,
+      "public_charging": 1080
+    },
+    "fallback_policy": "last_verified_cache_then_dated_default_with_visible_warning",
+    "preserve_manual_overrides": true
+  },
+  "slider_required": true
+}

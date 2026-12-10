@@ -1,0 +1,10 @@
+{
+  "name": "camera-di-consiglio",
+  "version": "2026.11.15-dlg.4",
+  "description": "Simulazione della camera di consiglio di un collegio giudicante (civile e penale)",
+  "author": {
+    "name": "Avv. Giovanna Panucci"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/dlginformatica/skill-camera-di-consiglio"
+}
