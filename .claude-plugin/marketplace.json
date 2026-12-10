@@ -560,7 +560,7 @@
         "url": "https://github.com/dlginformatica/istruzioni-operative-skill.git",
         "path": ".claude/skills/istruzioni-operative"
       },
-      "description": "Riferimento integrale delle istruzioni operative v.8.3 a caricamento dinamico",
+      "description": "Riferimento integrale delle istruzioni operative v.8.5.1 a caricamento dinamico",
       "category": "10-metodo-governo-skill",
       "tags": [
         "10. Metodo, governo del lavoro e manutenzione del parco skill"
@@ -613,6 +613,19 @@
         "path": "sorgente"
       },
       "description": "Sorveglianza degli upstream delle skill derivate e ricostruzione dei bundle",
+      "category": "10-metodo-governo-skill",
+      "tags": [
+        "10. Metodo, governo del lavoro e manutenzione del parco skill"
+      ]
+    },
+    {
+      "name": "verifica-sicurezza-preinstallazione",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-verifica-sicurezza-preinstallazione.git",
+        "path": "sorgente"
+      },
+      "description": "Verifica di sicurezza di skill, plugin, server MCP e repository prima dell'installazione",
       "category": "10-metodo-governo-skill",
       "tags": [
         "10. Metodo, governo del lavoro e manutenzione del parco skill"
