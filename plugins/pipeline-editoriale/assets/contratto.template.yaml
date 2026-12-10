@@ -1,0 +1,46 @@
+# contratto.template.yaml — contratto editoriale di un singolo contenuto (stazione 02)
+# Un file per contenuto: contents/<id>/contract.yaml. Nessuna generazione senza questo file
+# completo in ogni campo elencato in pipeline.config.yaml → contract.required_fields.
+# I valori sotto sono un esempio di forma, non un contenuto reale.
+content_id: 2026-09-10-debito-strategico-ferie    # data + slug; è anche l'ID di memoria
+intake_type: news                                 # uno degli intake.types.id del config
+source_ref: "Il Sole 24 Ore, 2026-09-08, 'Le PMI e le ferie non godute' [FONTE DA VERIFICARE]"
+source_ids: [sole24ore]                           # id di intake.sources: la memoria attribuisce i pesi a questi, non al testo
+why_now: "Dato uscito questa settimana; finestra di attualità 14 giorni; nessun concorrente lo ha letto come costo strategico"
+angle: "Il mainstream lo tratta come problema di welfare; l'angolo è il debito strategico che si accumula"
+pillar: strategic_debt                            # memory.pillars.id
+voice: andrea                                     # voices.id
+
+fields:
+  trigger: "Il 38% delle PMI non fa smaltire le ferie ai responsabili [FONTE DA VERIFICARE]"
+  thesis: "Le ferie non godute dei manager non sono un debito verso i dipendenti: sono la prova che l'azienda non sa funzionare senza di loro"
+  contrast: "Prima: 'i nostri manager sono indispensabili' come vanto. Dopo: è un rischio non assicurato"
+  friction: "Il titolare che non va in ferie da tre anni si riconosce nella prima riga"
+  consequence:
+    type: rischio                                  # uno dei contract.consequence_types
+    statement: "Se il responsabile si ferma, l'azienda si ferma: il costo è la continuità, non le ferie arretrate"
+  hook_type: dissonanza                            # uno dei contract.hook_principles
+  format_channel:
+    master: newsletter_solo                        # canale del master (il più profondo previsto)
+    renderings: [linkedin_personal, substack_note, wa_main]
+  closing: "Una frase secca: chi non può andare in ferie non è indispensabile, è insostituito."
+
+contestability:
+  who_disagrees: "Un HR manager: 'è un problema di organico, non di strategia'"
+  why_they_are_wrong_or_partly_right: "L'organico è il sintomo; la dipendenza dalle persone è la causa"
+
+cta:
+  decision: tool                                  # none | subscribe | tool | diagnostic | call | page | community
+  destination: debt_calculator                    # routing.destinations.id, se decision != none
+  justification: "Il lettore ha appena quantificato un costo invisibile: il calcolatore lo rende suo"
+
+ledger:                                           # assunzioni prese senza chiedere all'autore
+  - node: fonte del dato
+    assumption: "cifra da verificare prima della revisione finale"
+    why: "articolo non ancora riletto integralmente"
+    undo: "sostituire con la cifra verificata o rimuovere il numero"
+status: contract_ready
+# Stati del contenuto (macchina unica, usata anche dalla coda del calendario):
+#   waiting_hook (01: aggancio assente) → contract_ready (02) → generated (03) → gate_master_passed (04)
+#   → rendered (05) → routed (06) → reviewed (07: verdetti per rendering) → awaiting_signature (GF)
+#   → approved → scheduled (12) → published (08 registra); rami: returned (rimandato con verdetto e rotta), dropped (scartato)

@@ -1,0 +1,9 @@
+{
+  "name": "lexitalia-2",
+  "version": "2.0.0+gg.1",
+  "description": "LexItalia 2.0 — link Normattiva verificati e nota sulle fonti",
+  "author": {
+    "name": "Avv. Giovanna Panucci"
+  },
+  "repository": "https://github.com/dlginformatica/skill-lexitalia-2"
+}

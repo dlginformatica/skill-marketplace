@@ -1,0 +1,9 @@
+{
+  "name": "automotive-buyer-atlas",
+  "version": "4.0.0",
+  "description": "Atlante d'acquisto automobilistico completo e riapplicabile, con simulatori, database editoriale e cicli di qualità",
+  "author": {
+    "name": "dlginformatica"
+  },
+  "repository": "https://github.com/dlginformatica/skill-automotive-buyer-atlas"
+}

@@ -1,0 +1,49 @@
+/* epub.css — foglio di stile per ebook Kindle (KF8/KFX).
+   Principi: niente font imposti (il lettore sceglie), dimensioni relative, nessun colore di sfondo,
+   rientri tipografici all'italiana, compatibilità con la modalità scura dei dispositivi. */
+
+body { margin: 0; padding: 0; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+
+p { margin: 0; text-indent: 1.2em; line-height: 1.4; widows: 2; orphans: 2; }
+
+h1 { font-size: 1.5em; font-weight: normal; text-align: center; margin: 3em 0 2em 0;
+     line-height: 1.25; page-break-before: always; hyphens: none; -webkit-hyphens: none; }
+h1 .etichetta-capitolo { display: block; font-size: 0.6em; letter-spacing: 0.15em;
+     font-variant: small-caps; margin-bottom: 0.8em; }
+h2 { font-size: 1.12em; font-style: italic; font-weight: normal; margin: 1.6em 0 0.8em 0; text-align: left; }
+h3 { font-size: 1em; font-variant: small-caps; font-weight: normal; margin: 1.4em 0 0.6em 0; }
+
+hr { border: none; margin: 1.4em 0; text-align: center; height: 1.2em; }
+hr:after { content: "* * *"; letter-spacing: 0.5em; }
+
+blockquote { margin: 1em 1.5em; font-size: 0.95em; }
+blockquote p { text-indent: 0; }
+
+em, i { font-style: italic; }
+strong, b { font-weight: bold; }
+sup { font-size: 0.7em; line-height: 0; vertical-align: super; }
+
+figure, .figure { margin: 1em 0; text-align: center; page-break-inside: avoid; }
+img { max-width: 100%; height: auto; }
+figcaption, .caption { font-size: 0.85em; font-style: italic; text-align: center; text-indent: 0; margin-top: 0.4em; }
+
+section.footnotes, aside.footnote, section[epub|type~="footnotes"] { font-size: 0.85em; margin-top: 2em; }
+section.footnotes p { text-indent: 0; }
+
+/* Pagine di servizio: il titolo resta nel sommario di navigazione ma non è mostrato. */
+section.nascosto > h1 { display: none; }
+
+.colophon p, .servizio p { text-indent: 0; text-align: left; font-size: 0.85em; margin-bottom: 0.6em; }
+.dedica p, .epigrafe p { text-indent: 0; text-align: right; font-style: italic; margin-top: 3em; }
+.epigrafe p.fonte { font-style: normal; font-size: 0.9em; margin-top: 0.4em; }
+.biografia p { text-indent: 0; margin-bottom: 0.8em; }
+
+/* Pagina del titolo generata da Pandoc */
+#title-block-header, header#title-block-header { text-align: center; margin-top: 25%; }
+.title { font-size: 1.8em; text-align: center; margin: 0; }
+.subtitle { font-size: 1.1em; font-style: italic; text-align: center; margin-top: 0.6em; }
+.author { font-variant: small-caps; text-align: center; margin-top: 2em; letter-spacing: 0.08em; }
+.date, .rights { display: none; }
+
+nav#toc ol, nav[epub|type~="toc"] ol { list-style-type: none; padding-left: 0; }
+nav#toc li { margin: 0.4em 0; }

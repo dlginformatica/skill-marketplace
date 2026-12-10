@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "publication_id": "publication-id",
+  "revision_id": "revision-id",
+  "entries": [
+    {
+      "unit_id": "chapter-001-p001",
+      "before_sha256": null,
+      "after_sha256": null,
+      "gap_ids": [],
+      "new_source_ids": [],
+      "research_negative_log_ids": [],
+      "change_summary": null,
+      "review_status": "open"
+    }
+  ]
+}

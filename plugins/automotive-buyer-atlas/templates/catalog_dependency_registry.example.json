@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "catalog_path": "data/vehicle_catalog.json",
+  "dependencies": [
+    {"path": "media/media_manifest.json", "kind": "vehicle_index"},
+    {"path": "aftermarket/aftermarket_catalog.json", "kind": "vehicle_index"},
+    {"path": "editorial/pros_cons.json", "kind": "vehicle_index_and_records"},
+    {"path": "slides/vehicle_slide_content.json", "kind": "vehicle_index_and_records"},
+    {"path": "quality/simulator_coverage.json", "kind": "simulator_coverage"},
+    {"path": "photos/photo_manifest.json", "kind": "photo_manifest"}
+  ]
+}

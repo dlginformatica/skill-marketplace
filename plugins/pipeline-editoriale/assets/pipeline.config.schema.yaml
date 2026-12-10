@@ -1,0 +1,457 @@
+# pipeline.config.schema.yaml — fonte di verità della configurazione di progetto
+# JSON Schema (draft 2020-12) serializzato in YAML. Validato da scripts/validate_config.py
+# e dalla pagina assets/config-editor.html. Ogni sezione corrisponde a una stazione della pipeline.
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "pipeline-editoriale/config/1.0"
+title: Configurazione di progetto della pipeline editoriale
+type: object
+additionalProperties: false
+required: [schema_version, project, intake, contract, voices, channels, routing, review, gate_master, memory, lateral_source, calendar, parameters_loop, typography, traceability]
+properties:
+  schema_version:
+    type: string
+    const: "1.0"
+
+  project:
+    type: object
+    additionalProperties: false
+    required: [name, owner, language, timezone, classification, domain]
+    properties:
+      name: {type: string, minLength: 1}
+      owner: {type: string, minLength: 1, description: "Chi firma: l'unica persona che può approvare"}
+      description: {type: string}
+      language: {type: string, pattern: "^[a-z]{2}(-[A-Z]{2})?$", description: "Lingua principale dei contenuti (es. it, en-GB)"}
+      languages:
+        type: array
+        items: {type: string, pattern: "^[a-z]{2}(-[A-Z]{2})?$"}
+        description: "Tutte le lingue in cui il progetto consegna (es. [it, en]); i canali possono restringere con channels[].language; l'OCR le usa da typography.ocr.languages"
+      timezone: {type: string, minLength: 1}
+      classification:
+        type: string
+        enum: [PUBBLICO, USO INTERNO, RISERVATO, RISERVATISSIMO]
+      domain:
+        type: string
+        enum: [content, document, mixed]
+        description: "content = social/newsletter; document = pareri, relazioni, capitolati; mixed = entrambi"
+      project_folder: {type: string, description: "Cartella di progetto (Windows o POSIX) dove vivono config, coda, memoria"}
+      ledger:
+        type: array
+        description: "Assunzioni prese durante l'onboarding: sopravvivono all'editor HTML perché sono dati, non commenti"
+        items:
+          type: object
+          additionalProperties: false
+          required: [node, assumption, why, undo]
+          properties:
+            node: {type: string}
+            assumption: {type: string}
+            why: {type: string}
+            undo: {type: string}
+
+  intake:
+    type: object
+    additionalProperties: false
+    required: [types, freshness_days, sources]
+    properties:
+      types:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [id, label, treatment]
+          properties:
+            id: {type: string, pattern: "^[a-z0-9_]+$"}
+            label: {type: string}
+            treatment: {type: string, description: "Come la discovery e la generazione trattano questo tipo"}
+            requires_anonymization: {type: boolean, default: false}
+            time_bound: {type: boolean, default: false, description: "Vero se l'aggancio scade con intake.freshness_days.news (notizie, scadenze, novità normative): la coda segnala l'aggancio scaduto"}
+      freshness_days:
+        type: object
+        additionalProperties: false
+        required: [news, reactivation]
+        properties:
+          news: {type: integer, minimum: 1, description: "Finestra di attualità per notizie/eventi"}
+          reactivation: {type: integer, minimum: 1, description: "Finestra di attualità dello SVILUPPO che giustifica la riattivazione di un contenuto vecchio (l'età minima del contenuto è memory.republish_after_days)"}
+      sources:
+        type: array
+        items:
+          type: object
+          additionalProperties: false
+          required: [id, label]
+          properties:
+            id: {type: string, pattern: "^[a-z0-9_]+$"}
+            label: {type: string}
+            url: {type: string}
+            weight: {type: number, minimum: 0, maximum: 1, default: 0.5, description: "Peso iniziale; aggiornato dal loop parametri"}
+      why_now_required: {type: boolean, default: true}
+
+  contract:
+    type: object
+    additionalProperties: false
+    required: [required_fields, consequence_types, hook_principles]
+    properties:
+      required_fields:
+        type: array
+        minItems: 3
+        items: {type: string, pattern: "^[a-z0-9_]+$"}
+      consequence_types:
+        type: array
+        minItems: 1
+        items: {type: string}
+      hook_principles:
+        type: array
+        minItems: 1
+        items: {type: string}
+      contestability_test:
+        type: string
+        description: "Domanda che la tesi deve superare (es. 'chi potrebbe dissentire, e perché?')"
+
+  voices:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required: [id, label, register]
+      properties:
+        id: {type: string, pattern: "^[a-z0-9_]+$"}
+        label: {type: string}
+        language: {type: string}
+        register: {type: string, description: "Es. 'prima persona, diretto, senza gergo'"}
+        signature_traits: {type: array, items: {type: string}}
+        banned_phrases: {type: array, items: {type: string}}
+        sample_refs: {type: array, items: {type: string}, description: "Percorsi a testi campione approvati"}
+        default: {type: boolean, default: false}
+
+  channels:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required: [id, label, kind, depth]
+      properties:
+        id: {type: string, pattern: "^[a-z0-9_]+$"}
+        label: {type: string}
+        kind:
+          type: string
+          enum: [post, newsletter, note, quote, carousel, reel, chat, document]
+        depth: {type: integer, minimum: 1, maximum: 5, description: "1 = più breve/superficiale, 5 = più profondo"}
+        voice: {type: string, description: "id di una voce; default: la voce di default"}
+        language: {type: string, pattern: "^[a-z]{2}(-[A-Z]{2})?$", description: "Lingua del canale se diversa da project.language"}
+        classification: {type: string, enum: [PUBBLICO, USO INTERNO, RISERVATO, RISERVATISSIMO], description: "Classificazione dei rendering di questo canale se diversa da project.classification (es. pareri RISERVATO)"}
+        signature_sla_hours: {type: integer, minimum: 1, description: "SLA della firma per questo canale, se diverso da calendar.human_signature_sla_hours"}
+        performance_metric: {type: string, description: "Metrica di performance del canale se diversa da memory.performance.metric (es. esito del parere)"}
+        performance_thresholds:
+          type: object
+          additionalProperties: false
+          required: [high, medium]
+          properties: {high: {type: number}, medium: {type: number}}
+          description: "Soglie del canale per la sua metrica; senza, valgono memory.performance.thresholds (sensato solo se la metrica è la stessa)"
+        limits:
+          type: object
+          additionalProperties: false
+          properties:
+            words_min: {type: integer, minimum: 0}
+            words_max: {type: integer, minimum: 1}
+            chars_max: {type: integer, minimum: 1}
+            lines_max: {type: integer, minimum: 1}
+            emoji_max: {type: integer, minimum: 0}
+            slides_min: {type: integer, minimum: 1}
+            slides_max: {type: integer, minimum: 1}
+            seconds_min: {type: integer, minimum: 1}
+            seconds_max: {type: integer, minimum: 1}
+            caption_lines_max: {type: integer, minimum: 1}
+        structure: {type: string, description: "Sequenza attesa, es. 'hook → equivoco → tesi → sviluppo → chiusura'"}
+        rules: {type: array, items: {type: string}}
+        cta_position:
+          type: string
+          enum: [first_comment, body_end, body, none, link_is_cta]
+          default: body_end
+        link_allowed: {type: boolean, default: true}
+        render:
+          type: object
+          additionalProperties: false
+          properties:
+            format: {type: string, enum: [md, pdf, docx, txt, html], description: "Formato principale (retrocompatibile); preferire formats"}
+            formats: {type: array, minItems: 1, items: {type: string, enum: [md, pdf, docx, txt, html]}, uniqueItems: true, description: "Tutti i formati consegnati per questo canale dallo stesso .md canonico (es. [pdf, docx]); ognuno è verificato"}
+            template: {type: string}
+            canonical_md: {type: boolean, default: true, description: "Produce sempre anche il .md canonico"}
+
+  routing:
+    type: object
+    additionalProperties: false
+    required: [destinations, dosage]
+    properties:
+      destinations:
+        type: array
+        items:
+          type: object
+          additionalProperties: false
+          required: [id, label, when]
+          properties:
+            id: {type: string, pattern: "^[a-z0-9_]+$"}
+            label: {type: string}
+            url: {type: string}
+            when: {type: string, description: "Condizione editoriale in cui la CTA è pertinente"}
+            kind: {type: string, enum: [subscribe, tool, diagnostic, call, page, community, none], description: "Quota di dosaggio: subscribe/community/none → pure; tool/diagnostic/page → tool_cta; call → call_cta"}
+      dosage:
+        type: object
+        additionalProperties: false
+        required: [window_days, total, pure, tool_cta, call_cta]
+        properties:
+          window_days: {type: integer, minimum: 1}
+          total: {type: integer, minimum: 1}
+          pure: {type: integer, minimum: 0}
+          tool_cta: {type: integer, minimum: 0}
+          call_cta: {type: integer, minimum: 0}
+          applies_to_channels: {type: array, items: {type: string}}
+      no_cta_allowed: {type: boolean, default: true}
+      cta_justification_rule: {type: string}
+
+  review:
+    type: object
+    additionalProperties: false
+    required: [criteria, diagnoses, verdicts, thresholds, ai_signals]
+    properties:
+      criteria:
+        type: array
+        minItems: 3
+        items:
+          type: object
+          additionalProperties: false
+          required: [id, label, test, core]
+          properties:
+            id: {type: string, pattern: "^[a-z0-9_]+$"}
+            label: {type: string}
+            test: {type: string, description: "Domanda a risposta sì/no che il revisore pone"}
+            core: {type: boolean, description: "Se manca, verdetto minimo = rewrite_partial"}
+            deterministic_check: {type: string, enum: [check_symmetry, check_rendering, check_typography, check_anonymization, verify_pdf_ocr, verify_docx], description: "Script che copre la parte meccanica del criterio, se esiste"}
+      diagnoses:
+        type: array
+        items:
+          type: object
+          additionalProperties: false
+          required: [id, label, symptoms]
+          properties:
+            id: {type: string, pattern: "^[a-z0-9_]+$"}
+            label: {type: string}
+            symptoms: {type: array, items: {type: string}}
+      verdicts:
+        type: array
+        minItems: 2
+        items:
+          type: object
+          additionalProperties: false
+          required: [id, label, route_to]
+          properties:
+            id: {type: string, enum: [approve_ready, polish, rewrite_partial, rewrite_full]}
+            label: {type: string}
+            route_to:
+              type: string
+              enum: [human_gate, render, generate, contract, discovery]
+              description: "Stazione a cui torna il contenuto con questo verdetto"
+      thresholds:
+        type: object
+        additionalProperties: false
+        required: [missing_core_min_verdict, ai_signals_rewrite_at]
+        properties:
+          missing_core_min_verdict: {type: string, enum: [polish, rewrite_partial, rewrite_full]}
+          ai_signals_rewrite_at: {type: integer, minimum: 1, description: "N segnali AI da cui il verdetto è riscrittura, non lima"}
+          polish_max_ai_signals: {type: integer, minimum: 0, default: 1, description: "Segnali AI massimi compatibili con il verdetto 'lima'; fra questo e ai_signals_rewrite_at il verdetto è rewrite_partial"}
+      ai_signals:
+        type: object
+        additionalProperties: false
+        properties:
+          banned_phrases: {type: array, items: {type: string}}
+          symmetric_list_min_items: {type: integer, minimum: 2, default: 3, description: "Liste con ≥ N voci di lunghezza quasi uguale sono sospette"}
+          symmetric_list_tolerance: {type: number, minimum: 0, maximum: 1, default: 0.15}
+          max_sentence_length_variance_floor: {type: number, minimum: 0, default: 0.25, description: "Sotto questa varianza relativa il ritmo è piatto"}
+          headings_with_colon_max: {type: integer, minimum: 0, default: 2}
+
+  gate_master:
+    type: object
+    additionalProperties: false
+    required: [enabled, pantheon]
+    properties:
+      enabled: {type: boolean}
+      pantheon:
+        type: object
+        additionalProperties: false
+        required: [experts, max_round, pass_rule]
+        properties:
+          experts:
+            type: array
+            minItems: 1
+            items:
+              type: object
+              additionalProperties: false
+              required: [id, role, focus]
+              properties:
+                id: {type: string, pattern: "^[a-z0-9_]+$"}
+                role: {type: string}
+                focus: {type: string, description: "Che cosa questo esperto giudica e che cosa ignora"}
+                criteria: {type: array, items: {type: string}, description: "id dei criteri di review su cui può votare"}
+                veto: {type: boolean, default: false, description: "Se vero, un suo NO blocca da solo"}
+          max_round: {type: integer, minimum: 1, maximum: 10}
+          pass_rule: {type: string, enum: [all_criteria, majority, weighted]}
+          stop_on_no_progress: {type: boolean, default: true}
+
+  memory:
+    type: object
+    additionalProperties: false
+    required: [store, performance, republish_after_days, gap_analysis_every_days, pillars, frames]
+    properties:
+      store: {type: string, description: "Percorso del file/cartella di memoria (es. memory/content-memory.jsonl)"}
+      performance:
+        type: object
+        additionalProperties: false
+        required: [check_after_days, metric, thresholds]
+        properties:
+          check_after_days: {type: integer, minimum: 1}
+          metric: {type: string}
+          thresholds:
+            type: object
+            additionalProperties: false
+            required: [high, medium]
+            properties:
+              high: {type: number}
+              medium: {type: number}
+          feeds_discovery_weights: {type: boolean, default: true}
+      republish_after_days: {type: integer, minimum: 1, description: "Età minima di un contenuto approvato prima di riproporlo (con cornice e sviluppi verificati)"}
+      gap_analysis_every_days: {type: integer, minimum: 1}
+      gap_analysis_window_days: {type: integer, minimum: 7, default: 90, description: "Finestra su cui si misura la quota effettiva dei pillar"}
+      pillars:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [id, label]
+          properties:
+            id: {type: string, pattern: "^[a-z0-9_]+$"}
+            label: {type: string}
+            target_share: {type: number, minimum: 0, maximum: 1}
+      frames:
+        type: array
+        minItems: 1
+        items: {type: string}
+        description: "Cornici ammesse per riproporre un contenuto (es. 'ci avevo preso')"
+
+  lateral_source:
+    type: object
+    additionalProperties: false
+    required: [enabled, inputs, anonymization]
+    properties:
+      enabled: {type: boolean}
+      inputs: {type: array, items: {type: string}}
+      feeds_intake_type: {type: string, description: "id del tipo di ingresso in cui entrano gli insight"}
+      anonymization:
+        type: object
+        additionalProperties: false
+        required: [entities, pseudonym_patterns, verified_by_script]
+        properties:
+          entities:
+            type: array
+            items: {type: string, enum: [PERSON, ORG, EMAIL, PHONE, VAT, TAXCODE, IBAN, URL, ADDRESS, AMOUNT]}
+          pseudonym_patterns:
+            type: object
+            additionalProperties: {type: string}
+            description: "Es. ORG: 'Azienda {letter}', PERSON: 'Referente {letter}'"
+          denylist_file: {type: string, description: "File con nomi propri da non far mai passare"}
+          verified_by_script: {type: boolean, const: true}
+
+  calendar:
+    type: object
+    additionalProperties: false
+    required: [queue_file, human_signature_sla_hours, auto_publish]
+    properties:
+      queue_file: {type: string}
+      human_signature_sla_hours: {type: integer, minimum: 1}
+      slots:
+        type: array
+        items:
+          type: object
+          additionalProperties: false
+          required: [channel, time]
+          properties:
+            channel: {type: string}
+            weekday: {type: string, enum: [mon, tue, wed, thu, fri, sat, sun], description: "Slot settimanale (alternativo a day_of_month)"}
+            day_of_month: {type: integer, minimum: 1, maximum: 28, description: "Slot mensile, es. newsletter il giorno 5 (alternativo a weekday)"}
+            time: {type: string, pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]$"}
+      auto_publish: {type: boolean, const: false, description: "Non modificabile: la pipeline non pubblica"}
+
+  parameters_loop:
+    type: object
+    additionalProperties: false
+    required: [every_n_contents, experts, proposals_require_approval, tunable]
+    properties:
+      every_n_contents: {type: integer, minimum: 1}
+      experts:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [id, role, focus]
+          properties:
+            id: {type: string, pattern: "^[a-z0-9_]+$"}
+            role: {type: string}
+            focus: {type: string}
+      proposals_require_approval: {type: boolean, const: true}
+      tunable:
+        type: array
+        items: {type: string}
+        description: "Percorsi del config che il loop può proporre di modificare (notazione a punti)"
+      max_change_per_round: {type: number, minimum: 0, maximum: 1, default: 0.2, description: "Variazione relativa massima proposta per parametro numerico"}
+      min_sample: {type: integer, minimum: 1, default: 5, description: "Casi minimi a supporto perché un'osservazione diventi proposta"}
+
+  typography:
+    type: object
+    additionalProperties: false
+    required: [enabled, targets, rules, ocr, max_round]
+    properties:
+      enabled: {type: boolean}
+      targets: {type: array, items: {type: string, enum: [md, pdf, docx]}}
+      rules:
+        type: object
+        additionalProperties: false
+        properties:
+          smart_quotes: {type: boolean, default: true}
+          quote_style: {type: string, enum: [guillemets, curly, straight], default: guillemets}
+          dash_style: {type: string, enum: [en, em], default: en}
+          no_double_spaces: {type: boolean, default: true}
+          no_trailing_spaces: {type: boolean, default: true}
+          space_before_punctuation_forbidden: {type: boolean, default: true}
+          max_consecutive_blank_lines: {type: integer, minimum: 1, default: 2}
+          orphan_heading_forbidden: {type: boolean, default: true}
+          ellipsis_char: {type: boolean, default: true}
+          apostrophe_typographic: {type: boolean, default: true}
+          require_final_punctuation: {type: boolean, default: true}
+      ocr:
+        type: object
+        additionalProperties: false
+        required: [enabled, engine, languages, dpi, min_similarity]
+        properties:
+          enabled: {type: boolean}
+          engine: {type: string, enum: [tesseract]}
+          languages:
+            type: array
+            minItems: 1
+            items: {type: string, pattern: "^[a-z]{3}(_[a-z]+)?$"}
+            description: "Codici tesseract usati INSIEME (es. [ita, eng] → -l ita+eng): per consegne bilingui vanno indicate entrambe; lingua mancante = verifica fallita, nessun ripiego"
+          dpi: {type: integer, minimum: 72, maximum: 600}
+          min_similarity: {type: number, minimum: 0, maximum: 1}
+          compare_with_pdftotext_first: {type: boolean, default: true}
+      max_round: {type: integer, minimum: 1, maximum: 10}
+
+  traceability:
+    type: object
+    additionalProperties: false
+    required: [versioning, hash, ledger, header_required]
+    properties:
+      versioning: {type: boolean}
+      hash: {type: string, enum: [sha256]}
+      ledger: {type: boolean}
+      header_required: {type: boolean, description: "Header titolo/versione/data/autori/hash/classificazione su ogni rendering documentale"}
+      manifest_file: {type: string, default: MANIFEST.md}

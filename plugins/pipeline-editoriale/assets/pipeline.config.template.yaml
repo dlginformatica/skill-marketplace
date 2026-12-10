@@ -1,0 +1,305 @@
+# pipeline.config.template.yaml — modello commentato di configurazione di progetto
+# Copia questo file nella cartella di progetto come pipeline.config.yaml e adattalo.
+# Il profilo compilato qui sotto è un ESEMPIO, ricavato dalla tavola pubblica
+# "La pipeline di scrittura" (StrategyProject, settembre 2026). Non è un default:
+# l'onboarding (references/11_onboarding_config.md) sostituisce ogni valore.
+# Validazione: python scripts/validate_config.py pipeline.config.yaml
+schema_version: "1.0"
+
+project:
+  name: StrategyProject Journal            # nome del progetto/cliente
+  owner: Andrea Macrì                      # l'unica firma che autorizza la pubblicazione
+  description: Consulenza strategica e OKR coaching per le PMI italiane
+  language: it
+  languages: [it]                          # tutte le lingue di consegna (es. [it, en] per pareri bilingui)
+  timezone: Europe/Rome
+  classification: USO INTERNO
+  domain: content                          # content | document | mixed
+  project_folder: "C:/Progetti/strategyproject-journal"
+  ledger:                                  # assunzioni dell'onboarding (nodo → assunzione → perché → come annullarla)
+    - {node: soglie di performance, assumption: "medium 0.03, high 0.06", why: "mediana e terzo quartile stimati, nessuno storico fornito", undo: "sostituire con i valori misurati dopo 10 contenuti"}
+
+intake:
+  why_now_required: true
+  freshness_days:
+    news: 14                               # 7–14 nella tavola: scegliere un valore
+    reactivation: 30
+  types:
+    - id: news
+      label: Notizia o evento esterno
+      treatment: "La notizia si analizza come mossa strategica: chi guadagna, chi perde, conseguenza pratica per una PMI"
+    - id: call_insight
+      label: Insight da call o meeting (note grezze)
+      treatment: "Estrarre un solo insight, quello con la conseguenza più tangibile; il resto va in memoria"
+      requires_anonymization: true
+    - id: published_newsletter
+      label: Newsletter già pubblicata
+      treatment: "Non si ricicla: si sceglie un passaggio e lo si porta su un canale con profondità diversa"
+    - id: guest_template
+      label: Template compilato da un'azienda ospite
+      treatment: "Nel formato ospite i nomi sono reali e le citazioni intoccabili; la lezione finale la scrive l'autore"
+    - id: raw_thesis
+      label: Tesi grezza («voglio parlare di X»)
+      treatment: "La discovery cerca il perché ora; senza aggancio la tesi resta in coda"
+    - id: client_case
+      label: Caso cliente
+      treatment: "Sempre anonimizzato prima di entrare; il controllo è dello script, non dell'autore"
+      requires_anonymization: true
+    - id: memory_suggestion
+      label: Suggerimento dalla memoria editoriale
+      treatment: "Riproposta solo con una cornice ammessa e uno sviluppo verificato"
+  sources:
+    - {id: x, label: X, weight: 0.6}
+    - {id: reddit, label: "Reddit (r/italy, r/PMI, r/consulting)", weight: 0.4}
+    - {id: sole24ore, label: Il Sole 24 Ore, url: https://www.ilsole24ore.com, weight: 0.7}
+    - {id: wired, label: Wired, weight: 0.3}
+    - {id: hbr, label: Harvard Business Review, url: https://hbr.org, weight: 0.6}
+    - {id: linkedin_pulse, label: LinkedIn Pulse, weight: 0.3}
+
+contract:
+  required_fields: [trigger, thesis, contrast, friction, consequence, hook_type, format_channel, closing]
+  consequence_types: [costo, rischio, spreco, leva, vantaggio, dna_strategico]
+  hook_principles: [dolore, curiosità interrotta, dissonanza, identità]
+  contestability_test: "Chi, con competenza e buona fede, potrebbe dissentire da questa tesi? Se nessuno, è un'ovvietà."
+
+voices:
+  - id: andrea
+    label: Andrea Macrì — voce personale
+    language: it
+    register: "prima persona, diretto, concreto; parla a chi decide in una PMI"
+    signature_traits: ["esempi con cifre reali", "una frase secca a chiudere", "nessun gergo da consulenza"]
+    banned_phrases: ["in un mondo in continua evoluzione", "è fondamentale", "non è un segreto che", "in conclusione", "a tutto tondo", "game changer", "let's dive in", "in questo articolo"]
+    sample_refs: ["voice/samples/andrea-01.md"]
+    default: true
+  - id: istituzionale
+    label: StrategyProject — voce aziendale
+    language: it
+    register: "terza persona, istituzionale, meno irriverente, focus sul problema del cliente"
+    signature_traits: ["CTA esplicita", "nessuna ironia"]
+    banned_phrases: ["leader di mercato", "soluzioni innovative", "a 360 gradi"]
+
+channels:
+  - id: linkedin_personal
+    label: LinkedIn personale
+    kind: post
+    depth: 3
+    voice: andrea
+    limits: {words_min: 150, words_max: 400, emoji_max: 4}
+    structure: "hook → equivoco → tesi → sviluppo → chiusura"
+    cta_position: first_comment
+    rules: ["mai il link nel corpo", "nessuna lista con voci simmetriche"]
+  - id: linkedin_company
+    label: LinkedIn aziendale
+    kind: post
+    depth: 3
+    voice: istituzionale
+    limits: {words_min: 150, words_max: 400, emoji_max: 2}
+    structure: "hook → problema del cliente → tesi → CTA esplicita"
+    cta_position: first_comment
+  - id: newsletter_solo
+    label: Newsletter — formato solo
+    kind: newsletter
+    depth: 5
+    voice: andrea
+    limits: {words_min: 800, words_max: 1600}
+    structure: "analisi o caso strategico; una sola CTA in fondo"
+    cta_position: body_end
+    render: {format: md, formats: [md], canonical_md: true}   # per un parere: formats: [pdf, docx] dallo stesso .md
+  - id: newsletter_guest
+    label: Newsletter — con ospite
+    kind: newsletter
+    depth: 5
+    voice: andrea
+    limits: {words_min: 800, words_max: 1800}
+    structure: "azienda ospite da template → citazioni fedeli → lezione finale dell'autore"
+    cta_position: body_end
+    rules: ["nomi reali autorizzati dall'ospite", "citazioni intoccabili"]
+    render: {format: md, canonical_md: true}
+  - id: substack_note
+    label: Substack Note
+    kind: note
+    depth: 2
+    limits: {chars_max: 300}
+    structure: "teaser della tesi in una riga → perché leggere → link"
+    cta_position: link_is_cta
+  - id: ig_quote
+    label: Instagram — quote card
+    kind: quote
+    depth: 1
+    limits: {lines_max: 2, caption_lines_max: 5}
+    structure: "una frase che regge senza contesto; caption 3–5 righe + hashtag"
+    cta_position: none
+  - id: ig_carousel
+    label: Instagram — carosello
+    kind: carousel
+    depth: 2
+    limits: {slides_min: 5, slides_max: 8}
+    structure: "slide 1 ferma lo scroll → un concetto per slide → slide finale CTA e link in bio"
+    cta_position: body_end
+  - id: ig_reel
+    label: Instagram — reel
+    kind: reel
+    depth: 2
+    limits: {seconds_min: 45, seconds_max: 60}
+    structure: "hook 5s → problema 10s → tesi 15s → esempio 15s → chiusura 10s; parlato, non letto"
+    cta_position: none
+  - id: wa_main
+    label: WhatsApp — canale main
+    kind: chat
+    depth: 1
+    limits: {lines_max: 8}
+    structure: "riassunto in 3–5 righe con il link; mai il post LinkedIn incollato"
+    cta_position: link_is_cta
+  - id: wa_open
+    label: WhatsApp — canale aperto
+    kind: chat
+    depth: 1
+    limits: {lines_max: 3}
+    structure: "il tema diventa una domanda diretta; nessun link, nessuna CTA"
+    cta_position: none
+    link_allowed: false
+
+routing:
+  no_cta_allowed: true
+  cta_justification_rule: "Se devi spiegare perché la CTA è rilevante, non lo è: contenuto puro."
+  destinations:
+    # url: da compilare con la pagina specifica (mai la home); finché manca, i rendering usano un link segnaposto e il gate lo segnala
+    - {id: newsletter_signup, label: Iscrizione newsletter, kind: subscribe, when: "sempre ammessa; entrambi i link (Substack e LinkedIn Newsletter): chi legge su LinkedIn resta su LinkedIn"}
+    - {id: debt_calculator, label: Calcolatore Debito Strategico, kind: tool, when: "il pezzo ha appena fatto realizzare al lettore che sta pagando un costo invisibile"}
+    - {id: dna_test, label: Test del DNA Strategico, kind: diagnostic, when: "il tema è identità, posizionamento, chiarezza sulla direzione"}
+    - {id: call_30, label: Call 30 minuti, kind: call, when: "problema articolato che richiede conversazione"}
+    - {id: site_page, label: Pagina specifica del sito, kind: page, when: "metodo e posizionamento: mai la home"}
+    - {id: community, label: Community, kind: community, when: "relazione, non conversione"}
+  dosage:
+    window_days: 7
+    total: 5
+    pure: 3
+    tool_cta: 1
+    call_cta: 1
+    applies_to_channels: [linkedin_personal]
+
+review:
+  criteria:
+    - {id: hook, label: Hook, test: "Ferma lo scroll ed è specifico di questo pezzo (non funzionerebbe su un altro)?", core: true}
+    - {id: thesis, label: Tesi, test: "Qualcuno competente potrebbe contestarla?", core: true}
+    - {id: contrast, label: Contrasto, test: "C'è un prima/dopo o un equivoco smontato, visibile?", core: true}
+    - {id: friction, label: Frizione emotiva, test: "Il lettore-tipo si sente capito in un punto preciso?", core: true}
+    - {id: consequence, label: Conseguenza, test: "È nominata una conseguenza tangibile (costo, rischio, leva, vantaggio)?", core: true}
+    - {id: voice, label: Voce, test: "C'è almeno una frase che solo questa voce scriverebbe?", core: true}
+    - {id: no_ai_signals, label: Zero segnali AI, test: "Nessuna formula standard, nessuna lista simmetrica, ritmo non piatto?", core: false, deterministic_check: check_symmetry}
+    - {id: closing, label: Chiusura, test: "Chiude in un colpo, senza riassunto?", core: false}
+    - {id: cta, label: CTA, test: "Se c'è, è proseguimento naturale e non appendice; se non c'è, era la scelta giusta?", core: false, deterministic_check: check_rendering}
+  diagnoses:
+    - {id: ai_signals, label: Segnali AI, symptoms: ["formule standard", "liste perfette", "tono da assistente", "titoli con i due punti a raffica"]}
+    - {id: voice_drift, label: Drift di voce, symptoms: ["neutro", "educato", "corporate", "posizione assente"]}
+    - {id: strategic_weakness, label: Debolezza strategica, symptoms: ["tesi mancante", "nessun contrasto", "nessuna conseguenza"]}
+    - {id: rhythm, label: Ritmo e chiarezza, symptoms: ["testo piatto", "chiusura debole", "CTA incoerente"]}
+  verdicts:
+    - {id: approve_ready, label: Pronta per approvazione, route_to: human_gate}
+    - {id: polish, label: Lima, route_to: render}
+    - {id: rewrite_partial, label: Riscrivi parzialmente, route_to: generate}
+    - {id: rewrite_full, label: Riscrivi da capo, route_to: contract}
+  thresholds:
+    missing_core_min_verdict: rewrite_partial
+    ai_signals_rewrite_at: 3
+    polish_max_ai_signals: 1
+  ai_signals:
+    banned_phrases: ["in un mondo in continua evoluzione", "è fondamentale", "non è un segreto che", "in conclusione", "in questo articolo", "scopriamo insieme", "sfide e opportunità", "in definitiva", "vale la pena notare"]
+    symmetric_list_min_items: 3
+    symmetric_list_tolerance: 0.15
+    max_sentence_length_variance_floor: 0.25
+    headings_with_colon_max: 2
+
+gate_master:
+  enabled: true                            # revisione del master PRIMA del fan-out
+  pantheon:
+    max_round: 3
+    pass_rule: all_criteria
+    stop_on_no_progress: true
+    experts:
+      - {id: strategist, role: Stratega, focus: "tesi, contrasto, conseguenza; ignora lo stile", criteria: [thesis, contrast, consequence], veto: true}
+      - {id: voice_editor, role: Editor di voce, focus: "voce, ritmo, hook, chiusura; ignora il merito strategico", criteria: [hook, voice, closing, no_ai_signals]}
+      - {id: reader, role: "Lettore-tipo (titolare di PMI, 50 dipendenti)", focus: "frizione: mi sento capito? Ignora la teoria", criteria: [friction]}
+      - {id: compliance, role: Compliance e riservatezza, focus: "dati personali, nomi, cifre non verificate; ignora lo stile", criteria: [], veto: true}
+
+memory:
+  store: memory/content-memory.jsonl
+  performance:
+    check_after_days: 7
+    metric: "engagement_rate"              # definire la metrica del canale principale
+    thresholds: {high: 0.06, medium: 0.03} # soglie dichiarate, non 'alta/media/bassa' a occhio
+    feeds_discovery_weights: true
+  republish_after_days: 60
+  gap_analysis_every_days: 14
+  gap_analysis_window_days: 90
+  pillars:
+    - {id: strategic_debt, label: Debito strategico, target_share: 0.2}
+    - {id: strategy_vs_execution, label: Strategia vs esecuzione, target_share: 0.15}
+    - {id: operating_systems, label: Sistemi operativi, target_share: 0.15}
+    - {id: okr_measurement, label: OKR e misurazione, target_share: 0.15}
+    - {id: micromanagement, label: Micro-management, target_share: 0.1}
+    - {id: ai_strategy, label: AI e strategia, target_share: 0.15}
+    - {id: sme_daily, label: PMI quotidiana, target_share: 0.1}
+  frames: ["ci avevo preso", "ci avevo quasi preso", "è andata diversamente"]
+
+lateral_source:
+  enabled: true
+  inputs: ["transcripts/", "boards/", "kb-okr/"]
+  feeds_intake_type: call_insight
+  anonymization:
+    entities: [PERSON, ORG, EMAIL, PHONE, VAT, TAXCODE, IBAN, URL, AMOUNT]
+    pseudonym_patterns: {ORG: "Azienda {letter}", PERSON: "Referente {letter}"}
+    denylist_file: lateral/denylist.txt
+    verified_by_script: true
+
+calendar:
+  queue_file: calendar/queue.jsonl
+  human_signature_sla_hours: 48
+  auto_publish: false
+  slots:
+    - {channel: linkedin_personal, weekday: mon, time: "08:30"}
+    - {channel: linkedin_personal, weekday: wed, time: "08:30"}
+    - {channel: linkedin_personal, weekday: fri, time: "08:30"}
+    - {channel: newsletter_solo, weekday: thu, time: "07:00"}
+
+parameters_loop:
+  every_n_contents: 10
+  proposals_require_approval: true
+  max_change_per_round: 0.2
+  min_sample: 5
+  tunable: ["intake.freshness_days.news", "intake.sources[].weight", "routing.dosage", "channels[].limits", "memory.pillars[].target_share", "review.ai_signals.banned_phrases"]
+  experts:
+    - {id: analyst, role: Analista di performance, focus: "correla verdetti, pillar e metriche; propone pesi e dosaggio"}
+    - {id: editor_in_chief, role: Caporedattore, focus: "coerenza della linea editoriale; frena le oscillazioni"}
+    - {id: skeptic, role: Scettico statistico, focus: "campione piccolo, stagionalità, cause alternative"}
+
+typography:
+  enabled: true
+  targets: [md, pdf, docx]
+  max_round: 3
+  rules:
+    smart_quotes: true
+    quote_style: guillemets
+    dash_style: en
+    no_double_spaces: true
+    no_trailing_spaces: true
+    space_before_punctuation_forbidden: true
+    max_consecutive_blank_lines: 2
+    orphan_heading_forbidden: true
+    ellipsis_char: true
+    apostrophe_typographic: true
+    require_final_punctuation: true
+  ocr:
+    enabled: true
+    engine: tesseract
+    languages: [ita, eng]                  # consegne bilingui: entrambe, usate insieme
+    dpi: 200
+    min_similarity: 0.97
+    compare_with_pdftotext_first: true
+
+traceability:
+  versioning: true
+  hash: sha256
+  ledger: true
+  header_required: true
+  manifest_file: MANIFEST.md

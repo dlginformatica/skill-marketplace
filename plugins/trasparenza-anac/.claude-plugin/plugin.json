@@ -1,0 +1,9 @@
+{
+  "name": "trasparenza-anac",
+  "version": "10.8.0",
+  "description": "Vigilanza ANAC sugli obblighi di trasparenza delle amministrazioni (D.Lgs. 33/2013)",
+  "author": {
+    "name": "Gaetano Giarrusso"
+  },
+  "repository": "https://github.com/dlginformatica/skill-trasparenza-anac"
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "publication_id": "publication-id",
+  "design_movement": "Editoriale tecnico contemporaneo",
+  "audience": "Buyer automotive informato",
+  "brand_essence": "Rigore probatorio con energia visiva",
+  "personality": ["autorevole", "lucida", "incisiva"],
+  "typography": {"display":"Font Display","body":"Font Corpo","mono":"Font Dati","hierarchy_rule":"Scala coerente e distinguibile"},
+  "palette": [{"name":"avorio","hex":"#F3EFE3","role":"fondo"},{"name":"nero","hex":"#141414","role":"testo"},{"name":"rosso","hex":"#E43D30","role":"accento"}],
+  "cover_concept": "Promessa buyer, vettura e dato chiave in una composizione riconoscibile",
+  "layout_paradigm": "Griglia editoriale asimmetrica con margini generosi e pagine dati dense",
+  "graphic_language": ["coordinate editoriali", "barre dati", "numerazione di sezione"],
+  "image_direction": "Fotografie specifiche, crop intenzionale, nessuna immagine decorativa duplicata",
+  "table_chart_rules": "Unità, fonti, gerarchia e continuità di riga sempre leggibili",
+  "running_matter": {"single_volume_header":"nome pubblicazione","separate_volume_header":"nome · tipo · volume","footer":"revisione · pagina corrente/totale","required_on_every_page":true},
+  "accessibility_target": "WCAG AA per interfacce; corpo e contrasto editoriali verificati",
+  "signature_color": "#E43D30"
+}

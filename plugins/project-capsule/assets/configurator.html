@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>project-capsule — Configuratore</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --fg: #1a1a1a; --muted: #6b6b6b; --card: #ffffff;
+    --border: #e0ddd6; --accent: #b4541e; --accent-soft: #f4e3d7;
+    --ok: #1e7a3c; --bad: #b3261e; --code-bg: #efede8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161513; --fg: #e8e6e1; --muted: #9a978f; --card: #201f1c;
+      --border: #36342f; --accent: #e08b54; --accent-soft: #3a2c22;
+      --ok: #5dbb7f; --bad: #e5746c; --code-bg: #2a2925;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 15px/1.55 -apple-system, "Segoe UI", system-ui, sans-serif; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 24px 20px 60px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin-bottom: 20px; }
+  .cols { display: grid; grid-template-columns: minmax(380px, 1fr) minmax(320px, 480px);
+          gap: 22px; align-items: start; }
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
+  fieldset { background: var(--card); border: 1px solid var(--border);
+             border-radius: 12px; padding: 14px 18px 16px; margin: 0 0 16px; }
+  legend { font-weight: 700; padding: 0 6px; }
+  label.fld { display: block; margin: 10px 0 2px; font-weight: 600; font-size: .9rem; }
+  .hint { color: var(--muted); font-size: .8rem; margin: 1px 0 4px; }
+  input[type=text], input[type=number], select, textarea {
+    width: 100%; background: var(--bg); color: var(--fg);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 7px 10px; font: inherit;
+  }
+  textarea { font-family: ui-monospace, Consolas, monospace; font-size: .85rem; }
+  table.embed { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  table.embed th, table.embed td { padding: 6px 8px; border-bottom: 1px solid var(--border);
+                                   text-align: left; }
+  table.embed th { font-size: .75rem; text-transform: uppercase; color: var(--muted); }
+  table.embed input[type=number] { width: 90px; }
+  .role { font-size: .78rem; font-weight: 600; padding: 1px 8px; border-radius: 999px;
+          border: 1px solid var(--border); }
+  .switch { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+  .btns { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+  button {
+    appearance: none; border: 1px solid var(--border); background: var(--card);
+    color: var(--fg); font: inherit; font-weight: 600; border-radius: 8px;
+    padding: 8px 16px; cursor: pointer;
+  }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  pre#preview {
+    background: var(--code-bg); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px; overflow: auto; max-height: 70vh; margin: 0;
+    font: .8rem/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  #status { min-height: 1.4em; font-weight: 600; margin-bottom: 8px; }
+  #status.ok { color: var(--ok); }
+  #status.bad { color: var(--bad); }
+  .sticky { position: sticky; top: 16px; }
+  footer { margin-top: 30px; color: var(--muted); font-size: .82rem;
+           border-top: 1px solid var(--border); padding-top: 12px; }
+  .comp-row { display: grid; grid-template-columns: 110px 1fr auto; gap: 6px;
+              align-items: start; border: 1px solid var(--border);
+              border-radius: 8px; padding: 8px; margin: 8px 0; }
+  .comp-row .full { grid-column: 1 / -1; }
+  .comp-row button { padding: 4px 10px; }
+  code { font: .85em ui-monospace, Consolas, monospace; background: var(--code-bg);
+         border-radius: 5px; padding: 1px 5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Configuratore <code>capsule.config.json</code></h1>
+  <div class="sub">Costruisci la configurazione della skill <strong>project-capsule</strong> v2.16
+  con un form. L'anteprima a destra e' sempre aggiornata: copiala o scaricala, poi passala a
+  <code>capture.py --config capsule.config.json</code>. Tutto offline, nulla lascia questa pagina.</div>
+
+  <div class="cols">
+    <div>
+      <fieldset>
+        <legend>Profilo base</legend>
+        <label class="fld" for="profile">Profilo</label>
+        <div class="hint">Punto di partenza; ogni campo sotto lo puo' sovrascrivere.</div>
+        <select id="profile">
+          <option value="backup-completo">backup-completo — tutto incorporato (max 25 MB/file)</option>
+          <option value="trasporto-leggero">trasporto-leggero — governo+codice+documenti, niente dati/binari</option>
+          <option value="solo-governo">solo-governo — soltanto CLAUDE.md, BRIEF.md, PLAN.md, …</option>
+          <option value="inventario">inventario — solo manifest e hash, nessun contenuto</option>
+        </select>
+
+        <label class="fld" for="project_name">Nome simbolico del progetto</label>
+        <div class="hint">Vuoto = nome della cartella radice.</div>
+        <input type="text" id="project_name" placeholder="es. progetto-alfa">
+
+        <label class="fld" for="classification">Classificazione</label>
+        <select id="classification">
+          <option>PUBBLICO</option>
+          <option selected>USO INTERNO</option>
+          <option>RISERVATO</option>
+          <option>RISERVATISSIMO</option>
+        </select>
+
+        <label class="fld" for="naming">Template di naming del bundle</label>
+        <div class="hint">Segnaposto: <code>{name}</code> <code>{timestamp}</code> <code>{profile}</code>.
+        Obbligatori {name} e {timestamp}.</div>
+        <input type="text" id="naming" value="PROJECT_CAPSULE_{name}_{timestamp}">
+      </fieldset>
+
+      <fieldset>
+        <legend>Selezione dei file</legend>
+        <label class="fld" for="include">Glob di inclusione (uno per riga)</label>
+        <div class="hint">Vuoto = tutto il progetto. I pattern combaciano col percorso relativo
+        POSIX o col solo nome file (es. <code>docs/*</code>, <code>*.md</code>).</div>
+        <textarea id="include" rows="3" placeholder="docs/*&#10;*.md"></textarea>
+
+        <label class="fld" for="exclude">Glob di esclusione (uno per riga)</label>
+        <textarea id="exclude" rows="3" placeholder="*.tmp&#10;scratch/*"></textarea>
+
+        <label class="fld" for="exclude_dirs">Cartelle escluse aggiuntive (per nome, una per riga)</label>
+        <div class="hint">In aggiunta a quelle standard (.git, node_modules, __pycache__, …).</div>
+        <textarea id="exclude_dirs" rows="2" placeholder="archivio-vecchio"></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend>Policy di incorporazione per ruolo</legend>
+        <div class="hint">Per ogni ruolo: se incorporare il contenuto nel payload e la soglia
+        massima per singolo file. I file oltre soglia restano inventariati (hash) ma non incorporati.</div>
+        <table class="embed">
+          <thead><tr><th>Ruolo</th><th>Incorpora</th><th>Soglia MB</th></tr></thead>
+          <tbody id="embed-body"></tbody>
+        </table>
+      </fieldset>
+
+      <fieldset>
+        <legend>Opzioni</legend>
+        <label class="switch"><input type="checkbox" id="viewer" checked>
+          Incorpora <code>CAPSULE_VIEWER.html</code> nel bundle</label>
+        <label class="switch"><input type="checkbox" id="probe_py" checked>
+          Inventaria le librerie Python installate</label>
+        <label class="switch"><input type="checkbox" id="probe_node" checked>
+          Inventaria i pacchetti npm globali</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Opzioni di ripristino predefinite</legend>
+        <label class="switch"><input type="checkbox" id="r_backup" checked>
+          Backup automatico dei file sovrascritti</label>
+        <label class="fld" for="r_backup_dir">Nome cartella di backup</label>
+        <input type="text" id="r_backup_dir" value=".capsule-backup">
+      </fieldset>
+
+      <fieldset>
+        <legend>Componenti da incorporare</legend>
+        <div class="hint">Skill usate dal progetto (cartella della skill o file .skill),
+        allegati di sessione, documenti esterni alla radice, strumenti/script locali.
+        Ogni voce: tipo, nome, percorso assoluto, nota facoltativa. Server MCP e plugin
+        non sono incorporabili: vanno censiti nel contesto di sessione
+        (required_components).</div>
+        <div id="comp-rows"></div>
+        <div class="btns"><button id="btn-add-comp" type="button">Aggiungi componente</button></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Importa una configurazione esistente</legend>
+        <div class="hint">Incolla qui un <code>capsule.config.json</code> e premi Importa:
+        il form si allinea ai suoi valori.</div>
+        <textarea id="import-box" rows="4" placeholder='{"schema":"project-capsule-config/2.0", …}'></textarea>
+        <div class="btns"><button id="btn-import">Importa nel form</button></div>
+      </fieldset>
+    </div>
+
+    <div class="sticky">
+      <div id="status"></div>
+      <div class="btns">
+        <button class="primary" id="btn-copy">Copia JSON</button>
+        <button id="btn-download">Scarica capsule.config.json</button>
+      </div>
+      <pre id="preview"></pre>
+    </div>
+  </div>
+
+  <footer>
+    Configuratore autocontenuto della skill <strong>project-capsule</strong> v2.16 —
+    offline, nessuna dipendenza esterna. La validazione qui replica quella di
+    <code>capsule_config.py</code>; lo script resta l'arbitro finale.
+  </footer>
+</div>
+
+<script>
+"use strict";
+(function () {
+  const ROLES = ["governance", "code", "document", "data", "binary", "other"];
+  const COMP_TYPES = ["skill", "attachment", "document", "tool", "conversation"];
+  const SCHEMA = "project-capsule-config/2.1";
+  const CLASSES = ["PUBBLICO", "USO INTERNO", "RISERVATO", "RISERVATISSIMO"];
+
+  // Policy di embed dei profili predefiniti (replica di capsule_config.py).
+  const PROFILE_EMBED = {
+    "backup-completo": r => ({ embed: true, max_mb: 25 }),
+    "trasporto-leggero": r => (
+      r === "governance" ? { embed: true, max_mb: 25 } :
+      (r === "code" || r === "document") ? { embed: true, max_mb: 5 } :
+      { embed: false, max_mb: 5 }),
+    "solo-governo": r => r === "governance"
+      ? { embed: true, max_mb: 25 } : { embed: false, max_mb: 0 },
+    "inventario": () => ({ embed: false, max_mb: 0 }),
+  };
+
+  const $ = id => document.getElementById(id);
+  const lines = id => $(id).value.split("\n").map(s => s.trim()).filter(Boolean);
+
+  // ---- tabella embed ---------------------------------------------------------
+  const embedBody = $("embed-body");
+  embedBody.innerHTML = ROLES.map(r =>
+    "<tr><td><span class='role'>" + r + "</span></td>" +
+    "<td><input type='checkbox' id='emb-" + r + "'></td>" +
+    "<td><input type='number' id='max-" + r + "' min='0' step='0.5'></td></tr>").join("");
+
+  function applyProfileEmbed(profile) {
+    ROLES.forEach(r => {
+      const pol = PROFILE_EMBED[profile](r);
+      $("emb-" + r).checked = pol.embed;
+      $("max-" + r).value = pol.max_mb;
+    });
+  }
+  applyProfileEmbed("backup-completo");
+  $("profile").addEventListener("change", () => {
+    applyProfileEmbed($("profile").value);
+    refresh();
+  });
+
+  // ---- righe dinamiche dei componenti ----------------------------------------
+  const compRows = $("comp-rows");
+  function addCompRow(data) {
+    data = data || {};
+    const row = document.createElement("div");
+    row.className = "comp-row";
+    row.innerHTML =
+      "<select class='c-type'>" +
+      COMP_TYPES.map(t => "<option" + (data.type === t ? " selected" : "") + ">" +
+                     t + "</option>").join("") + "</select>" +
+      "<input type='text' class='c-name' placeholder='nome (es. docx)' value=''>" +
+      "<button type='button' class='c-del'>Rimuovi</button>" +
+      "<input type='text' class='c-path full' placeholder='percorso assoluto " +
+      "(cartella della skill, file .skill, allegato, documento, script)' value=''>" +
+      "<input type='text' class='c-note full' placeholder='nota (facoltativa)' value=''>";
+    row.querySelector(".c-name").value = data.name || "";
+    row.querySelector(".c-path").value = data.path || "";
+    row.querySelector(".c-note").value = data.note || "";
+    row.querySelector(".c-del").addEventListener("click", () => { row.remove(); refresh(); });
+    row.querySelectorAll("input, select").forEach(el => el.addEventListener("input", refresh));
+    compRows.appendChild(row);
+  }
+  $("btn-add-comp").addEventListener("click", () => { addCompRow(); refresh(); });
+  function readComponents() {
+    return Array.from(compRows.querySelectorAll(".comp-row")).map(r => {
+      const note = r.querySelector(".c-note").value.trim();
+      const o = {
+        type: r.querySelector(".c-type").value,
+        name: r.querySelector(".c-name").value.trim(),
+        path: r.querySelector(".c-path").value.trim(),
+      };
+      if (note) o.note = note;
+      return o;
+    });
+  }
+
+  // ---- costruzione config -----------------------------------------------------
+  function buildConfig() {
+    const cfg = {
+      schema: SCHEMA,
+      profile: $("profile").value,
+      project_name: $("project_name").value.trim() || null,
+      classification: $("classification").value,
+      naming_template: $("naming").value.trim(),
+      include: lines("include"),
+      exclude: lines("exclude"),
+      exclude_dirs: lines("exclude_dirs"),
+      components: readComponents(),
+      embed: {},
+      viewer: $("viewer").checked,
+      probe: { python_libs: $("probe_py").checked, node_globals: $("probe_node").checked },
+      restore: { backup: $("r_backup").checked,
+                 backup_dir: $("r_backup_dir").value.trim() || ".capsule-backup" },
+    };
+    ROLES.forEach(r => {
+      cfg.embed[r] = { embed: $("emb-" + r).checked,
+                       max_mb: parseFloat($("max-" + r).value) };
+    });
+    return cfg;
+  }
+
+  // ---- validazione (replica di capsule_config.validate_config) ----------------
+  function validate(cfg) {
+    const errs = [];
+    if (!CLASSES.includes(cfg.classification))
+      errs.push("classification: valore non ammesso");
+    const t = cfg.naming_template;
+    if (!t || !t.includes("{name}") || !t.includes("{timestamp}"))
+      errs.push("naming_template: deve contenere {name} e {timestamp}");
+    else {
+      const residue = t.replace(/\{name\}|\{timestamp\}|\{profile\}/g, "");
+      if (residue.includes("{") || residue.includes("}"))
+        errs.push("naming_template: segnaposto non riconosciuto");
+    }
+    ROLES.forEach(r => {
+      const mx = cfg.embed[r].max_mb;
+      if (!(typeof mx === "number") || isNaN(mx) || mx < 0)
+        errs.push("embed." + r + ".max_mb: numero >= 0 richiesto");
+    });
+    const bd = cfg.restore.backup_dir;
+    if (!bd || bd.includes("/") || bd.includes("\\") || bd.includes(".."))
+      errs.push("restore.backup_dir: nome di cartella semplice richiesto");
+    cfg.components.forEach((c, i) => {
+      if (!COMP_TYPES.includes(c.type))
+        errs.push("components[" + i + "].type non ammesso");
+      if (!c.name || !/^[A-Za-z0-9\-_. ]+$/.test(c.name))
+        errs.push("components[" + i + "].name mancante o con caratteri non ammessi");
+      if (!c.path)
+        errs.push("components[" + i + "].path obbligatorio");
+    });
+    return errs;
+  }
+
+  // ---- anteprima ----------------------------------------------------------------
+  let lastJSON = "";
+  function refresh() {
+    const cfg = buildConfig();
+    const errs = validate(cfg);
+    lastJSON = JSON.stringify(cfg, null, 2);
+    $("preview").textContent = lastJSON;
+    const st = $("status");
+    if (errs.length) {
+      st.className = "bad";
+      st.textContent = "Config non valida: " + errs.join(" · ");
+    } else {
+      st.className = "ok";
+      st.textContent = "Config valida (schema " + SCHEMA + ")";
+    }
+  }
+  document.querySelectorAll("input, select, textarea").forEach(el => {
+    if (el.id === "import-box") return;
+    el.addEventListener("input", refresh);
+  });
+  refresh();
+
+  // ---- copia / scarica ------------------------------------------------------------
+  $("btn-copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(lastJSON + "\n");
+      $("btn-copy").textContent = "Copiato";
+    } catch (e) {
+      // Fallback per file:// senza permesso clipboard: selezione manuale.
+      const r = document.createRange();
+      r.selectNodeContents($("preview"));
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      $("btn-copy").textContent = "Seleziona e copia (Ctrl+C)";
+    }
+    setTimeout(() => { $("btn-copy").textContent = "Copia JSON"; }, 2200);
+  });
+
+  $("btn-download").addEventListener("click", () => {
+    const blob = new Blob([lastJSON + "\n"], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "capsule.config.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  // ---- import ----------------------------------------------------------------------
+  $("btn-import").addEventListener("click", () => {
+    let data;
+    try {
+      data = JSON.parse($("import-box").value);
+    } catch (e) {
+      $("status").className = "bad";
+      $("status").textContent = "Import fallito: JSON non valido (" + e.message + ")";
+      return;
+    }
+    if (data.profile && PROFILE_EMBED[data.profile]) {
+      $("profile").value = data.profile;
+      applyProfileEmbed(data.profile);
+    }
+    if ("project_name" in data) $("project_name").value = data.project_name || "";
+    if (data.classification && CLASSES.includes(data.classification))
+      $("classification").value = data.classification;
+    if (data.naming_template) $("naming").value = data.naming_template;
+    ["include", "exclude", "exclude_dirs"].forEach(k => {
+      if (Array.isArray(data[k])) $(k).value = data[k].join("\n");
+    });
+    if (data.embed) ROLES.forEach(r => {
+      const pol = data.embed[r];
+      if (pol && typeof pol === "object") {
+        if (typeof pol.embed === "boolean") $("emb-" + r).checked = pol.embed;
+        if (typeof pol.max_mb === "number") $("max-" + r).value = pol.max_mb;
+      }
+    });
+    if (typeof data.viewer === "boolean") $("viewer").checked = data.viewer;
+    if (data.probe) {
+      if (typeof data.probe.python_libs === "boolean") $("probe_py").checked = data.probe.python_libs;
+      if (typeof data.probe.node_globals === "boolean") $("probe_node").checked = data.probe.node_globals;
+    }
+    if (data.restore) {
+      if (typeof data.restore.backup === "boolean") $("r_backup").checked = data.restore.backup;
+      if (typeof data.restore.backup_dir === "string") $("r_backup_dir").value = data.restore.backup_dir;
+    }
+    if (Array.isArray(data.components)) {
+      compRows.innerHTML = "";
+      data.components.forEach(c => addCompRow(c || {}));
+    }
+    refresh();
+  });
+})();
+</script>
+</body>
+</html>

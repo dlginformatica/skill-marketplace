@@ -1,0 +1,8 @@
+# Dipendenze Python della skill autopubblicazione-kdp (Python 3.10 o successivo)
+typst>=0.13          # composizione di interni e copertine (include il compilatore Typst)
+pymupdf>=1.24        # verifiche PDF, anteprime, appiattimento delle copertine
+pillow>=10.0         # immagini
+pyyaml>=6.0          # configurazione
+pypandoc_binary>=1.13  # Pandoc incluso: conversione dei manoscritti e generazione EPUB
+epubcheck>=5.1       # validazione EPUB (richiede Java installato)
+rapidfuzz>=3.0       # metriche OCR (facoltativo: in assenza si usa un metodo più lento)

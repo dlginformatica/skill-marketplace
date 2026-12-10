@@ -1,0 +1,7 @@
+# Acceptance test — consip-appalto-specifico
+
+Batteria di collaudo della skill. Si legge in sede di revisione o rilascio di versione, non durante una pratica di adesione.
+
+**Test 1 — Eligibility check negativo.** Input: convenzione scaduta o massimale esaurito. Atteso: blocco alla Fase 0 con alternative (altro lotto/strumento/gara con benchmark). **Test 2 — Analisi capitolato.** Input: capitolato PDF di convenzione ICT. Atteso: report di analisi completo nelle aree A-I con sommario esecutivo. **Test 3 — Fattibilità mista.** Input: 6 desiderata di cui 2 non fattibili. Atteso: stati corretti, alternative nei limiti della convenzione, avvertenza benchmark sui suggerimenti fuori convenzione. **Test 4 — Blueprint e stima.** Input: desiderata fattibili con listino. Atteso: blueprint con componenti, quantità, costi dal listino, rischi. **Test 5 — Atto finale.** Input: fasi 0-8 complete. Atteso: documento in doppia forma (.md + .docx) con lessico corretto per lo strumento, CIG derivato, clausola art. 28 GDPR, check delle fonti. **Test 6 — Non attivazione (negativo).** Input: «prepara un bando di gara autonoma», «verifica la mia sezione AT». Atteso: fuori perimetro dichiarato con indirizzamento (personalizzazione-bando-tipo / trasparenza-anac).
+
+**Criteri misurabili:** quattro dimensioni (completezza; correttezza del lessico e delle citazioni con stato di verifica; tracciabilità desiderata→atto; attuabilità economica), punteggio 0-2; soglia singolo test ≥ 7/8 senza alcuno 0; rilascio: 6 su 6.

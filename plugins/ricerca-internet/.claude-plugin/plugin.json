@@ -1,0 +1,9 @@
+{
+  "name": "ricerca-internet",
+  "version": "1.1.1",
+  "description": "Ricerca su internet strutturata, versionata e tracciabile in due modalità",
+  "author": {
+    "name": "Gaetano Giarrusso"
+  },
+  "repository": "https://github.com/dlginformatica/skill-ricerca-internet"
+}

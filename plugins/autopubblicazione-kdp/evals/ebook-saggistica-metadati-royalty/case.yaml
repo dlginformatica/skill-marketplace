@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: ebook-saggistica-metadati-royalty
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Una descrizione entro 4000 caratteri con i soli tag HTML ammessi da KDP e senza recensioni, URL o
+  superlativi promozionali; sette parole chiave senza termini vietati (altri autori, «gratis»,
+  «bestseller», nomi di programmi Amazon) e che non ripetono il titolo; tre categorie pertinenti; il
+  calcolo della royalty al 70% con IVA italiana al 22% perché l'ebook non ha ISBN, pari a circa 2,2 €,
+  con la segnalazione che con un ISBN proprio l'IVA scenderebbe al 4%.

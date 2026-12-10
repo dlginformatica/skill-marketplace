@@ -1,0 +1,242 @@
+{
+  "schema": "sorveglianza-upstream/1",
+  "aggiornato": "2026-08-06",
+  "manutentore": "Gaetano Giarrusso",
+  "nota": "Stato iniziale. Registra la conversione del plugin beccaria in sette bundle autonomi. I bundle installati derivano dalla 4.2.1; il controllo del 2026-08-06 ha gia' trovato la 4.3.0 a monte.",
+  "upstream": [
+    {
+      "id": "beccaria",
+      "stato_sorveglianza": "sorvegliato",
+      "titolo": "plugin beccaria (BeccarIA) — skill Claude per l'avvocato italiano",
+      "autore_upstream": "Michele Loi",
+      "repo_url": "https://github.com/MicheleLoi/legal-tech-cowork",
+      "branch": "main",
+      "licenza_dichiarata": "AGPL-3.0-only",
+      "licenza_campo_manifesto": "license",
+      "licenza_url": "https://www.gnu.org/licenses/agpl-3.0.txt",
+      "manifesto_url": "https://raw.githubusercontent.com/MicheleLoi/legal-tech-cowork/main/beccaria/.claude-plugin/plugin.json",
+      "manifesto_campo_versione": "version",
+      "marketplace_manifesto_url": "https://raw.githubusercontent.com/MicheleLoi/legal-tech-cowork/main/.claude-plugin/marketplace.json",
+      "albero_api_url": "https://api.github.com/repos/MicheleLoi/legal-tech-cowork/git/trees/main?recursive=1",
+      "prefisso_skill_upstream": "beccaria/skills/",
+      "url_skill_raw": "https://raw.githubusercontent.com/MicheleLoi/legal-tech-cowork/main/beccaria/skills/{skill}/SKILL.md",
+      "skill_attese": [
+        "verifica-fonti",
+        "catalogo",
+        "skill-installer",
+        "adattamento-italiano",
+        "ecosystem-scout",
+        "prova-schema",
+        "schemi-di-ragionamento"
+      ],
+      "versione_upstream_di_derivazione": "4.2.1",
+      "versione_derivata_installata": "4.2.1-dlg.1",
+      "data_conversione": "2026-08-06",
+      "ultimo_controllo": "2026-08-06",
+      "esito_ultimo_controllo": "AGGIORNAMENTO",
+      "nota_ultimo_controllo": "upstream 4.3.0 disponibile; struttura invariata (7 skill); patch P3 accertata ancora necessaria",
+      "file_sorgente": [
+        {
+          "path": "skills/verifica-fonti/SKILL.md",
+          "url_raw": "https://raw.githubusercontent.com/MicheleLoi/legal-tech-cowork/main/beccaria/skills/verifica-fonti/SKILL.md",
+          "byte_sorgente_conversione": 28474,
+          "sha256_sorgente_conversione": "c69b400c0b3910577679634b687047831d79a7c2964e1c8d07431954727f4f17",
+          "sha256_upstream_alla_derivazione": null
+        },
+        {
+          "path": "skills/schemi-di-ragionamento/SKILL.md",
+          "url_raw": "https://raw.githubusercontent.com/MicheleLoi/legal-tech-cowork/main/beccaria/skills/schemi-di-ragionamento/SKILL.md",
+          "byte_sorgente_conversione": 14451,
+          "sha256_sorgente_conversione": "8889c7c27b0b060e20b527387f7d1cc6e0c8b82115522506887d45293adaf240",
+          "sha256_upstream_alla_derivazione": null
+        },
+        {
+          "path": "skills/catalogo/SKILL.md",
+          "url_raw": "https://raw.githubusercontent.com/MicheleLoi/legal-tech-cowork/main/beccaria/skills/catalogo/SKILL.md",
+          "byte_sorgente_conversione": 34582,
+          "sha256_sorgente_conversione": "ed502e877fe67b3b59f634f8328a2b696e4360fe83cec34240f9d810bd8905b0",
+          "sha256_upstream_alla_derivazione": null
+        },
+        {
+          "path": "skills/catalogo/adaptation_prompt.md",
+          "url_raw": "https://raw.githubusercontent.com/MicheleLoi/legal-tech-cowork/main/beccaria/skills/catalogo/adaptation_prompt.md",
+          "byte_sorgente_conversione": 11620,
+          "sha256_sorgente_conversione": "9f899bfbe643007eb483c037e2994e40a0f8a149b644f24414f2119d19639d96",
+          "sha256_upstream_alla_derivazione": null
+        },
+        {
+          "path": "skills/skill-installer/SKILL.md",
+          "url_raw": "https://raw.githubusercontent.com/MicheleLoi/legal-tech-cowork/main/beccaria/skills/skill-installer/SKILL.md",
+          "byte_sorgente_conversione": 22118,
+          "sha256_sorgente_conversione": "98a9097f43e8ace76ea91ad09732ddeca871220a7f6d6d7c40cd99b518bcdb38",
+          "sha256_upstream_alla_derivazione": null
+        },
+        {
+          "path": "skills/skill-installer/references/allowlist.md",
+          "url_raw": "https://raw.githubusercontent.com/MicheleLoi/legal-tech-cowork/main/beccaria/skills/skill-installer/references/allowlist.md",
+          "byte_sorgente_conversione": 6626,
+          "sha256_sorgente_conversione": "bbbc98e6821058e3fca3884021a954c96ffdac69ab96f3933dcdeeaa961d2da3",
+          "sha256_upstream_alla_derivazione": null
+        },
+        {
+          "path": "skills/skill-installer/references/freshness.md",
+          "url_raw": "https://raw.githubusercontent.com/MicheleLoi/legal-tech-cowork/main/beccaria/skills/skill-installer/references/freshness.md",
+          "byte_sorgente_conversione": 5031,
+          "sha256_sorgente_conversione": "37067720a466b0a88975f362b476a92fa1b4596dea46b68217435ba3f19eb4e7",
+          "sha256_upstream_alla_derivazione": null
+        },
+        {
+          "path": "skills/adattamento-italiano/SKILL.md",
+          "url_raw": "https://raw.githubusercontent.com/MicheleLoi/legal-tech-cowork/main/beccaria/skills/adattamento-italiano/SKILL.md",
+          "byte_sorgente_conversione": 12936,
+          "sha256_sorgente_conversione": "7d9a88b24c361ecf81fb45d89baad44e535d1eb8209f7c280457f0f0c11ed0f0",
+          "sha256_upstream_alla_derivazione": null
+        },
+        {
+          "path": "skills/ecosystem-scout/SKILL.md",
+          "url_raw": "https://raw.githubusercontent.com/MicheleLoi/legal-tech-cowork/main/beccaria/skills/ecosystem-scout/SKILL.md",
+          "byte_sorgente_conversione": 14182,
+          "sha256_sorgente_conversione": "7aa4c69a7d5571e78793e47ce1b8ccf083371db50455d3d2924bd3fcd8757e05",
+          "sha256_upstream_alla_derivazione": null
+        },
+        {
+          "path": "skills/prova-schema/SKILL.md",
+          "url_raw": "https://raw.githubusercontent.com/MicheleLoi/legal-tech-cowork/main/beccaria/skills/prova-schema/SKILL.md",
+          "byte_sorgente_conversione": 10622,
+          "sha256_sorgente_conversione": "e91527c8ec66f84f3a09055a48812b95c83094c080cee6fdfcd44f220c5d1cf8",
+          "sha256_upstream_alla_derivazione": null
+        }
+      ],
+      "patch_locali": [
+        {
+          "id": "P1-catalogo-doctrine-pointer-pure",
+          "stato": "attiva",
+          "file": "skills/catalogo/SKILL.md",
+          "descrizione": "contraddizione doctrine 3.3.0 (pointer-pure) vs comportamento 4.x (fetch autonomo): § «Cosa fa questa skill» punto 1 e § «Errori da NON commettere» #1 e #2",
+          "sonda": {
+            "url": "https://raw.githubusercontent.com/MicheleLoi/legal-tech-cowork/main/beccaria/skills/catalogo/SKILL.md",
+            "regex": "Non lo apri tu",
+            "presente_significa": "da_riapplicare"
+          }
+        },
+        {
+          "id": "P2-catalogo-schema-dati",
+          "stato": "attiva",
+          "file": "skills/catalogo/SKILL.md",
+          "descrizione": "Passo 2 allineato allo schema del bollettino VPS: array `skills` invece di `entries`, colonne di reputazione opzionali, contatore last_verifica_skipped_turns_remaining",
+          "sonda": {
+            "url": "https://raw.githubusercontent.com/MicheleLoi/legal-tech-cowork/main/beccaria/skills/catalogo/SKILL.md",
+            "regex": "last_verifica_skipped:\\s*true",
+            "presente_significa": "da_riapplicare"
+          },
+          "nota": "la parte su `entries` va verificata a mano: l'occorrenza legittima resta nella sezione «Schema esteso della voce di bollettino»"
+        },
+        {
+          "id": "P3-chrome-tool-names",
+          "stato": "attiva",
+          "file": "skills/verifica-fonti/SKILL.md",
+          "descrizione": "allowed-tools: mcp__Claude_in_Chrome__* -> mcp__claude-in-chrome__* (7 voci); con i nomi errati l'allowlist dei tool non matcha",
+          "sonda": {
+            "url": "https://raw.githubusercontent.com/MicheleLoi/legal-tech-cowork/main/beccaria/skills/verifica-fonti/SKILL.md",
+            "regex": "mcp__Claude_in_Chrome__",
+            "presente_significa": "da_riapplicare"
+          },
+          "nota": "accertata ancora presente nella 4.3.0 il 2026-08-06"
+        },
+        {
+          "id": "P4-path-iuris-it",
+          "stato": "attiva",
+          "file": "skills/skill-installer/references/allowlist.md, skills/catalogo/adaptation_prompt.md, skills/skill-installer/SKILL.md",
+          "descrizione": "path e nomi residui del vecchio nome del plugin (iuris-it -> beccaria); ruolo di adaptation_prompt.md corretto; path assoluto del marketplace reso relativo",
+          "sonda": {
+            "url": "https://raw.githubusercontent.com/MicheleLoi/legal-tech-cowork/main/beccaria/skills/skill-installer/references/allowlist.md",
+            "regex": "iuris-it",
+            "presente_significa": "da_riapplicare"
+          },
+          "nota": "seconda sonda manuale su skills/catalogo/adaptation_prompt.md, stessa regex"
+        },
+        {
+          "id": "P5-file-dead-weight",
+          "stato": "attiva",
+          "file": "bollettino.json, community_validations.json",
+          "descrizione": "i due file auto-dichiarati superseded/vuoti non entrano in nessun bundle; nessuna skill li legge come file locali obbligatori",
+          "sonda": {
+            "url": "https://raw.githubusercontent.com/MicheleLoi/legal-tech-cowork/main/beccaria/bollettino.json",
+            "regex": "SUPERSEDED",
+            "presente_significa": "da_riapplicare"
+          },
+          "nota": "se la sonda restituisce HTTP 404 il file e' sparito a monte e la patch e' assorbita: qui NON_VERIFICABILE va letto cosi'"
+        }
+      ],
+      "bundle_derivati": [
+        {
+          "nome": "beccaria-verifica-fonti",
+          "versione_derivata": "4.2.1-dlg.1",
+          "da_skill_upstream": "verifica-fonti",
+          "file": [
+            "SKILL.md",
+            "ATTRIBUZIONE.md"
+          ]
+        },
+        {
+          "nome": "beccaria-schemi-di-ragionamento",
+          "versione_derivata": "4.2.1-dlg.1",
+          "da_skill_upstream": "schemi-di-ragionamento",
+          "file": [
+            "SKILL.md",
+            "ATTRIBUZIONE.md"
+          ]
+        },
+        {
+          "nome": "beccaria-catalogo",
+          "versione_derivata": "4.2.1-dlg.1",
+          "da_skill_upstream": "catalogo",
+          "file": [
+            "SKILL.md",
+            "ATTRIBUZIONE.md"
+          ]
+        },
+        {
+          "nome": "beccaria-skill-installer",
+          "versione_derivata": "4.2.1-dlg.1",
+          "da_skill_upstream": "skill-installer",
+          "file": [
+            "SKILL.md",
+            "ATTRIBUZIONE.md",
+            "references/allowlist.md",
+            "references/freshness.md"
+          ]
+        },
+        {
+          "nome": "beccaria-adattamento-italiano",
+          "versione_derivata": "4.2.1-dlg.1",
+          "da_skill_upstream": "adattamento-italiano",
+          "file": [
+            "SKILL.md",
+            "ATTRIBUZIONE.md",
+            "adaptation_prompt.md"
+          ]
+        },
+        {
+          "nome": "beccaria-ecosystem-scout",
+          "versione_derivata": "4.2.1-dlg.1",
+          "da_skill_upstream": "ecosystem-scout",
+          "file": [
+            "SKILL.md",
+            "ATTRIBUZIONE.md"
+          ]
+        },
+        {
+          "nome": "beccaria-prova-schema",
+          "versione_derivata": "4.2.1-dlg.1",
+          "da_skill_upstream": "prova-schema",
+          "file": [
+            "SKILL.md",
+            "ATTRIBUZIONE.md"
+          ]
+        }
+      ],
+      "note": "Gli hash upstream alla derivazione non furono catturati: 'sha256_upstream_alla_derivazione' e' null e il confronto per file non e' disponibile al primo giro (si confrontano versione ed elenco dei file). La prima ricostruzione deve registrarli. Gli hash 'sorgente_conversione' sono quelli della copia locale gia' patchata nel Ciclo A, cioe' la base effettiva della conversione."
+    }
+  ]
+}

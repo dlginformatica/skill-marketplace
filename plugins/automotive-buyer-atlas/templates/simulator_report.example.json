@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "type": "financial",
+  "title": "Report simulatore",
+  "generated_at": "2026-08-26T12:00:00Z",
+  "vehicle_id": "marca-modello-my26",
+  "market": "IT",
+  "data_status": "live",
+  "sections": [
+    {"title":"Parametri","metrics":[{"label":"Chilometri annui","value":"20.000 km"}]},
+    {"title":"Risultati","tables":[{"headers":["Voce","Valore"],"rows":[["TCO","non disponibile"]]}]}
+  ],
+  "sources": [{"label":"Fonte canonica","url":"https://example.org","as_of":"2026-08-26","status":"live"}],
+  "warnings": ["Simulazione decisionale non vincolante."]
+}

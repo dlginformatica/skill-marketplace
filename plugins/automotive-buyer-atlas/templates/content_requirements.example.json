@@ -1,0 +1,15 @@
+[
+  {
+    "id": "REQ-001",
+    "requirement": "Monografia completa e densa per la vettura/gamma",
+    "status": "covered",
+    "evidence_snippets": ["## 1. Sintesi decisionale"]
+  },
+  {
+    "id": "REQ-002",
+    "requirement": "Manuale d'officina integrale",
+    "status": "blocked",
+    "limitation": "Non disponibile pubblicamente dopo ricerca documentata; non aggirare accessi o copyright.",
+    "sources_consulted": ["https://www.example.com/official-manual-portal"]
+  }
+]

@@ -1,0 +1,1 @@
+Call con Azienda A, Referente A. Fatturato nella fascia 3–5 milioni, il problema è che il fondatore non delega: ha detto testualmente «se non ci sono io si ferma tutto». Insight: dipendenza dal fondatore come debito strategico.

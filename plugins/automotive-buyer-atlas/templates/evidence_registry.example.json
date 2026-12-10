@@ -1,0 +1,11 @@
+[
+  {
+    "id": "CLM-001",
+    "claim": "La versione è ufficialmente commercializzata nel mercato analizzato.",
+    "grade": "A",
+    "source_url": "https://www.example.com/official-model-page",
+    "as_of": "2026-08-26",
+    "market": "IT",
+    "evidence_snippet": "commercializzata ufficialmente in Italia"
+  }
+]

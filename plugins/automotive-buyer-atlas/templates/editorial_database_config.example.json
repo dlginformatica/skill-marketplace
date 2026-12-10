@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "database_path": "editorial/editorial.db",
+  "schema_path": "editorial_schema.sql",
+  "publication_id": "automotive-buyer-atlas-main",
+  "publication_title": "Automotive Buyer Atlas",
+  "publication_type": "Buyer Atlas",
+  "volume_title": null,
+  "revision_label": "Rev.",
+  "output_mode": "single_volume",
+  "running_matter": {
+    "single_volume_header": "publication_title",
+    "separate_volume_header": "publication_title · publication_type · volume_title",
+    "footer": "revision_label revision_number · current_page / total_pages",
+    "require_on_every_page": true,
+    "cover_variant_allowed": true
+  },
+  "token_syntax": {
+    "reference": "{{ref:NODE_ID:number|title|page|full}}",
+    "index": "{{index:TERM_ID}}",
+    "stable_id_marker": "<!-- atlas:id=NODE_ID -->"
+  },
+  "numbering": {
+    "chapter": "decimal",
+    "section": "decimal",
+    "subsection": "decimal",
+    "table": "chapter-decimal",
+    "figure": "chapter-decimal",
+    "appendix": "upper-alpha"
+  },
+  "page_mapping": {
+    "engine": "typst_eval_metadata",
+    "metadata_label_prefix": "atlas-",
+    "max_passes": 3,
+    "require_stable_map": true,
+    "invalidate_on_revision_change": true
+  },
+  "hard_gates": {
+    "forbid_hard_coded_references": true,
+    "forbid_orphan_references": true,
+    "require_page_map_for_pdf": true,
+    "require_general_index": true,
+    "require_analytical_index": true,
+    "require_snapshot_before_mutation": true
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "grilling",
+  "version": "5.5.0",
+  "description": "Interrogatorio pesato sul rischio prima di produrre un deliverable",
+  "author": {
+    "name": "dlginformatica"
+  },
+  "repository": "https://github.com/dlginformatica/skill-grilling"
+}

@@ -1,0 +1,202 @@
+{
+  "avvocato-italia": {
+    "url": "https://github.com/dlginformatica/skill-avvocato-italia.git",
+    "path": "sorgente"
+  },
+  "camera-di-consiglio": {
+    "url": "https://github.com/dlginformatica/skill-camera-di-consiglio.git",
+    "path": "sorgente"
+  },
+  "camera-di-consiglio-amministrativa": {
+    "url": "https://github.com/dlginformatica/skill-camera-di-consiglio-amministrativa.git",
+    "path": "sorgente"
+  },
+  "fiscalprompt": {
+    "url": "https://github.com/dlginformatica/skill-fiscalprompt.git",
+    "path": "sorgente"
+  },
+  "router-legale": {
+    "url": "https://github.com/dlginformatica/skill-router-legale.git",
+    "path": "sorgente"
+  },
+  "bdp-ricerca": {
+    "url": "https://github.com/dlginformatica/skill-bdp-ricerca.git",
+    "path": "sorgente"
+  },
+  "italia-corpus-fonti": {
+    "url": "https://github.com/dlginformatica/skill-italia-corpus-fonti.git",
+    "path": "sorgente"
+  },
+  "lexitalia-2": {
+    "url": "https://github.com/dlginformatica/skill-lexitalia-2.git",
+    "path": "sorgente"
+  },
+  "panucci-ricerca-sentenze": {
+    "url": "https://github.com/dlginformatica/skill-panucci-ricerca-sentenze.git",
+    "path": "sorgente"
+  },
+  "ricerca-giustizia-amministrativa": {
+    "url": "https://github.com/dlginformatica/skill-ricerca-giustizia-amministrativa.git",
+    "path": "sorgente"
+  },
+  "anac-kb": {
+    "url": "https://github.com/dlginformatica/skill-anac-kb.git",
+    "path": "sorgente"
+  },
+  "autovalutazione-stazione-appaltante": {
+    "url": "https://github.com/dlginformatica/skill-autovalutazione-stazione-appaltante.git",
+    "path": "sorgente"
+  },
+  "consip-appalto-specifico": {
+    "url": "https://github.com/dlginformatica/skill-consip-appalto-specifico.git",
+    "path": "sorgente"
+  },
+  "personalizzazione-bando-tipo": {
+    "url": "https://github.com/dlginformatica/skill-personalizzazione-bando-tipo.git",
+    "path": "sorgente"
+  },
+  "trasparenza-anac": {
+    "url": "https://github.com/dlginformatica/skill-trasparenza-anac.git",
+    "path": "sorgente"
+  },
+  "vigilanza-anac": {
+    "url": "https://github.com/dlginformatica/skill-vigilanza-anac.git",
+    "path": "sorgente"
+  },
+  "dpia-it": {
+    "url": "https://github.com/dlginformatica/skill-dpia-it.git",
+    "path": "sorgente"
+  },
+  "beccaria-adattamento-italiano": {
+    "url": "https://github.com/dlginformatica/skill-beccaria-adattamento-italiano.git",
+    "path": "sorgente"
+  },
+  "beccaria-catalogo": {
+    "url": "https://github.com/dlginformatica/skill-beccaria-catalogo.git",
+    "path": "sorgente"
+  },
+  "beccaria-ecosystem-scout": {
+    "url": "https://github.com/dlginformatica/skill-beccaria-ecosystem-scout.git",
+    "path": "sorgente"
+  },
+  "beccaria-prova-schema": {
+    "url": "https://github.com/dlginformatica/skill-beccaria-prova-schema.git",
+    "path": "sorgente"
+  },
+  "beccaria-schemi-di-ragionamento": {
+    "url": "https://github.com/dlginformatica/skill-beccaria-schemi-di-ragionamento.git",
+    "path": "sorgente"
+  },
+  "beccaria-skill-installer": {
+    "url": "https://github.com/dlginformatica/skill-beccaria-skill-installer.git",
+    "path": "sorgente"
+  },
+  "beccaria-verifica-fonti": {
+    "url": "https://github.com/dlginformatica/skill-beccaria-verifica-fonti.git",
+    "path": "sorgente"
+  },
+  "automotive-buyer-atlas": {
+    "url": "https://github.com/dlginformatica/skill-automotive-buyer-atlas.git",
+    "path": "sorgente"
+  },
+  "hyperresearch-cowork": {
+    "url": "https://github.com/dlginformatica/skill-hyperresearch-cowork.git",
+    "path": "sorgente"
+  },
+  "ricerca-internet": {
+    "url": "https://github.com/dlginformatica/skill-ricerca-internet.git",
+    "path": "sorgente"
+  },
+  "agentic-seo": {
+    "url": "https://github.com/dlginformatica/skill-agentic-seo.git",
+    "path": "sorgente"
+  },
+  "autopubblicazione-kdp": {
+    "url": "https://github.com/dlginformatica/skill-autopubblicazione-kdp.git",
+    "path": "sorgente"
+  },
+  "content-extraction": {
+    "url": "https://github.com/dlginformatica/skill-content-extraction.git",
+    "path": "sorgente"
+  },
+  "pdf-epub-converter": {
+    "url": "https://github.com/dlginformatica/skill-pdf-epub-converter.git",
+    "path": "sorgente"
+  },
+  "pipeline-editoriale": {
+    "url": "https://github.com/dlginformatica/skill-pipeline-editoriale.git",
+    "path": "sorgente"
+  },
+  "corso-portale-autoformazione": {
+    "url": "https://github.com/dlginformatica/skill-corso-portale-autoformazione.git",
+    "path": "sorgente"
+  },
+  "data-analyst": {
+    "url": "https://github.com/dlginformatica/skill-data-analyst.git",
+    "path": "sorgente"
+  },
+  "diagram-design": {
+    "url": "https://github.com/dlginformatica/skill-diagram-design.git",
+    "path": "sorgente"
+  },
+  "vignette-corsi": {
+    "url": "https://github.com/dlginformatica/skill-vignette-corsi.git",
+    "path": "sorgente"
+  },
+  "cli-anything": {
+    "url": "https://github.com/dlginformatica/skill-cli-anything.git",
+    "path": "sorgente"
+  },
+  "craft-anything": {
+    "url": "https://github.com/dlginformatica/skill-craft-anything.git",
+    "path": "sorgente"
+  },
+  "graphify-cowork": {
+    "url": "https://github.com/dlginformatica/skill-graphify-cowork.git",
+    "path": "sorgente"
+  },
+  "rea": {
+    "url": "https://github.com/dlginformatica/skill-rea.git",
+    "path": "sorgente"
+  },
+  "studio-sito-web": {
+    "url": "https://github.com/dlginformatica/skill-studio-sito-web.git",
+    "path": "sorgente"
+  },
+  "find-skills": {
+    "url": "https://github.com/dlginformatica/skill-find-skills.git",
+    "path": "sorgente"
+  },
+  "grilling": {
+    "url": "https://github.com/dlginformatica/skill-grilling.git",
+    "path": "sorgente"
+  },
+  "handoff": {
+    "url": "https://github.com/dlginformatica/skill-handoff.git",
+    "path": "sorgente"
+  },
+  "istruzioni-operative": {
+    "url": "https://github.com/dlginformatica/istruzioni-operative-skill.git",
+    "path": ".claude/skills/istruzioni-operative"
+  },
+  "mhc-c": {
+    "url": "https://github.com/dlginformatica/skill-mhc-c.git",
+    "path": "sorgente"
+  },
+  "project-capsule": {
+    "url": "https://github.com/dlginformatica/skill-project-capsule.git",
+    "path": "sorgente"
+  },
+  "prompt-engineer": {
+    "url": "https://github.com/dlginformatica/skill-prompt-engineer.git",
+    "path": "sorgente"
+  },
+  "sorveglianza-upstream": {
+    "url": "https://github.com/dlginformatica/skill-sorveglianza-upstream.git",
+    "path": "sorgente"
+  },
+  "verifica-sicurezza-preinstallazione": {
+    "url": "https://github.com/dlginformatica/skill-verifica-sicurezza-preinstallazione.git",
+    "path": "sorgente"
+  }
+}

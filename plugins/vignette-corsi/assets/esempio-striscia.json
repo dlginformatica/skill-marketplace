@@ -1,0 +1,76 @@
+{
+  "lezione": "l05",
+  "minima": 7,
+  "titolo": "Striscia: plugin, skill e connettore",
+  "descrizione": "Tre riquadri. Un collega chiede se il plugin appena installato legge la sua posta. Il docente spiega che la skill è il metodo e il connettore è l'accesso. Il robot conclude che senza connettore non legge nulla.",
+  "riquadri": [
+    {
+      "personaggi": [
+        {
+          "tipo": "collega",
+          "espressione": "dubbio",
+          "x": 120
+        },
+        {
+          "tipo": "schermo",
+          "etichetta": "PLUGIN",
+          "espressione": "neutro",
+          "x": 290
+        }
+      ],
+      "fumetti": [
+        {
+          "di": 0,
+          "testo": "Ho installato il plugin: adesso legge la mia posta?"
+        }
+      ]
+    },
+    {
+      "personaggi": [
+        {
+          "tipo": "docente",
+          "espressione": "felice",
+          "x": 110
+        },
+        {
+          "tipo": "cartella",
+          "etichetta": "SKILL",
+          "espressione": "neutro",
+          "x": 285
+        }
+      ],
+      "fumetti": [
+        {
+          "di": 0,
+          "testo": "La skill è il metodo."
+        },
+        {
+          "di": 1,
+          "testo": "E il connettore l'accesso."
+        }
+      ]
+    },
+    {
+      "personaggi": [
+        {
+          "tipo": "robot",
+          "espressione": "sorpreso",
+          "x": 120,
+          "etichetta": "IA"
+        },
+        {
+          "tipo": "server",
+          "etichetta": "POSTA",
+          "x": 290
+        }
+      ],
+      "fumetti": [
+        {
+          "di": 0,
+          "testo": "Senza connettore non leggo nulla."
+        }
+      ],
+      "didascalia": "Lezione 05: plugin, skill e connettori"
+    }
+  ]
+}

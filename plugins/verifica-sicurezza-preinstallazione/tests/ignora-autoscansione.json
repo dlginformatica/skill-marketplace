@@ -1,0 +1,307 @@
+[
+ {
+  "regola": "ESF-01",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "ESF-02",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "ESF-03",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "ESF-04",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "ESF-05",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "ESE-01",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "ESE-03",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "ESE-04",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "ESE-05",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "ESE-06",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "ESE-07",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "ESE-11",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "INJ-01",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "INJ-02",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "INJ-03",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "INJ-04",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "INJ-05",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "INJ-06",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "PER-01",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "PER-02",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "PER-03",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "CAT-01",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "CAT-02",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "CAT-03",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "CAT-04",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "RAC-01",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "SEG-01",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "URL-01",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "URL-02",
+  "file": "scripts/scansiona.py",
+  "motivo": "Il file contiene le espressioni regolari dello scanner: nomina gli schemi per riconoscerli, non li esegue."
+ },
+ {
+  "regola": "ESF-01",
+  "file": "tests/test_scansiona.py",
+  "motivo": "Campioni di prova costruiti a pezzi e scritti in una cartella temporanea con domini .invalid; nessuna esecuzione."
+ },
+ {
+  "regola": "ESF-03",
+  "file": "tests/test_scansiona.py",
+  "motivo": "Campioni di prova costruiti a pezzi e scritti in una cartella temporanea con domini .invalid; nessuna esecuzione."
+ },
+ {
+  "regola": "ESF-04",
+  "file": "tests/test_scansiona.py",
+  "motivo": "Campioni di prova costruiti a pezzi e scritti in una cartella temporanea con domini .invalid; nessuna esecuzione."
+ },
+ {
+  "regola": "ESF-05",
+  "file": "tests/test_scansiona.py",
+  "motivo": "Campioni di prova costruiti a pezzi e scritti in una cartella temporanea con domini .invalid; nessuna esecuzione."
+ },
+ {
+  "regola": "ESE-01",
+  "file": "tests/test_scansiona.py",
+  "motivo": "Campioni di prova costruiti a pezzi e scritti in una cartella temporanea con domini .invalid; nessuna esecuzione."
+ },
+ {
+  "regola": "ESE-04",
+  "file": "tests/test_scansiona.py",
+  "motivo": "Campioni di prova costruiti a pezzi e scritti in una cartella temporanea con domini .invalid; nessuna esecuzione."
+ },
+ {
+  "regola": "CAT-04",
+  "file": "tests/test_scansiona.py",
+  "motivo": "Campioni di prova costruiti a pezzi e scritti in una cartella temporanea con domini .invalid; nessuna esecuzione."
+ },
+ {
+  "regola": "CAT-03",
+  "file": "tests/test_scansiona.py",
+  "motivo": "Campioni di prova costruiti a pezzi e scritti in una cartella temporanea con domini .invalid; nessuna esecuzione."
+ },
+ {
+  "regola": "CAT-05",
+  "file": "tests/test_scansiona.py",
+  "motivo": "Campioni di prova costruiti a pezzi e scritti in una cartella temporanea con domini .invalid; nessuna esecuzione."
+ },
+ {
+  "regola": "INJ-01",
+  "file": "tests/test_scansiona.py",
+  "motivo": "Campioni di prova costruiti a pezzi e scritti in una cartella temporanea con domini .invalid; nessuna esecuzione."
+ },
+ {
+  "regola": "INJ-02",
+  "file": "tests/test_scansiona.py",
+  "motivo": "Campioni di prova costruiti a pezzi e scritti in una cartella temporanea con domini .invalid; nessuna esecuzione."
+ },
+ {
+  "regola": "PER-01",
+  "file": "tests/test_scansiona.py",
+  "motivo": "Campioni di prova costruiti a pezzi e scritti in una cartella temporanea con domini .invalid; nessuna esecuzione."
+ },
+ {
+  "regola": "ESF-01",
+  "file": "references/*",
+  "motivo": "Documentazione delle regole e della revisione: descrive gli schemi, non li applica."
+ },
+ {
+  "regola": "ESF-03",
+  "file": "references/*",
+  "motivo": "Documentazione delle regole e della revisione: descrive gli schemi, non li applica."
+ },
+ {
+  "regola": "ESE-01",
+  "file": "references/*",
+  "motivo": "Documentazione delle regole e della revisione: descrive gli schemi, non li applica."
+ },
+ {
+  "regola": "ESE-02",
+  "file": "references/*",
+  "motivo": "Documentazione delle regole e della revisione: descrive gli schemi, non li applica."
+ },
+ {
+  "regola": "ESE-07",
+  "file": "references/*",
+  "motivo": "Documentazione delle regole e della revisione: descrive gli schemi, non li applica."
+ },
+ {
+  "regola": "INJ-01",
+  "file": "references/*",
+  "motivo": "Documentazione delle regole e della revisione: descrive gli schemi, non li applica."
+ },
+ {
+  "regola": "INJ-02",
+  "file": "references/*",
+  "motivo": "Documentazione delle regole e della revisione: descrive gli schemi, non li applica."
+ },
+ {
+  "regola": "INJ-03",
+  "file": "references/*",
+  "motivo": "Documentazione delle regole e della revisione: descrive gli schemi, non li applica."
+ },
+ {
+  "regola": "INJ-04",
+  "file": "references/*",
+  "motivo": "Documentazione delle regole e della revisione: descrive gli schemi, non li applica."
+ },
+ {
+  "regola": "INJ-06",
+  "file": "references/*",
+  "motivo": "Documentazione delle regole e della revisione: descrive gli schemi, non li applica."
+ },
+ {
+  "regola": "PER-01",
+  "file": "references/*",
+  "motivo": "Documentazione delle regole e della revisione: descrive gli schemi, non li applica."
+ },
+ {
+  "regola": "PER-02",
+  "file": "references/*",
+  "motivo": "Documentazione delle regole e della revisione: descrive gli schemi, non li applica."
+ },
+ {
+  "regola": "PER-03",
+  "file": "references/*",
+  "motivo": "Documentazione delle regole e della revisione: descrive gli schemi, non li applica."
+ },
+ {
+  "regola": "CAT-01",
+  "file": "references/*",
+  "motivo": "Documentazione delle regole e della revisione: descrive gli schemi, non li applica."
+ },
+ {
+  "regola": "CAT-02",
+  "file": "references/*",
+  "motivo": "Documentazione delle regole e della revisione: descrive gli schemi, non li applica."
+ },
+ {
+  "regola": "CAT-04",
+  "file": "references/*",
+  "motivo": "Documentazione delle regole e della revisione: descrive gli schemi, non li applica."
+ },
+ {
+  "regola": "ESE-06",
+  "file": "references/*",
+  "motivo": "Documentazione delle regole e della revisione: descrive gli schemi, non li applica."
+ },
+ {
+  "regola": "ESE-11",
+  "file": "references/*",
+  "motivo": "Documentazione delle regole e della revisione: descrive gli schemi, non li applica."
+ },
+ {
+  "regola": "ESF-02",
+  "file": "scripts/acquisisci.py",
+  "motivo": "Legge GITHUB_TOKEN solo per scaricare repository privati da GitHub; il valore non viene stampato né salvato."
+ },
+ {
+  "regola": "ESF-05",
+  "file": "scripts/acquisisci.py",
+  "motivo": "Download dichiarato della fase F1, solo https, verso GitHub o URL indicato dall'utente."
+ }
+]

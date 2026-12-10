@@ -1,0 +1,291 @@
+# kdp-parametri.yaml — parametri tecnici ed economici di Amazon KDP usati dagli script.
+# Ogni blocco riporta le pagine d'aiuto KDP da cui proviene (https://kdp.amazon.com/en_US/help/topic/<ID>).
+# Aggiornare `meta.data_verifica` dopo ogni ricontrollo: gli script avvisano oltre 120 giorni.
+# Le misure sono in pollici, come nelle specifiche KDP; i prezzi nella valuta indicata.
+
+meta:
+  data_verifica: 2026-10-30
+  nota: >-
+    Valori verificati sulle pagine d'aiuto ufficiali KDP (en_US) il 30/10/2026. Dove le pagine si
+    contraddicono si adotta il valore più prudente e la scelta è annotata in `incertezze`.
+  incertezze:
+    - "Larghezza del dorso della copertina rigida: KDP non pubblica la formula; si usa il calcolatore ufficiale (https://kdp.amazon.com/en_US/cover-calculator)."
+    - "Testo sul dorso: 'più di 79 pagine' (G201857950) contro 'almeno 79' (G201953020): si adotta 80."
+    - "Spessore pagina colore standard: 0.002252 (G201953020) contro 0.002347 (G201857950): si adotta 0.002347, il maggiore, per non sottostimare il dorso."
+    - "Fasce costo stampa bianco e nero: '24–110' e '110–828' si sovrappongono a 110 pagine: si applica il costo maggiore."
+    - "Limite di caratteri per casella delle parole chiave: non pubblicato; soglia prudenziale 50."
+    - "Copertina rigida, 'testo a 0.635 pollici dal bordo del libro': interpretato come distanza dal rifilo (lettura più prudente)."
+    - "Copertina ebook: due pagine KDP con requisiti diversi; si adotta la pagina più recente (G6GTK3T3NUHKLEFX)."
+    - "Pagine della flessibile nel calcolatore 24–830 contro 828 delle pagine d'aiuto: si adotta 828."
+    - "Pagine minime della rigida nel calcolatore 76 contro 75 delle pagine d'aiuto: si adotta 75, da ricontrollare nel calcolatore."
+    - "Peso delle immagini A+: 3 MB o 2 MB secondo la pagina: si adotta 2 MB."
+    - "Costo fisso rigida USD 75–108 pagine: 6,80 $ verificato sulla pagina ufficiale (GHT976ZKSKUXBB6H), benché diverso dal valore della formula a 108 pagine (6,95 $)."
+
+cartaceo:
+  fonti: [GVBQ3CMEQW3W2VL6, G201857950, G201834180, G201953020, G5HDYGP4BXLX4RUW, G202145450, G201834260]
+  abbondanza: 0.125                 # bleed su lati alto, basso ed esterno dell'interno
+  margine_interno_per_pagine:       # [da, a, margine di cucitura minimo]
+    - [24, 150, 0.375]
+    - [151, 300, 0.5]
+    - [301, 500, 0.625]
+    - [501, 700, 0.75]
+    - [701, 828, 0.875]
+  margine_esterno_minimo:
+    senza_bleed: 0.25
+    con_bleed: 0.375
+  margini_progetto:                 # respiro tipografico aggiunto dalla skill ai minimi KDP (scelta redazionale)
+    respiro_cucitura: 0.2
+    respiro_esterno: 0.3
+    respiro_alto: 0.45
+    respiro_basso: 0.5
+    esterno_quota_larghezza: 0.1
+    alto_quota_altezza: 0.085
+    basso_quota_altezza: 0.095
+    discesa_capitolo_quota: 0.2
+  corpo_minimo_pt: 7
+  dpi_minimo_immagini: 300
+  dpi_massimo_consigliato: 600
+  dimensione_massima_mb: 650
+  pagine_bianche_consecutive_max:
+    inizio_o_corpo: 4
+    fine: 10
+  spessore_pagina:                  # pollici per pagina (dorso = pagine × spessore)
+    bn_bianca: 0.002252
+    bn_crema: 0.0025
+    bn_groundwood: 0.00235
+    colore_standard: 0.002347
+    colore_premium: 0.002347
+  testo_dorso_pagine_minime: 80
+  dorso_margine_testo: 0.0625       # distanza minima fra testo e bordi del dorso
+  bordi_minimo: 0.25                # cornici e filetti almeno a 0.25" dentro il rifilo
+  codice_a_barre:                   # area lasciata libera per il codice applicato da KDP
+    larghezza: 2.0
+    altezza: 1.2
+    distanza_dorso: 0.25
+    distanza_basso: 0.25
+  formato_grande:                   # oltre queste misure si applicano i costi "large"
+    larghezza_oltre: 6.12
+    altezza_oltre: 9.0
+
+  flessibile:
+    pagine:                         # valori generali; i formati possono restringerli
+      bn_bianca: [24, 828]
+      bn_crema: [24, 776]
+      bn_groundwood: [24, 812]
+      colore_standard: [72, 600]
+      colore_premium: [24, 828]
+    formati:
+      "5x8": {}
+      "5.06x7.81": {}
+      "5.25x8": {}
+      "5.5x8.5": {}
+      "6x9": {}
+      "6.14x9.21": {}
+      "6.69x9.61": {}
+      "7x10": {}
+      "7.44x9.69": {}
+      "7.5x9.25": {}
+      "8x10": {}
+      "8.25x6":
+        pagine: {bn_bianca: [24, 800], bn_crema: [24, 750], bn_groundwood: [24, 784], colore_standard: [72, 600], colore_premium: [24, 800]}
+      "8.25x8.25":
+        pagine: {bn_bianca: [24, 800], bn_crema: [24, 750], bn_groundwood: [24, 784], colore_standard: [72, 600], colore_premium: [24, 800]}
+      "8.5x8.5":
+        pagine: {bn_bianca: [24, 590], bn_crema: [24, 550], bn_groundwood: [24, 578], colore_standard: [72, 600], colore_premium: [24, 590]}
+      "8.5x11":
+        pagine: {bn_bianca: [24, 590], bn_crema: [24, 550], bn_groundwood: [24, 578], colore_standard: [72, 600], colore_premium: [24, 590]}
+      "8.27x11.69":
+        carte: [bn_bianca, bn_crema, bn_groundwood, colore_premium]
+        pagine: {bn_bianca: [24, 780], bn_crema: [24, 730], bn_groundwood: [24, 764], colore_premium: [24, 590]}
+    copertina:
+      esterno: 0.125                # abbondanza su tutto il perimetro
+      cerniera: 0.0
+      sicurezza: 0.125              # testo almeno 0.125" dentro il rifilo
+    finiture: [opaca, lucida]
+
+  rigida:
+    fonti: [GAVW3FZZAKA2KY3B, GKZVNAAFYWVKZWL8, GDTKFJPNQCBTMRV6, GVBQ3CMEQW3W2VL6]
+    pagine:
+      bn_bianca: [75, 550]
+      bn_crema: [75, 550]
+      colore_premium: [75, 550]
+    formati:
+      "5.5x8.5": {carte: [bn_bianca, bn_crema, colore_premium]}
+      "6x9": {carte: [bn_bianca, bn_crema, colore_premium]}
+      "6.14x9.21": {carte: [bn_bianca, bn_crema, colore_premium]}
+      "7x10": {carte: [bn_bianca, bn_crema, colore_premium]}
+      "8.25x11": {carte: [bn_bianca, bn_crema, colore_premium]}
+    copertina:
+      esterno: 0.51                 # risvolto (wrap) oltre il bordo della copertina
+      cerniera: 0.0                 # la zona cerniera (0.4") è interna al pannello: vedi zona_cerniera
+      zona_cerniera: 0.4            # fra dorso e area sicura: niente testo né codice
+      sicurezza: 0.635              # testo e immagini essenziali dal bordo del libro
+      barcode_distanza_basso: 0.76
+      richiede_calcolatore: true    # larghezza totale e dorso dal calcolatore ufficiale KDP
+    marketplace: [amazon.com, amazon.co.uk, amazon.de, amazon.es, amazon.fr, amazon.it, amazon.nl, amazon.ie, amazon.com.be, amazon.pl, amazon.se]
+    finiture: [opaca, lucida]
+
+ebook:
+  fonti: [G200634390, GULSQMHU5MNH4EZM, G6GTK3T3NUHKLEFX, GGRXLC5USU4H67YM]
+  formati_accettati: [EPUB, DOCX, KPF, HTML, RTF, TXT]
+  mobi_accettato: false
+  copertina:
+    larghezza_px: 1600
+    altezza_px: 2560
+    lato_lungo_minimo_px: 500
+    lato_massimo_px: 10000
+    dimensione_massima_mb: 50
+    formato: JPEG
+    spazio_colore: RGB
+    sicurezza_quota: 0.06           # margine interno di composizione (scelta redazionale)
+  copertina_interna_obbligatoria: true   # l'EPUB deve dichiarare un'immagine di copertina interna
+  file_html_max_mb: 30
+  file_html_max_numero: 300
+
+costi_stampa:
+  fonti: [G201834340, GHT976ZKSKUXBB6H, G8BKPU9AGVZSF9QF]
+  nota: "Costo = fisso + pagine × costo per pagina; arrotondato a 2 decimali. Abbondanza e finitura non incidono."
+  data_tabella: "in vigore dal 10/06/2025 secondo fonte secondaria; la pagina KDP non riporta la data"
+  flessibile:
+    EUR:
+      normale:
+        bn:              [[24, 110, 2.05, 0.0], [110, 828, 0.75, 0.012]]
+        bn_groundwood:   [[24, 112, 1.98, 0.0], [114, 828, 0.75, 0.0114]]
+        colore_premium:  [[24, 40, 2.85, 0.0], [42, 828, 0.75, 0.0525]]
+        colore_standard: [[72, 600, 0.75, 0.024]]
+      grande:
+        bn:              [[24, 110, 2.48, 0.0], [110, 828, 0.75, 0.016]]
+        bn_groundwood:   [[24, 112, 2.39, 0.0], [114, 828, 0.75, 0.0152]]
+        colore_premium:  [[24, 40, 3.61, 0.0], [42, 828, 0.75, 0.0715]]
+        colore_standard: [[72, 600, 0.75, 0.035]]
+    USD:
+      normale:
+        bn:              [[24, 110, 2.30, 0.0], [110, 828, 1.00, 0.012]]
+        bn_groundwood:   [[24, 112, 2.23, 0.0], [114, 828, 1.00, 0.0114]]
+        colore_premium:  [[24, 40, 3.60, 0.0], [42, 828, 1.00, 0.065]]
+        colore_standard: [[72, 600, 1.00, 0.0255]]
+      grande:
+        bn:              [[24, 110, 2.84, 0.0], [110, 828, 1.00, 0.017]]
+        bn_groundwood:   [[24, 112, 2.75, 0.0], [114, 828, 1.00, 0.0162]]
+        colore_premium:  [[24, 40, 4.20, 0.0], [42, 828, 1.00, 0.08]]
+        colore_standard: [[72, 600, 1.00, 0.0402]]
+    GBP:
+      normale:
+        bn:              [[24, 110, 1.93, 0.0], [110, 828, 0.85, 0.010]]
+        bn_groundwood:   [[24, 112, 1.88, 0.0], [114, 828, 0.85, 0.0095]]
+        colore_premium:  [[24, 40, 2.59, 0.0], [42, 828, 0.85, 0.0435]]
+        colore_standard: [[72, 600, 0.85, 0.020]]
+      grande:
+        bn:              [[24, 110, 2.15, 0.0], [110, 828, 0.85, 0.012]]
+        bn_groundwood:   [[24, 112, 2.08, 0.0], [114, 828, 0.85, 0.0114]]
+        colore_premium:  [[24, 40, 3.24, 0.0], [42, 828, 0.85, 0.0598]]
+        colore_standard: [[72, 600, 0.85, 0.027]]
+  rigida:
+    EUR:
+      normale:
+        bn:             [[75, 108, 5.95, 0.0], [110, 550, 4.65, 0.012]]
+        colore_premium: [[75, 550, 4.65, 0.057]]
+      grande:
+        bn:             [[75, 108, 6.35, 0.0], [110, 550, 4.65, 0.016]]
+        colore_premium: [[75, 550, 4.65, 0.072]]
+    USD:
+      normale:
+        bn:             [[75, 108, 6.80, 0.0], [110, 550, 5.65, 0.012]]
+        colore_premium: [[75, 550, 5.65, 0.065]]
+      grande:
+        bn:             [[75, 108, 7.49, 0.0], [110, 550, 5.65, 0.017]]
+        colore_premium: [[75, 550, 5.65, 0.080]]
+    GBP:
+      normale:
+        bn:             [[75, 108, 5.23, 0.0], [110, 550, 4.15, 0.010]]
+        colore_premium: [[75, 550, 4.15, 0.045]]
+      grande:
+        bn:             [[75, 108, 5.45, 0.0], [110, 550, 4.15, 0.012]]
+        colore_premium: [[75, 550, 4.15, 0.060]]
+
+royalty:
+  cartaceo:
+    fonti: [G201834330, G77F3WPD3KQLJTFS, G8BKPU9AGVZSF9QF, GQTT4W3T5AYK7L45, GPQL5W3J6WNRCZTV]
+    formula: "royalty = quota × prezzo di listino IVA esclusa − costo di stampa"
+    soglie:                          # quota bassa fino a `fino_a`, quota alta da `da`
+      EUR: {fino_a: 9.98, da: 9.99}
+      USD: {fino_a: 9.98, da: 9.99}
+      GBP: {fino_a: 7.98, da: 7.99}
+    quota_bassa: 0.50
+    quota_alta: 0.60
+    distribuzione_espansa: 0.40     # solo flessibile
+    prezzo_massimo: {EUR: 250, USD: 250, GBP: 250}
+    iva_aggiunta_da_kdp: true       # nei marketplace UE il prezzo di stampa si inserisce IVA esclusa
+  ebook:
+    fonti: [G200634500, G200634560, G201645450]
+    formula_70: "0.70 × (prezzo − IVA − costo di consegna)"
+    formula_35: "0.35 × (prezzo − IVA)"
+    prezzi_iva_inclusa_ue: true
+    fascia_70:                       # aggiornata il 07/07/2026
+      EUR: [2.69, 12.99]
+      USD: [2.99, 12.99]
+      GBP: [1.77, 12.99]
+    minimo_35:                       # per dimensione del file: <3 MB, 3–10 MB, >10 MB
+      EUR: [0.89, 1.79, 2.69]
+      USD: [0.99, 1.99, 2.99]
+      GBP: [0.77, 1.25, 1.49]
+    massimo_35: {EUR: 215, USD: 200, GBP: 150}
+    costo_consegna_mb: {amazon.it: 0.12, amazon.de: 0.12, amazon.fr: 0.12, amazon.es: 0.12, amazon.nl: 0.12, amazon.com: 0.15, amazon.co.uk: 0.10}
+    sconto_minimo_su_cartaceo_70: 0.20   # per il 70% l'ebook deve costare almeno il 20% in meno del cartaceo
+    pubblico_dominio_solo_35: true
+
+iva:
+  fonti: [GPQL5W3J6WNRCZTV, G201645450]
+  amazon.it: {libro: 0.04, ordinaria: 0.22, ebook_con_isbn: 0.04, ebook_senza_isbn: 0.22}
+  amazon.de: {libro: 0.07, ordinaria: 0.19}
+  amazon.fr: {libro: 0.055, ordinaria: 0.20}
+  amazon.es: {libro: 0.04, ordinaria: 0.21}
+  amazon.nl: {libro: 0.09, ordinaria: 0.21}
+  amazon.ie: {libro: 0.0, ordinaria: 0.23}
+  amazon.com.be: {libro: 0.06, ordinaria: 0.21}
+  amazon.co.uk: {libro: 0.0, ordinaria: 0.20}
+
+metadati:
+  fonti: [G201097560, GW7J4WEKBVU25YEC, G201189630, G201298500, G200652170, G201506310, G2BWJN2BY98T5PV2, G200743940]
+  titolo_sottotitolo_max: 199       # "meno di 200 caratteri" (lettura prudente)
+  marchio_max: 100
+  descrizione_max: 4000             # caratteri, tag HTML inclusi
+  descrizione_tag_ammessi: [br, p, b, em, i, u, h4, h5, h6, ol, ul, li]
+  parole_chiave_max: 7
+  parola_chiave_caratteri_max: 50   # soglia prudenziale: KDP non pubblica il limite per casella
+  categorie_max: 3
+  collaboratori_max: 10
+  fasce_eta: ["0-2", "3-5", "6-8", "9-12", "13-17"]
+  termini_vietati_titolo: [bestseller, best seller, bestselling, gratis, free]
+  termini_vietati_parole_chiave: [bestseller, best seller, bestselling, gratis, free, kindle unlimited, kindle+, kdp select, amazon, kdp]
+  caratteri_vietati_parole_chiave: ["\"", "“", "”", "«", "»", "<", ">"]   # virgolette e HTML
+
+limiti_operativi:
+  fonti: [G202172740, G201499380, GDTMGBCWHAY35NK4]
+  creazioni_titoli_settimana: 2      # per formato; azzeramento domenica 00:00 UTC
+  invii_settimana: 2
+  preordine_ebook_mesi_max: 18
+  uscita_programmata_cartaceo_giorni_max: 90
+
+aplus:
+  fonti: [GHL7P99B7AA543CN, GCKLH8V7ULLD5EXY, G4WB7VPPEAREHAAD]
+  moduli_per_pagina_max: 5
+  immagini:                          # minimo e consigliato (px)
+    testo_sovrapposto: {minimo: [970, 300], consigliato: [1940, 600]}
+    tre_immagini: {minimo: [300, 300], consigliato: [600, 600]}
+    immagine_sinistra: {minimo: [600, 180], consigliato: [600, 600]}
+  formato: [JPG, PNG]
+  spazio_colore: RGB
+  peso_massimo_mb: 2                 # 2 o 3 MB secondo la pagina: si adotta il minore
+
+procedura:
+  azioni_riservate_autore:
+    - "Creazione dell'account KDP, accesso con le proprie credenziali e verifica dell'identità (documento e selfie)."
+    - "Intervista fiscale (modulo W-8, aliquota convenzionale Italia–USA 0% sulle royalty da diritti d'autore) e dati di pagamento."
+    - "Dichiarazione sui contenuti generati con AI (testo, immagini, traduzioni)."
+    - "Conferma dei diritti di pubblicazione e accettazione dei termini KDP."
+    - "Scelta di iscrizione a KDP Select (esclusiva digitale per 90 giorni) e di eventuale DRM."
+    - "Richiesta dell'ISBN gratuito KDP o inserimento dell'ISBN acquistato."
+    - "Approvazione dell'anteprima nel previewer KDP e ordine delle copie di prova (acquisto)."
+    - "Clic finale su «Pubblica»."
+    - "Deposito legale delle copie (vedi references/conformita.md, §5)."

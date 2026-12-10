@@ -1,0 +1,9 @@
+{
+  "name": "vigilanza-anac",
+  "version": "10.8.0",
+  "description": "Vigilanza ANAC sui contratti pubblici dal lato dell'Autorità",
+  "author": {
+    "name": "Gaetano Giarrusso"
+  },
+  "repository": "https://github.com/dlginformatica/skill-vigilanza-anac"
+}

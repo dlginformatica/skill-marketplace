@@ -1,0 +1,45 @@
+{
+  "_doc": "Configurazione di esempio per project-capsule v2.0. Le chiavi che iniziano con '_' sono documentazione e vengono ignorate dagli script. Risoluzione: profilo predefinito < questo file < flag CLI.",
+  "schema": "project-capsule-config/2.1",
+
+  "_doc_profile": "Profilo base: backup-completo | trasporto-leggero | solo-governo | inventario.",
+  "profile": "backup-completo",
+
+  "_doc_project_name": "Nome simbolico; null = nome della cartella radice del progetto.",
+  "project_name": null,
+
+  "_doc_classification": "PUBBLICO | USO INTERNO | RISERVATO | RISERVATISSIMO.",
+  "classification": "USO INTERNO",
+
+  "_doc_naming_template": "Segnaposto ammessi: {name}, {timestamp}, {profile}. Obbligatori {name} e {timestamp}.",
+  "naming_template": "PROJECT_CAPSULE_{name}_{timestamp}",
+
+  "_doc_selezione": "include vuoto = tutto. I glob combaciano col percorso relativo POSIX o col solo nome file. exclude_dirs sono nomi di cartella, in aggiunta a quelli standard (.git, node_modules, __pycache__, ...).",
+  "include": [],
+  "exclude": [],
+  "exclude_dirs": [],
+
+  "_doc_components": "Componenti da incorporare nel bundle sotto components/<tipo>/<nome>/. Tipi: skill (cartella della skill o file .skill), attachment (allegati di sessione), document (documenti esterni alla radice), tool (strumenti/script locali). path assoluto a file o cartella. Server MCP e plugin non sono incorporabili: censirli in required_components del contesto.",
+  "components": [
+    { "type": "skill", "name": "esempio-docx", "path": "C:\\percorso\\skills\\docx", "note": "esempio: rimuovere o sostituire" }
+  ],
+
+  "_doc_embed": "Per ogni ruolo: incorporare o no il contenuto nel payload e soglia massima per singolo file in MB. Oltre soglia il file resta inventariato (hash) ma non incorporato.",
+  "embed": {
+    "governance": { "embed": true, "max_mb": 25 },
+    "code":       { "embed": true, "max_mb": 25 },
+    "document":   { "embed": true, "max_mb": 25 },
+    "data":       { "embed": true, "max_mb": 25 },
+    "binary":     { "embed": true, "max_mb": 25 },
+    "other":      { "embed": true, "max_mb": 25 }
+  },
+
+  "_doc_viewer": "true = incorpora CAPSULE_VIEWER.html (dashboard offline) nel bundle.",
+  "viewer": true,
+
+  "_doc_probe": "Cosa inventariare dell'ambiente locale.",
+  "probe": { "python_libs": true, "node_globals": true },
+
+  "_doc_restore": "Default del modo ripristino: backup dei file sovrascritti e nome della cartella di backup nella destinazione.",
+  "restore": { "backup": true, "backup_dir": ".capsule-backup" }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "avvocato-italia",
+  "version": "4.1.0",
+  "description": "Avvocato per il diritto civile, amministrativo, tributario e d'impresa italiano",
+  "author": {
+    "name": "Gaetano Giarrusso"
+  },
+  "repository": "https://github.com/dlginformatica/skill-avvocato-italia"
+}

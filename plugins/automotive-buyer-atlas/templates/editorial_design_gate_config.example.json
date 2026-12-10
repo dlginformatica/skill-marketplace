@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "required_score_each": 10,
+  "visual_review_required": true,
+  "minimum_evidence_per_dimension": 2,
+  "required_dimensions": ["typography","palette_contrast","cover_system","composition_rhythm","graphic_language","imagery","tables_charts","clarity_navigation","running_matter","accessibility","cross_output_consistency","production_polish","communication_impact"],
+  "required_sample_roles": ["cover","contents","chapter_opener","text_page","photo_page","table_page","appendix","final_page","running_matter","desktop_web","mobile_web","slide_card"],
+  "minimum_contrast_ratio": 4.5,
+  "minimum_image_dpi": 150,
+  "require_embedded_fonts": true,
+  "require_palette_definition": true,
+  "required_external_report_ids": ["content-gate","photo-gate","pdf-gate","running-matter-gate"],
+  "require_all_external_reports_green": true
+}

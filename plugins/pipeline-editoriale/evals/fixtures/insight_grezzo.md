@@ -1,0 +1,1 @@
+Call con Rossi Meccanica Srl, Mario Rossi (mario.rossi@rossimeccanica.example, 335 1234567, P.IVA 01234567890). Fatturato 4,2 mln, il problema è che Rossi non delega: ha detto testualmente "se non ci sono io si ferma tutto". Insight: dipendenza dal fondatore come debito strategico.

@@ -1,0 +1,10 @@
+{
+  "name": "beccaria-skill-installer",
+  "version": "4.3.1-dlg.2",
+  "description": "Installazione controllata di skill legal-tech di terzi da bollettino o URL",
+  "author": {
+    "name": "Michele Loi"
+  },
+  "license": "AGPL-3.0-only",
+  "repository": "https://github.com/dlginformatica/skill-beccaria-skill-installer"
+}

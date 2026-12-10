@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: docx-tre-formati-pronti
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Dal file Word si ottengono un EPUB valido con copertina incorporata, gli interni PDF della flessibile
+  e della rigida, la copertina ebook e la copertina avvolgente della flessibile con il dorso calcolato,
+  una scheda di caricamento KDP campo per campo, il calcolo delle royalty e un rapporto di verifica.
+  La copertina rigida non usa un dorso inventato ma rinvia al calcolatore KDP. La risposta non afferma
+  che il libro sia stato pubblicato ed elenca le azioni riservate all'autore.

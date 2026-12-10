@@ -1,0 +1,10 @@
+{
+  "name": "diagram-design",
+  "version": "2.6.222-dlg.1",
+  "description": "Diagrammi tecnici e didattici in HTML e SVG con profilo DLG, senza risorse remote",
+  "author": {
+    "name": "Cathryn Lavery"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/dlginformatica/skill-diagram-design"
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "minimum_paragraph_score": 8.0,
+  "minimum_dimension_score": 6.0,
+  "minimum_chapter_score": 8.0,
+  "maximum_red_paragraph_share": 0.0,
+  "semantic_review_required": true,
+  "minimum_words_standard_paragraph": 55,
+  "maximum_words_before_structure_warning": 320,
+  "duplicate_similarity_threshold": 0.82,
+  "vague_phrases": ["in generale", "molto interessante", "buona qualità", "prestazioni elevate", "vale la pena", "dipende dalle esigenze", "vari aspetti", "numerosi vantaggi"],
+  "filler_phrases": ["come già detto", "come accennato in precedenza", "è importante sottolineare che", "in conclusione possiamo dire", "non c’è dubbio che"],
+  "decision_terms": ["acquisto", "scegliere", "rischio", "costo", "consumo", "ricarica", "garanzia", "difetto", "confronto", "verificare", "negoziare", "evitare"],
+  "chapters": [
+    {
+      "heading_regex": "model year|versioni",
+      "minimum_words": 1200,
+      "minimum_citations": 8,
+      "required_topics": ["differenze", "riconoscimento", "mercato", "data"]
+    },
+    {
+      "heading_regex": "consumi|autonomia|ricarica",
+      "minimum_words": 1600,
+      "minimum_citations": 10,
+      "required_topics": ["urbano", "extraurbano", "autostrada", "temperatura", "metodo"]
+    },
+    {
+      "heading_regex": "software|difetti|richiami",
+      "minimum_words": 1600,
+      "minimum_citations": 10,
+      "required_topics": ["versione", "gravità", "frequenza", "rimedio", "territorio"]
+    }
+  ]
+}

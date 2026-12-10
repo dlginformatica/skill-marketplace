@@ -1,0 +1,45 @@
+{
+  "detail_level": 5,
+  "minimum_photos_by_level": {
+    "1": 8,
+    "2": 10,
+    "3": 12,
+    "4": 14,
+    "5": 18,
+    "6": 22,
+    "7": 26,
+    "8": 30,
+    "9": 36,
+    "10": 42
+  },
+  "required_views": [
+    "front",
+    "front_three_quarter",
+    "left_side",
+    "right_side",
+    "rear",
+    "rear_three_quarter",
+    "dashboard",
+    "front_seats",
+    "rear_seats",
+    "trunk_open",
+    "cargo_seats_folded",
+    "underhood_or_frunk",
+    "charge_or_fuel_port",
+    "instrument_cluster_or_infotainment",
+    "wheel_and_tire",
+    "version_identifier_detail"
+  ],
+  "conditional_views": {
+    "third_row": "required_if_vehicle_has_third_row"
+  },
+  "minimum_width_px": 1600,
+  "minimum_height_px": 900,
+  "minimum_megapixels": 1.5,
+  "minimum_effective_dpi_if_published": 180,
+  "require_local_file": true,
+  "require_source_url": true,
+  "require_usage_basis": true,
+  "require_visual_review_pass": true,
+  "near_duplicate_hamming_distance": 5
+}

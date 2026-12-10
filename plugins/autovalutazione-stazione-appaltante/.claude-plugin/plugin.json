@@ -1,0 +1,9 @@
+{
+  "name": "autovalutazione-stazione-appaltante",
+  "version": "10.8.0",
+  "description": "Autovalutazione delle procedure di gara della stazione appaltante con simulazione del controllo ANAC",
+  "author": {
+    "name": "Gaetano Giarrusso"
+  },
+  "repository": "https://github.com/dlginformatica/skill-autovalutazione-stazione-appaltante"
+}

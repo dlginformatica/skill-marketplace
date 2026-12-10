@@ -1,0 +1,9 @@
+{
+  "name": "verifica-sicurezza-preinstallazione",
+  "version": "1.0.0",
+  "description": "Verifica di sicurezza di skill, plugin, server MCP e repository prima dell'installazione",
+  "author": {
+    "name": "Gaetano Giarrusso con Claude"
+  },
+  "repository": "https://github.com/dlginformatica/skill-verifica-sicurezza-preinstallazione"
+}

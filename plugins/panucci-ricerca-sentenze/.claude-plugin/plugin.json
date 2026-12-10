@@ -1,0 +1,10 @@
+{
+  "name": "panucci-ricerca-sentenze",
+  "version": "1.0.0+gg.1",
+  "description": "Ricerca di precedenti per un caso concreto con matrice dei fattori e prova di resistenza",
+  "author": {
+    "name": "Avv. Giovanna Panucci"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/dlginformatica/skill-panucci-ricerca-sentenze"
+}

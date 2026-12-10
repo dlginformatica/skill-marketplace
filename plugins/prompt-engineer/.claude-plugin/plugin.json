@@ -1,0 +1,10 @@
+{
+  "name": "prompt-engineer",
+  "version": "2.1.0",
+  "description": "Progettazione, ottimizzazione e collaudo di prompt con il metodo CARTESIO",
+  "author": {
+    "name": "Gaetano Giarrusso"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/dlginformatica/skill-prompt-engineer"
+}

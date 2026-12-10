@@ -1,0 +1,33 @@
+{
+  "name": "mhc-c",
+  "version": "0.2.0",
+  "description": "MHC-C — metodo e cattura per Cowork, Codex e Claude Code. Usa il ponte Giano quando il progetto è tracciato; conserva il percorso autonomo.",
+  "keywords": [
+    "claude-code",
+    "skills",
+    "capture",
+    "knowledge-management",
+    "epistemic-trace",
+    "decision-log",
+    "prompt-engineering",
+    "italian"
+  ],
+  "author": {
+    "name": "Michele Loi"
+  },
+  "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/MicheleLoi/MHC-C",
+  "repository": "https://github.com/MicheleLoi/MHC-C",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "MHC-C",
+    "longDescription": "Un unico MHC-C per gli assistenti locali. Usa il ponte separato di Giano nei progetti tracciati, conservando schemi, fonti e storia.",
+    "shortDescription": "Metodo e cattura, compatibili con Giano.",
+    "developerName": "Michele Loi",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": [
+      "Use $mhc-status to resume this project."
+    ]
+  }
+}

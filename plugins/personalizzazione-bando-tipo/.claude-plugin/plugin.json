@@ -1,0 +1,9 @@
+{
+  "name": "personalizzazione-bando-tipo",
+  "version": "1.5.0",
+  "description": "Wizard in 12 fasi per personalizzare un Bando Tipo ANAC in disciplinare e determina, con commissione simulata",
+  "author": {
+    "name": "Gaetano Giarrusso con Claude in Cowork"
+  },
+  "repository": "https://github.com/dlginformatica/skill-personalizzazione-bando-tipo"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "corso-portale-autoformazione",
+  "version": "2.3.0",
+  "description": "Progettazione e produzione di corsi «in N lezioni» per il portale di autoformazione IT",
+  "author": {
+    "name": "Gaetano Giarrusso e Ufficio USIS"
+  },
+  "repository": "https://github.com/dlginformatica/skill-corso-portale-autoformazione"
+}

@@ -1,0 +1,83 @@
+# contratto.schema.yaml — schema formale di contract.yaml (stazione 02)
+# JSON Schema 2020-12 in YAML. Verificato da scripts/run_gate.py a ogni stadio. I riferimenti incrociati col config (voce, pillar, canali,
+# destinazioni, principi di hook, tipi di conseguenza) sono controllati dallo script, non
+# dallo schema, perché dipendono dal progetto.
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "pipeline-editoriale/contract/1.0"
+title: Contratto editoriale di un contenuto
+type: object
+additionalProperties: false
+required: [content_id, intake_type, source_ref, why_now, angle, pillar, voice, fields, contestability, cta, status]
+properties:
+  content_id: {type: string, pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+$", description: "data-slug; è anche l'id in memoria e in coda"}
+  intake_type: {type: string, pattern: "^[a-z0-9_]+$"}
+  source_ref: {type: string, minLength: 3, description: "fonte, data, riferimento puntuale; [FONTE DA VERIFICARE] ammesso qui, bloccante in 07"}
+  source_ids: {type: array, items: {type: string, pattern: "^[a-z0-9_]+$"}, uniqueItems: true, description: "id di intake.sources usati dalla discovery: è ciò che la memoria attribuisce ai pesi"}
+  frames_used: {type: array, items: {type: string}, description: "cornici di memory.frames usate se il contenuto ripropone un tema (obbligatorio per intake_type memory_suggestion)"}
+  why_now: {type: string}
+  angle: {type: string, minLength: 3}
+  pillar: {type: string, pattern: "^[a-z0-9_]+$"}
+  voice: {type: string, pattern: "^[a-z0-9_]+$"}
+  guest_authorization:
+    type: object
+    description: "Solo per il formato ospite: nomi reali ammessi con autorizzazione scritta registrata"
+    additionalProperties: false
+    required: [granted_by, date, scope]
+    properties:
+      granted_by: {type: string}
+      date: {type: string, pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}
+      scope: {type: string}
+  fields:
+    type: object
+    description: "I campi obbligatori sono contract.required_fields del config; qui la forma di ciascuno"
+    additionalProperties: false
+    properties:
+      trigger: {type: string, minLength: 3}
+      thesis: {type: string, minLength: 10}
+      contrast: {type: string, minLength: 3}
+      friction: {type: string, minLength: 3}
+      consequence:
+        type: object
+        additionalProperties: false
+        required: [type, statement]
+        properties:
+          type: {type: string, minLength: 1}
+          statement: {type: string, minLength: 3}
+      hook_type: {type: string, minLength: 1}
+      format_channel:
+        type: object
+        additionalProperties: false
+        required: [master, renderings]
+        properties:
+          master: {type: string, pattern: "^[a-z0-9_]+$"}
+          renderings: {type: array, minItems: 1, items: {type: string, pattern: "^[a-z0-9_]+$"}, uniqueItems: true}
+      closing: {type: string, minLength: 3}
+  contestability:
+    type: object
+    additionalProperties: false
+    required: [who_disagrees, why_they_are_wrong_or_partly_right]
+    properties:
+      who_disagrees: {type: string, minLength: 5}
+      why_they_are_wrong_or_partly_right: {type: string, minLength: 5}
+  cta:
+    type: object
+    additionalProperties: false
+    required: [decision]
+    properties:
+      decision: {type: string, enum: [none, subscribe, tool, diagnostic, call, page, community]}
+      destination: {type: string, pattern: "^[a-z0-9_]+$"}
+      justification: {type: string}
+  ledger:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [node, assumption, why, undo]
+      properties:
+        node: {type: string}
+        assumption: {type: string}
+        why: {type: string}
+        undo: {type: string}
+  status:
+    type: string
+    enum: [waiting_hook, contract_ready, generated, gate_master_passed, rendered, routed, reviewed, awaiting_signature, approved, scheduled, published, returned, dropped]

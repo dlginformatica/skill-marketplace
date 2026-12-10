@@ -1,0 +1,10 @@
+{
+  "name": "rea",
+  "version": "1.2.0",
+  "description": "Indagini di reverse engineering su artefatti distribuiti con REA",
+  "author": {
+    "name": "morluto"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/dlginformatica/skill-rea"
+}
