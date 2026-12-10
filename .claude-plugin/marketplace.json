@@ -586,7 +586,7 @@
         "url": "https://github.com/dlginformatica/istruzioni-operative-skill.git",
         "path": ".claude/skills/istruzioni-operative"
       },
-      "description": "Riferimento integrale delle istruzioni operative v.8.5.1 a caricamento dinamico",
+      "description": "Riferimento integrale delle istruzioni operative v.8.5.2 a caricamento dinamico",
       "category": "10-metodo-governo-skill",
       "tags": [
         "10. Metodo, governo del lavoro e manutenzione del parco skill"
