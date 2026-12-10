@@ -56,8 +56,9 @@ foreach ($nome in $nomi) {
   $repo = Join-Path $Cache $nome
   if (Test-Path (Join-Path $repo 'HEAD')) {
     Invoke-Git @('-C', $repo, 'fetch', '-q', '--prune', 'origin', '+refs/heads/*:refs/heads/*') | Out-Null
-    Invoke-Git @('-C', $repo, 'remote', 'set-head', 'origin', '--auto') | Out-Null
-    $ramo = ((Invoke-Git @('-C', $repo, 'symbolic-ref', 'refs/remotes/origin/HEAD')) -replace '^refs/remotes/origin/', '').Trim()
+    # ramo predefinito letto dal remoto (in un clone bare non ci sono refs/remotes/origin/*)
+    $ramo = (@(Invoke-Git @('-C', $repo, 'ls-remote', '--symref', 'origin', 'HEAD')) |
+      Select-String '^ref: refs/heads/(\S+)\s+HEAD').Matches[0].Groups[1].Value
     Invoke-Git @('-C', $repo, 'symbolic-ref', 'HEAD', "refs/heads/$ramo") | Out-Null
   } else {
     Invoke-Git @('clone', '-q', '--bare', $o.url, $repo) | Out-Null
