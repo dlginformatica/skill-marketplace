@@ -450,6 +450,19 @@
       ]
     },
     {
+      "name": "vignette-corsi",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-vignette-corsi.git",
+        "path": "sorgente"
+      },
+      "description": "Vignette e brevi strisce didattiche in SVG per il contorno dei corsi del portale",
+      "category": "08-documenti-dati-formazione",
+      "tags": [
+        "08. Documenti, dati e formazione"
+      ]
+    },
+    {
       "name": "cli-anything",
       "source": {
         "source": "git-subdir",
