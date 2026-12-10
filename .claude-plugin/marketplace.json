@@ -450,6 +450,19 @@
       ]
     },
     {
+      "name": "diagram-design",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dlginformatica/skill-diagram-design.git",
+        "path": "sorgente"
+      },
+      "description": "Diagrammi tecnici e didattici in HTML e SVG con profilo DLG, senza risorse remote",
+      "category": "08-documenti-dati-formazione",
+      "tags": [
+        "08. Documenti, dati e formazione"
+      ]
+    },
+    {
       "name": "vignette-corsi",
       "source": {
         "source": "git-subdir",
