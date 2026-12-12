@@ -157,3 +157,31 @@ Nomi e testi del gioco sono del portale: il corso non scrive classifiche, punteg
 **Versione e piè di pagina.** Il portale mostra la versione del corso in cima alle sue pagine, dal codice `<id>@<versione>`, e nel piè di pagina il marchio del corso (crediti, licenza, copyright) gestito dall'editor del marchio. Un cambiamento a lezioni, verifica finale o motore richiede una versione nuova nella scheda: la sincronizzazione del portale (`tools/sincronizza_corsi.py`) riconosce la release dalla scheda pubblicata in `06_portale_html` e blocca un cambiamento sostanziale a versione invariata.
 
 **Preverifica.** Prima della consegna il pacchetto esportato passa per la preverifica del portale (`cpc_preverifica.py --pacchetto <pacchetto esportato> --testo`, con `--precedente` per una release successiva). Il rosso blocca la consegna; il giallo si consegna solo con il motivo scritto nel CHANGELOG, perché nel portale andrà accettato da chi può correggere il corso.
+
+### 6.5 Licenza del corso (linea 12 del portale)
+
+Regola del titolare del 12 dicembre 2026, in vigore dalla 2.4.0 della skill. Il portale esiste in due linee: la 11 è gratuita e comprende i corsi gratuiti; la 12 è a pagamento, nasce senza corsi e li installa come pacchetti firmati, uno per corso. Ogni corso dichiara quindi nella scheda come si distribuisce.
+
+| Campo | Valori | Che cosa fa |
+|---|---|---|
+| `distribuzione.licenza_richiesta` | `true` o `false` | con `true` il portale 12 installa il corso solo con una licenza che comprende `corso/<sigla>` o `corso/*` |
+| `distribuzione.diritti` | `vendibile`, `solo_cliente`, `da_verificare` | esito della verifica dei diritti sui contenuti; con `da_verificare` il pacchetto in vendita non si costruisce |
+
+Esempio: `"distribuzione": {"licenza_richiesta": true, "diritti": "vendibile"}`. In `parametri.json` si scrive in `portale.campi_extra`, così `configura.py` lo riporta nella scheda; la copia in `06_portale_html` deve coincidere.
+
+**Domanda all'avvio.** Nei primi giri del § 1.1, e alla ripresa di un corso che non ha il campo, si chiede: «Questo corso sarà gratuito o richiederà una licenza?». Non c'è un valore predefinito: senza risposta il campo non si scrive e la domanda va in `DOMANDE-APERTE.md`. La risposta si registra in BRIEF e in `DECISIONI.md`.
+
+**Se il corso richiede una licenza:**
+1. *Testi.* I valori del § 0 («per il libero uso didattico», «Libero uso didattico») contraddicono la vendita: crediti e licenza si cambiano nella sezione `committente` e si rilancia `configura.py`, poi `tools/controllo_piede.py`. Il testo della licenza d'uso lo fornisce o lo approva l'utente: la skill non lo inventa.
+2. *Diritti.* Si verificano prima di scrivere `vendibile`: titolarità degli autori, apporto di un ente o di un ufficio pubblico (compreso quello citato nei crediti), licenze di immagini, video, caratteri e brani (esclusi quelli «non commerciale»), termini dei servizi di IA, marchi, documenti dell'utente in `inbox`. L'esito, voce per voce, va nel registro delle fonti. Un dubbio si scrive `da_verificare`. È una ricognizione, non un parere legale.
+3. *Versioni già distribuite.* Se una versione precedente è uscita come libera, lo si dice all'utente: chi l'ha ricevuta conserva quella licenza.
+
+**Pacchetto.** Dopo la preverifica del § 6.4, dalla radice del repository del portale 12:
+
+`python tools/costruisci_patch.py corso --versione <versione> --corsi <sigla> --scheda <scheda-portale.json> --cartella-corsi <cartella dei pacchetti> --chiave <chiave di rilascio> --uscita <cartella>`
+
+Esce `corso-<sigla>-<versione>.patch`, con prodotto, licenza e diritti presi dalla scheda. Lo strumento si ferma se la scelta manca, se i diritti sono da verificare, se la scheda parla di libero uso o se la versione non coincide. La firma del pacchetto richiede il consenso dell'utente.
+
+**Licenza del cliente.** Si emette con `tools/emetti_licenza.py emetti` (istruzioni in `licenze/LEGGIMI.md` del repository del portale 12), solo su richiesta esplicita dell'utente, che fornisce intestatario, identificativo dell'installazione, prodotti e scadenze. Si controlla con `verifica --prodotto corso/<sigla>`.
+
+**Riservatezza.** Le chiavi private e le licenze emesse, che contengono il nome del cliente, non entrano mai nella cartella del corso, nel pacchetto, nelle copie del § 8.1 o nei log. Il controllo dei segreti del § 8.1 le cerca.

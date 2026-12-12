@@ -21,4 +21,4 @@
 
 ---
 
-IDENTITÀ: corso-portale-autoformazione v2.3.0 — codice 80445B — gate 2026-12-10
+IDENTITÀ: corso-portale-autoformazione v2.4.0 — codice 2CE937 — gate 2026-12-12

@@ -4,8 +4,8 @@ description: "Progetta, scrive, verifica e impacchetta un corso interattivo «in
 license: "Proprietaria — Gaetano Giarrusso, uso interno"
 compatibility: "Richiede accesso alla cartella del modello (parametro radice_modello) sul PC dell'utente; la copia su Google Drive richiede un connettore che esegua PowerShell (Windows-MCP o Remote Control)."
 metadata:
-  version: '2.3.0'
-  updated: '2026-12-10'
+  version: '2.4.0'
+  updated: '2026-12-12'
 ---
 
 # Corsi per il portale di autoformazione IT
@@ -36,12 +36,13 @@ I requisiti che seguono valgono per ogni corso. I testi di crediti, licenza e co
   - Il progresso usa una sola chiave nel browser, `<sigla>corso`.
 - **Pagina d'esame facoltativa.** Per default il corso non ha pagina d'esame: la verifica finale del portale si ricava dai quiz, il gioco dalle flashcard. Se `deliverable.pagina_esame` è attivo, il corso ha anche `esame.html`, costruita secondo il § 6.3. È una prova di autoverifica nel browser e non sostituisce la verifica del portale.
 - **Scheda del portale `scheda-portale.json`.**
-  - Campi: sigla, titolo, area, classificazione, livello, durata_giorni, crediti, licenza, copyright, versione, verifica_fonti, prossima_revisione, lezioni, lezioni_pronte, monografie, strumenti, chiave_progresso, note; con la pagina d'esame attiva anche `esame` (§ 6.3); dalla release 11.0 del portale, facoltativi, `autori`, `postura`, `contorno` e `repository` (§ 6.4).
+  - Campi: sigla, titolo, area, classificazione, livello, durata_giorni, crediti, licenza, copyright, versione, verifica_fonti, prossima_revisione, lezioni, lezioni_pronte, monografie, strumenti, chiave_progresso, note; con la pagina d'esame attiva anche `esame` (§ 6.3); dalla release 11.0 del portale, facoltativi, `autori`, `postura`, `contorno` e `repository` (§ 6.4); per la linea 12, `distribuzione` (§ 6.5).
   - Crediti: «Ideato e realizzato da Gaetano Giarrusso e dall'Ufficio USIS con Claude, per il libero uso didattico».
   - Licenza: «Libero uso didattico (crediti degli autori)».
   - Copyright: «© 2026 Gaetano Giarrusso».
 - **Piè di pagina di ogni pagina.** Crediti, licenza, copyright, classificazione e la riga «Realizzato con Claude (Anthropic) e altri strumenti di intelligenza artificiale.». Vale per ogni pagina HTML pubblicata: lezioni, monografie, strumenti, esame, pagine di servizio scritte a mano (come `materiali.html`), presentazioni da proiettare, guide del docente e mappa del corso. Il testo può essere scritto nella pagina o inserito da uno script locale che la pagina carica. Si verifica con `tools/controllo_piede.py` (§ 7, punto 13): in al30 la regola è rimasta violata in 62 pagine su 163 dalla 1.0 alla 4.0.0 perché il validatore delle lezioni non vede le altre pagine.
 - **Postura a ogni revisione.** A ogni revisione di un corso già rilasciato si chiede all'utente se mantenere la postura (cursore del gioco, § 6.4) sull'impostazione corrente o modificarla; senza risposta la postura non cambia. La risposta si registra in `DECISIONI.md` e nel CHANGELOG del corso.
+- **Licenza del corso.** All'avvio si chiede se il corso è gratuito o richiede una licenza. La risposta va nel campo `distribuzione` della scheda; un corso in vendita non può dichiarare il libero uso e richiede i diritti verificati (§ 6.5). Chiavi private e licenze emesse restano fuori dal corso.
 - **Immagini generate con IA.** Si usano solo con la voce di licenza «generata con IA», credito con servizio e modello, termini d'uso verificati, prompt conservato, revisione umana e didascalia «generata con IA» (§ 4.2).
 - **Riservatezza.**
   - Nessun nome host interno ANAC; nessuna password, chiave o token reale.
@@ -70,7 +71,7 @@ I requisiti che seguono valgono per ogni corso. I testi di crediti, licenza e co
 | 7 Materiali | deliverable attivi del § 1.6 | `qa_pdf.py`, `testo_pdf.py`, OCR a campione; con la pagina d'esame, controlli E e collaudo del § 6.3 |
 | 8 Slides su claude.ai | deck e registro, se `slides_claude_ai` | coincidenza con i deck locali |
 | 9 Riverifica incrociata | § 7 | nessun rilievo aperto se non dichiarato in REVIEW |
-| 10 Rilascio | § 8 | MANIFEST verificato su D: file per file |
+| 10 Rilascio | § 8; per la linea 12 il pacchetto del § 6.5 | MANIFEST verificato su D: file per file; `distribuzione` coerente con testi e diritti |
 | 11 Revisione post-rilascio | cicli del § 7.1 e release di correzione | due cicli consecutivi senza rilievi di gravità `gravita_bloccante` o superiore; il rilascio non si dichiara chiuso prima |
 
 Nei lavori lunghi si usa l'elenco dei compiti. Le bozze si mostrano appena sono utili.
@@ -86,7 +87,7 @@ Il dettaglio delle sezioni sta in `references/`. Si apre il file prima della fas
 | § 3 Schema della lezione | `references/03_schema-lezione.md` | fase 3 e prima di scrivere ogni lezione |
 | § 4 Grafica | `references/04_grafica.md` | fase 3; diagrammi, foto e immagini; immagini e vignette generate con IA (§ 4.2) |
 | § 5 Ciclo di rilascio della lezione | `references/05_ciclo-rilascio-lezione.md` | fasi 4 e 5 |
-| § 6 Materiali, Slides, audio e video, esame, portale 11.0 | `references/06_materiali-slides-esame.md` | fasi 7 e 8 |
+| § 6 Materiali, Slides, audio e video, esame, portale 11.0, licenza del corso (§ 6.5) | `references/06_materiali-slides-esame.md` | fasi 7 e 8; domanda sulla licenza nella fase 1; pacchetto nella fase 10 |
 | § 7 Verifiche, revisione post-rilascio | `references/07_verifiche.md` | fasi 9 e 11 |
 | § 8 Pacchetto, release, copie su Drive e GitHub | `references/08_pacchetto-release-copie.md` | fase 10 |
 | § 10 Gotcha noti | `references/10_gotcha.md` | prima di eseguire strumenti o copie; a ogni errore inatteso |

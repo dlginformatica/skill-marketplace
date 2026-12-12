@@ -1,5 +1,14 @@
 # Changelog — corso-portale-autoformazione
 
+## 2.4.0 — 2026-12-12
+
+Aggiunge il componente per la licenza del corso, richiesto dal titolare il 12 dicembre 2026 per la linea 12 del portale. Variazione minore: un paragrafo nuovo, nessun cambio di struttura.
+
+- **§ 6.5 Licenza del corso.** Campo `distribuzione` della scheda (`licenza_richiesta`, `diritti`), domanda all'avvio senza valore predefinito, testi e diritti da verificare per un corso in vendita, pacchetto firmato `corso-<sigla>-<versione>.patch`, emissione della licenza del cliente, riservatezza di chiavi e licenze.
+- **Rinvii.** Domanda nel § 1.1, controllo 18 nel § 7, pacchetto e controllo dei segreti nel § 8, requisito fisso e fase 10 in `SKILL.md`.
+- **Invariato.** I corsi esistenti non cambiano: il campo si aggiunge alla ripresa di ciascuno, dopo la risposta dell'utente.
+- **Manuale.** Manuale 3.4.0 in MD, DOCX, PDF, HTML e ODT.
+
 ## 2.3.0 — 2026-12-10
 
 Aggiunge la regola del titolare del 10 dicembre 2026 sulle illustrazioni generate con IA, proposta nel pilota grafico su sk41 (rapporto `02_pilota-grafica-sk41.md` 1.1, § 6). Variazione minore: un paragrafo nuovo, nessun cambio di struttura.
