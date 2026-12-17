@@ -143,6 +143,10 @@
     "url": "https://github.com/dlginformatica/skill-vignette-corsi.git",
     "path": "sorgente"
   },
+  "claude-bridge-skill": {
+    "url": "https://github.com/dlginformatica/skill-claude-bridge-skill.git",
+    "path": "sorgente"
+  },
   "cli-anything": {
     "url": "https://github.com/dlginformatica/skill-cli-anything.git",
     "path": "sorgente"

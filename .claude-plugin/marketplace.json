@@ -332,6 +332,15 @@
       ]
     },
     {
+      "name": "claude-bridge-skill",
+      "source": "./plugins/claude-bridge-skill",
+      "description": "Claude Bridge 4.0 senza app — trasferimento, sync, unione, ambienti, account, harness",
+      "category": "09-software-analisi",
+      "tags": [
+        "09. Ingegneria del software, analisi di applicazioni e grafi di conoscenza"
+      ]
+    },
+    {
       "name": "cli-anything",
       "source": "./plugins/cli-anything",
       "description": "Costruzione e collaudo di harness CLI per far pilotare software reali a un agente",

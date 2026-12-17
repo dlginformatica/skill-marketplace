@@ -1,0 +1,9 @@
+{
+  "name": "claude-bridge-skill",
+  "version": "1.0.0",
+  "description": "Claude Bridge 4.0 senza app — trasferimento, sync, unione, ambienti, account, harness",
+  "author": {
+    "name": "Gaetano Giarrusso"
+  },
+  "repository": "https://github.com/dlginformatica/skill-claude-bridge-skill"
+}
