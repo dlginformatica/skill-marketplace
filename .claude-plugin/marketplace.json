@@ -98,6 +98,15 @@
       ]
     },
     {
+      "name": "scarica-norma",
+      "source": "./plugins/scarica-norma",
+      "description": "Scarico di norme statali da Normattiva in Markdown, alla vigenza di oggi o di una data passata",
+      "category": "02-ricerca-giuridica-fonti",
+      "tags": [
+        "02. Ricerca giuridica e verifica delle fonti"
+      ]
+    },
+    {
       "name": "anac-kb",
       "source": "./plugins/anac-kb",
       "description": "ANAC Knowledge — basi di conoscenza interrogabili dagli atti di anticorruzione.it",

@@ -1,12 +1,12 @@
 ---
 name: router-legale
-description: 'Router delle skill legali italiane del catalogo: per task di analisi giuridica, verifica di norme o citazioni, ricerca normativa, di dottrina o giurisprudenziale in ambito italiano NON gia indirizzati, decide da solo l''instradamento (avvocato-italia, bettercallclaude-italia e comandi, skill PA/ANAC, giustizia amministrativa, beccaria, lexitalia-2, italia-corpus-fonti) con classificazione a 4 domande e tabella deterministica, annuncia la decisione e procede. Attivare su: analizza questa questione giuridica, ricerca normativa, cerca giurisprudenza, precedenti, dottrina, parere, e legittimo, contratto, appalto, ricorso, Italian legal research. NON attivare se: l''utente ha gia nominato una skill o un comando (la scelta esplicita prevale), compreso l''ingresso bettercallclaude-italia:legale; la richiesta e il puro testo di un articolo (lexitalia-2 o italia-corpus-fonti) o la verifica delle citazioni di un testo dato (beccaria:verifica-fonti); questione non giuridica o di diritto solo straniero.'
+description: 'Router delle skill legali italiane del catalogo: per task di analisi giuridica, verifica di norme o citazioni, ricerca normativa, di dottrina o giurisprudenziale in ambito italiano NON gia indirizzati, decide da solo l''instradamento (avvocato-italia, bettercallclaude-italia e comandi, skill PA/ANAC, giustizia amministrativa, beccaria, lexitalia-2, italia-corpus-fonti, scarica-norma) con classificazione a 4 domande e tabella deterministica, annuncia la decisione e procede. Attivare su: analizza questa questione giuridica, ricerca normativa, cerca giurisprudenza, precedenti, dottrina, parere, e legittimo, contratto, appalto, ricorso. NON attivare se: l''utente ha gia nominato una skill o un comando (la scelta esplicita prevale), compreso l''ingresso bettercallclaude-italia:legale; la richiesta e il puro testo di un articolo (lexitalia-2, italia-corpus-fonti, scarica-norma) o la verifica delle citazioni di un testo dato (beccaria:verifica-fonti); questione non giuridica o di diritto solo straniero.'
 license: MIT
 metadata:
-  version: '1.2.0'
+  version: '1.3.0'
   author: Gaetano Giarrusso
-  updated: '2026-12-07'
-  companions: avvocato-italia, bettercallclaude-italia, beccaria, lexitalia-2, italia-corpus-fonti, trasparenza-ricerca-legale
+  updated: '2026-12-19'
+  companions: avvocato-italia, bettercallclaude-italia, beccaria, lexitalia-2, italia-corpus-fonti, scarica-norma, trasparenza-ricerca-legale
 ---
 # router-legale — Cowork sceglie la strada, e la dichiara
 
@@ -56,6 +56,7 @@ domanda di disambiguazione (mai più di una), poi procedere.
 | Redazione: parere o contratto di merito | **avvocato-italia** | idem |
 | Verifica delle citazioni di un testo | **sequenza fissa**: beccaria:verifica-fonti (plausibilità) → bcc `:verifica` (formato, bulk) → **lexitalia-2** (link Normattiva verificati), in riserva **italia-corpus-fonti** (riscontro testuale) | nota delle fonti o blocco SORGENTE per ogni riscontro |
 | Testo vigente di una norma / "cosa dice l'art. X" | **lexitalia-2** se lo strumento LexItalia è collegato, altrimenti **italia-corpus-fonti** | nota delle fonti o blocco SORGENTE; G.U. fa fede |
+| Testo di una norma a una data passata (periodo d'imposta, data del fatto), atto intero da tenere in locale, controllo che i testi salvati siano aggiornati | **scarica-norma** (con `--vigenza AAAA-MM-GG` per le date passate) | citare file e vigenza dichiarata; per i link, lexitalia-2; G.U. fa fede |
 | Ricerca di dottrina | **bcc `:ricerca`** (componente dottrinale) + WebSearch dichiarato | nessuna banca dati dottrinale nell'ambiente: marcare [FONTE DA VERIFICARE] ciò che non è riscontrato su fonte primaria |
 | Gara/appalto, lato chi gestisce (RUP/SA) | **autovalutazione-stazione-appaltante** | — |
 | Vigilanza/istruttoria, lato ANAC | **vigilanza-anac** (legittimità) / **trasparenza-anac** (pubblicazioni) | — |
@@ -101,7 +102,8 @@ discutere e la si tratta come scelta esplicita.
   dal merito (avvocato-italia), passare a bcc per la parte processuale.
 - **"Verifica" ambigua**: se l'oggetto è UN TESTO con citazioni → sequenza
   fissa (avviata da beccaria, che su quel trigger opera direttamente); se è
-  UNA NORMA → lexitalia-2, in riserva corpus; se è
+  UNA NORMA → lexitalia-2, in riserva corpus (a una data passata →
+  scarica-norma); se è
   UN ATTO DI GARA → autovalutazione. Il router orchestra i casi compositi.
 - **Giurisprudenza senza cookie ItalGiure**: mai presentare massime non
   riscontrate come verificate.
@@ -117,6 +119,8 @@ discutere e la si tratta come scelta esplicita.
    `ROUTING → lexitalia-2 (in riserva italia-corpus-fonti) | testo vigente, nota delle fonti`.
 5. «Sono il RUP: controlla questa determina» →
    `ROUTING → autovalutazione-stazione-appaltante | gara lato SA, ruolo RUP`.
+6. «Com'era l'art. 7 dello Statuto del contribuente nel 2019?» →
+   `ROUTING → scarica-norma (--vigenza) | testo storico di una norma statale`.
 
 ## 8. Compensazioni note dei plugin terzi (errata 2026-06-07)
 Quando l'instradamento porta a bettercallclaude-italia o beccaria, applicare

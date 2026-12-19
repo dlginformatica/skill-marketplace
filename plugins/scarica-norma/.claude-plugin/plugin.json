@@ -1,0 +1,10 @@
+{
+  "name": "scarica-norma",
+  "version": "1.1.0-dlg.1",
+  "description": "Scarico di norme statali da Normattiva in Markdown, alla vigenza di oggi o di una data passata",
+  "author": {
+    "name": "ztax.it"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/dlginformatica/skill-scarica-norma"
+}

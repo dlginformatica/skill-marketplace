@@ -39,6 +39,10 @@
     "url": "https://github.com/dlginformatica/skill-ricerca-giustizia-amministrativa.git",
     "path": "sorgente"
   },
+  "scarica-norma": {
+    "url": "https://github.com/dlginformatica/skill-scarica-norma.git",
+    "path": "sorgente"
+  },
   "anac-kb": {
     "url": "https://github.com/dlginformatica/skill-anac-kb.git",
     "path": "sorgente"

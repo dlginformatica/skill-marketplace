@@ -1,5 +1,11 @@
 # CHANGELOG — router-legale
 
+## 1.3.0 — 2026-12-19
+
+- **Nuova destinazione `scarica-norma`** (skill integrata nel catalogo il 19 dicembre 2026, materia 02): riga della tabella per il testo di una norma a una data passata, l'atto intero in locale e il controllo dei testi salvati; tie-break «Verifica ambigua» esteso alle date passate; esempio 6; `scarica-norma` fra le destinazioni e le compagne del frontmatter.
+- Descrizione: aggiunta `scarica-norma`; tolto il trigger inglese «Italian legal research» per restare sotto 1.024 caratteri.
+- Nessun'altra modifica alla tabella, alle trappole o alle errata.
+
 ## 1.2.0 — 2026-12-07
 
 - **Destinazioni riallineate (B1).** Merito, pareri, contratti e istanze di accesso civico vanno ad `avvocato-italia`; `legal-italiano` solo se chiesta espressamente (versione storica).
@@ -12,4 +18,4 @@
 
 ---
 
-IDENTITÀ: router-legale v1.2.0 — codice BE63D0 — gate 2026-12-07
+IDENTITÀ: router-legale v1.3.0 — codice ACADE1 — gate 2026-12-19
