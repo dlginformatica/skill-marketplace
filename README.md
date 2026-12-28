@@ -1,6 +1,6 @@
 # skill-dlg — marketplace delle skill di dlginformatica
 
-Marketplace di plugin di Claude Code che elenca le skill gestite in `D:\Claude\Claude.Gestione.Skills`. Ogni skill è un plugin copiato in `plugins/<nome>/` dalla cartella `sorgente` del proprio repository privato `dlginformatica/skill-<nome>`. Fa eccezione `istruzioni-operative`, copiata da `.claude/skills/istruzioni-operative` del repository pubblico `istruzioni-operative-skill`. Le voci di `marketplace.json` usano percorsi relativi (`./plugins/<nome>`), perché la sincronizzazione GitHub di claude.ai non legge i repository privati indicati come `git-subdir`.
+Repository pubblico, per scelta del titolare del 28 dicembre 2026: tutto ciò che contiene è leggibile da chiunque. Marketplace di plugin di Claude Code che elenca le skill gestite in `D:\Claude\Claude.Gestione.Skills`. Ogni skill è un plugin copiato in `plugins/<nome>/` dalla cartella `sorgente` del proprio repository privato `dlginformatica/skill-<nome>`. Fa eccezione `istruzioni-operative`, copiata da `.claude/skills/istruzioni-operative` del repository pubblico `istruzioni-operative-skill`. Le voci di `marketplace.json` usano percorsi relativi (`./plugins/<nome>`), perché la sincronizzazione GitHub di claude.ai non legge i repository privati indicati come `git-subdir`.
 
 Il file `.claude-plugin/marketplace.json` è generato da `_catalogo\strumenti\genera_marketplace.py --scrivi` a partire dalle schede (`SCHEDA.md`). [DA ADEGUARE: lo strumento scrive ancora voci `git-subdir`; finché non è aggiornato, dopo averlo eseguito vanno ripristinati i percorsi relativi.] Le skill sono raggruppate per materia nel campo `category` (`01-diritto-contenzioso` … `10-metodo-governo-skill`); le ritirate non sono elencate.
 
@@ -28,6 +28,6 @@ Una skill nuova va aggiunta sia a `marketplace.json`, con `"source": "./plugins/
 ## Limiti
 
 - Il marketplace serve Claude Code (terminale e scheda Code dell'app desktop). Le skill caricate nell'account claude.ai e usate da Cowork non si aggiornano da qui: per quelle vale il rapporto di `controlla_aggiornamenti.py`.
-- Le skill di terzi (licenze AGPL-3.0, MIT, Apache-2.0) sono elencate per uso personale del titolare in un repository privato; non vanno redistribuite fuori dai termini delle rispettive licenze.
+- Le skill di terzi (licenze AGPL-3.0, MIT, Apache-2.0) sono distribuite in questo repository pubblico: per ciascuna vanno rispettati i termini della relativa licenza, compresi avvisi di copyright e testo della licenza.
 
-*README del marketplace skill-dlg, 8 dicembre 2026, aggiornato il 10 dicembre 2026, USO INTERNO.*
+*README del marketplace skill-dlg, 8 dicembre 2026, aggiornato il 28 dicembre 2026, PUBBLICO.*
