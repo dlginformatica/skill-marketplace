@@ -386,6 +386,15 @@
       ]
     },
     {
+      "name": "paperclip-pronta",
+      "source": "./plugins/paperclip-pronta",
+      "description": "Paperclip pronta all'uso, per dirigere un'azienda di agenti AI dalla chat",
+      "category": "09-software-analisi",
+      "tags": [
+        "09. Ingegneria del software, analisi di applicazioni e grafi di conoscenza"
+      ]
+    },
+    {
       "name": "rea",
       "source": "./plugins/rea",
       "description": "Indagini di reverse engineering su artefatti distribuiti con REA",

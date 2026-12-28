@@ -1,0 +1,10 @@
+{
+  "name": "paperclip-pronta",
+  "version": "1.0.0",
+  "description": "Paperclip pronta all'uso, per dirigere un'azienda di agenti AI dalla chat",
+  "author": {
+    "name": "Paperclip AI"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/dlginformatica/skill-paperclip-pronta"
+}

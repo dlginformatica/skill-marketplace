@@ -1,0 +1,7 @@
+{
+  "name": "paperclip-pronta-ambiente",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": { "paperclipai": "2026.1221.0" },
+  "engines": { "node": ">=24.11.0" }
+}

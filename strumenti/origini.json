@@ -167,6 +167,10 @@
     "url": "https://github.com/dlginformatica/skill-graphify-cowork.git",
     "path": "sorgente"
   },
+  "paperclip-pronta": {
+    "url": "https://github.com/dlginformatica/skill-paperclip-pronta.git",
+    "path": "sorgente"
+  },
   "rea": {
     "url": "https://github.com/dlginformatica/skill-rea.git",
     "path": "sorgente"

@@ -1,0 +1,8 @@
+schema: paperclip/v1
+agents:
+  direttrice:
+    adapter:
+      type: claude_local
+  redattore:
+    adapter:
+      type: claude_local
