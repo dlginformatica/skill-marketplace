@@ -155,6 +155,10 @@
     "url": "https://github.com/dlginformatica/skill-cli-anything.git",
     "path": "sorgente"
   },
+  "cli-anything-pronte": {
+    "url": "https://github.com/dlginformatica/skill-cli-anything-pronte.git",
+    "path": "sorgente"
+  },
   "craft-anything": {
     "url": "https://github.com/dlginformatica/skill-craft-anything.git",
     "path": "sorgente"

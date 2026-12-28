@@ -1,0 +1,10 @@
+{
+  "name": "cli-anything-pronte",
+  "version": "1.0.0",
+  "description": "Sessantotto programmi CLI-Anything pronti all'uso e cinque flussi di lavoro in una sola skill",
+  "author": {
+    "name": "HKUDS"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/dlginformatica/skill-cli-anything-pronte"
+}

@@ -359,6 +359,15 @@
       ]
     },
     {
+      "name": "cli-anything-pronte",
+      "source": "./plugins/cli-anything-pronte",
+      "description": "Sessantotto programmi CLI-Anything pronti all'uso e cinque flussi di lavoro in una sola skill",
+      "category": "09-software-analisi",
+      "tags": [
+        "09. Ingegneria del software, analisi di applicazioni e grafi di conoscenza"
+      ]
+    },
+    {
       "name": "craft-anything",
       "source": "./plugins/craft-anything",
       "description": "Studio di software distribuito e ricostruzione di una versione propria con Craft Anything",
