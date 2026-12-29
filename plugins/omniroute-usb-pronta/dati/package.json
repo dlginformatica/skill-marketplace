@@ -1,0 +1,7 @@
+{
+  "name": "omniroute-usb-pronta-programma",
+  "private": true,
+  "dependencies": {
+    "omniroute": "3.8.56"
+  }
+}

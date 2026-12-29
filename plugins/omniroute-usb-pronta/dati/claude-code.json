@@ -1,0 +1,46 @@
+{
+ "versione": "2.1.352",
+ "origine": "https://downloads.claude.ai/claude-code-releases",
+ "sistemi": {
+  "darwin-arm64": {
+   "file": "claude",
+   "sha256": "366bea1a9845844a54b928f99fb746a1c1924c3eaceac684b9f601e7a65d5148",
+   "byte": 332306800
+  },
+  "darwin-x64": {
+   "file": "claude",
+   "sha256": "172c1ec0299008064dc4247800cdfa93099a24d820832b159ca30295f8e4bdc0",
+   "byte": 311676112
+  },
+  "linux-arm64": {
+   "file": "claude",
+   "sha256": "c8cb45c2b0d99c8ff8c8d5c82bee3164a367da500de74635afb656278edf8588",
+   "byte": 343139912
+  },
+  "linux-x64": {
+   "file": "claude",
+   "sha256": "8bc94a846d365351c589c3e249b3c15de0f4fa7b17e32b903ad137d9cfdfa2fa",
+   "byte": 319918768
+  },
+  "linux-arm64-musl": {
+   "file": "claude",
+   "sha256": "25faf184d030daada8f53e358b7d54f6b1f57a2e0937d8d7f1423c9213caede4",
+   "byte": 334525464
+  },
+  "linux-x64-musl": {
+   "file": "claude",
+   "sha256": "ab4bf3550a626975d2460a1f779ab86458cb953de7c54e7450af44dee4c5cfcb",
+   "byte": 310547664
+  },
+  "win32-x64": {
+   "file": "claude.exe",
+   "sha256": "4302cbd6697cfa9e0d91c268092968c0b1b0b4e4a3865000d87e0d8c8381a7e7",
+   "byte": 321807008
+  },
+  "win32-arm64": {
+   "file": "claude.exe",
+   "sha256": "5ef1ffd5b1f2db85d5e26724dfc2e931635e8c28be4782b21c3279ffe89f5a14",
+   "byte": 341121184
+  }
+ }
+}

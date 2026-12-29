@@ -386,6 +386,15 @@
       ]
     },
     {
+      "name": "omniroute-usb-pronta",
+      "source": "./plugins/omniroute-usb-pronta",
+      "description": "Claude Code su chiavetta USB, con OmniRoute protetto o altri servizi",
+      "category": "09-software-analisi",
+      "tags": [
+        "09. Ingegneria del software, analisi di applicazioni e grafi di conoscenza"
+      ]
+    },
+    {
       "name": "paperclip-pronta",
       "source": "./plugins/paperclip-pronta",
       "description": "Paperclip pronta all'uso, per dirigere un'azienda di agenti AI dalla chat",

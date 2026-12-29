@@ -1,0 +1,10 @@
+{
+  "name": "omniroute-usb-pronta",
+  "version": "1.0.0",
+  "description": "Claude Code su chiavetta USB, con OmniRoute protetto o altri servizi",
+  "author": {
+    "name": "TechTonic / Tech Jarves"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/dlginformatica/skill-omniroute-usb-pronta"
+}
